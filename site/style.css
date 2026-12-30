@@ -329,12 +329,45 @@ html:has(dialog[open]),html.fullscreen{overflow:hidden}
 .count-lab .tag{font-size:15px;padding-inline:16px}
 .lab .choices{background:#ffffff77}
 .song .choices [aria-pressed=true],.program .tag[aria-pressed=true]{background:var(--accent)}
-.lyric{justify-content:space-between;margin:22px 0 18px;text-align:center;color:var(--accent)}
+.song{container-type:inline-size}
+.lyric{justify-content:space-between;margin:21px 0 16px;text-align:center;color:var(--accent)}
 .lyric .icon{border:1px solid #264a6b60}
-.lyric .glyph{display:block;font-size:clamp(35px,3.3vw,56px);overflow-wrap:anywhere}
-.lyric b{display:block;margin:4px 0}
-.song audio{display:block;width:100%;height:44px}
+.verse{min-width:0}
+.verse .mini{font-variant-numeric:tabular-nums}
+.sounds{display:flex;justify-content:center;align-items:baseline;margin:8px 0 7px;font-size:clamp(32px,6.6cqi,53px);white-space:nowrap}
+.sounds button,.sounds .mark{display:flex;flex-direction:column;align-items:center;padding:3px 0 5px}
+.sounds button{border-radius:11px;min-width:42px;padding-inline:.1em;line-height:1.35}
+.sounds .glyph{display:block}
+.sounds .break{width:.32em}
+.sounds b{font-size:17px;line-height:1.35;margin-top:3px}
+.sounds button[aria-current],.practice button[aria-pressed=true]{color:white;background:var(--accent)}
+.practice{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:16px}
+.practice button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;padding:8px 14px;border:1px solid #254d7540;border-radius:22px;background:#ffffff6b;color:var(--accent);font-size:14px;font-weight:600;white-space:nowrap}
+.practice button svg{width:16px;height:16px}
+.song audio[controls]{display:block;width:100%;height:44px}
 .song .actions{justify-content:center;color:var(--accent)}
+@media(hover:hover){
+  .sounds button:not([aria-current]):hover,.practice button:not([aria-pressed=true]):hover{background:#ffffffb8}
+}
+@container (max-width:470px){
+  .song .choices{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .song .choices button{padding:9px 5px}
+  .lyric{position:relative;display:block;margin-top:12px}
+  .lyric .icon{position:absolute;top:0;left:0}
+  .lyric .icon:last-child{left:auto;right:0}
+  .verse .mini{line-height:39px}
+  .sounds{font-size:clamp(27px,10.5cqi,39px);margin-top:5px}
+  .sounds button{min-width:36px;padding-inline:.075em}
+  .practice{gap:5px}
+  .practice button{font-size:13px;gap:5px;padding-inline:10px}
+}
+@container (max-width:325px){
+  .practice button{font-size:12px;padding-inline:8px}
+  .practice button svg{display:none}
+  .sounds button{min-width:31px}
+  .song .actions{gap:6px}
+  .song .text-link{font-size:12px}
+}
 .branch.theme-code .activity{grid-template-columns:1fr}
 .theme-code .activity .cover{display:none}
 .program{display:grid;grid-template-columns:1fr .9fr;gap:6%;align-items:center}

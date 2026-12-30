@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
+import wave
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -81,6 +82,25 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(set(l['key'] for l in letters)), len(letters))
         self.assertTrue(all(l['strokes'] and l['sound'] in self.files for l in letters))
         self.assertTrue(all(word['ipa'] and word['en'] for word in self.catalog['words']))
+
+    def test_music_clips(self):
+        lines = [text.splitlines()[0] for _, _, text in self.items['Mi-gu.mp4']['cues'] if '\n' in text]
+        self.assertEqual(len(lines), 22)
+        self.assertEqual(len(refresh.SYLLABLES), 88)
+        for i, line in enumerate(lines, 1):
+            name = f'site/syllables/{i:02}'
+            parts = []
+            for j, _ in enumerate(re.findall('[a-z]+', line), 1):
+                clip = f'{name}-{j}.wav'
+                self.assertIn(clip, self.files)
+                with wave.open(str(refresh.ROOT / clip)) as src:
+                    self.assertEqual((src.getframerate(),src.getnchannels(),src.getsampwidth()),(24000,1,2))
+                    self.assertGreater(src.getnframes(), 4000)
+                    parts.append(src.readframes(src.getnframes()))
+            self.assertIn(name + '.wav', self.files)
+            with wave.open(str(refresh.ROOT / (name + '.wav'))) as src:
+                # The one-by-one exercise must play every single clip in order.
+                self.assertEqual(src.readframes(src.getnframes()), bytes(7680*2).join(parts))
 
     def test_media(self):
         for item in self.items.values():

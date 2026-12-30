@@ -11,11 +11,21 @@ A voice starts with *i mi-ki.* “I feel lonely.” A second voice asks *u yi ti
 
 The films run 1 minute 34 seconds. Each lights the Aru letters, spelling and pitch. The [subtitle file](Mi-gu.srt) includes the words and their English readings.
 
-The sampled duet uses recorded sung vowels from a mezzo-soprano and a baritone, joined with human consonants from the Aru sound atlas. The singers recorded separate exercises. The electronic voice uses retuned speech from Aru lessons. OpenAI Sound generated the instrumental source and synthetic lesson voices. Keep the [voice credits and licenses](Voices.md) with the recordings and films.
+## Hear the four sounds in line 8
+
+*i mi li-ro.* “I feel my heartbeat.”
+
+Start at **0:31** in [Voices only](Mi-gu-vocals.mp3). Listen for the bare *i*, the closed lips of *mi*, then the tongue touching behind the teeth for *li*. The tongue taps once for *ro*. At **0:34** the baritone is still singing the *o*.
+
+Try the [separated syllables](Mi-gu-syllables.mp3) at **0:21**. This shorter exercise leaves a gap after each sound and trims the long vowels. On the [music page](https://aru.dance/#learn/music/31), tap a syllable to hear it alone, choose **One by one** for all four and **Replay line** to put them back together. **0.75×** slows both versions down.
+
+The sampled duet uses sung syllables, vowels and breaths from a mezzo-soprano and a baritone, with some consonants from the Aru sound atlas. The singers recorded separate exercises. The electronic voice uses retuned speech from Aru lessons. OpenAI Sound generated the instrumental source and synthetic lesson voices. Keep the [voice credits and licenses](Voices.md) with the recordings and films.
 
 | Recording | Listening copy | Stereo master |
 |---|---|---|
 | Sampled duet | [MP3](Mi-gu-voices.mp3) | [WAV](Mi-gu-voices.wav) |
+| Voices only | [MP3](Mi-gu-vocals.mp3) | [WAV](Mi-gu-vocals.wav) |
+| One syllable at a time | [MP3](Mi-gu-syllables.mp3) | [WAV](Mi-gu-syllables.wav) |
 | Electronic singing | [MP3](Mi-gu-sung.mp3) | [WAV](Mi-gu-sung.wav) |
 | Instrumental backing | [MP3](Mi-gu.mp3) | [WAV](Mi-gu.wav) |
 

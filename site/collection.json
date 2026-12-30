@@ -50,11 +50,13 @@
     ["Aru-Count.ttf", "Count", "Write numbers and arithmetic signs using the words you say."]
   ],
   "music": [
-    ["Se-ro.html", "Draw a tune with two pens", "Draw pitch, listen to each voice and switch between the two arrangements."],
+    ["Se-ro.html", "Draw a tune with two pens", "Trace the melody, hear the voices alone or sing along with the backing."],
     ["Mi-gu.mp4", "Mi-gu · Belonging", "Follow the glowing syllables of a duet built from two sampled singing voices.", "Mi-gu-Phone.mp4"],
     ["Music.html", "The playable score", "Follow the piano and cello, loop a passage or play a line of the duet."],
     ["Mi-gu-electronic.mp4", "Mi-gu · Electronic voices", "Follow the same lines as sung by the pitched teaching voices.", "Mi-gu.srt"],
     ["Mi-gu-voices.mp3", "Mi-gu · Sampled duet", "Edited mezzo-soprano and baritone samples meet in a song about belonging."],
+    ["Mi-gu-vocals.mp3", "Mi-gu · Voices only", "Hear the two singers without instruments. Listen for i mi li-ro at 0:31."],
+    ["Mi-gu-syllables.mp3", "Mi-gu · One syllable at a time", "Sing back each sound in the gaps. The heartbeat line starts at 0:21 in this practice track."],
     ["Mi-gu-sung.mp3", "Mi-gu · Electronic duet", "The spoken lessons rearranged into two singing voices."],
     ["Mi-gu.mp3", "Mi-gu · Instrumental", "Hear the opening piano phrase and the cello’s answer."],
     ["Mi-gu-duet.pdf", "Mi-gu for two singers", "Print the vocal parts, practice together or bring the score into a notation editor.", "Mi-gu-duet.musicxml", "Mi-gu-duet.mid"],

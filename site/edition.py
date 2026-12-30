@@ -2,21 +2,23 @@
 from argparse import ArgumentParser
 import json
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import tempfile
 
-from refresh import ROOT, SITE, SHELL, catalog, public_files, regular
+from refresh import ROOT, SITE, SHELL, SYLLABLES, catalog, public_files, regular
 
 GENERATED = {'site/aru.js', 'site/notices.txt', 'site/catalog.js', 'site/version.json'}
 SOURCE = {
     'site/share.html', 'site/share.mjs', 'site/art/share.webp',
     'site/collection.json', 'site/tsconfig.json', 'site/build.mjs', 'site/refresh.py',
     'site/serve.py', 'site/edition.py', 'site/art/README.md', 'updates/README.md',
-    'studio/language.py', 'studio/letters.py', 'studio/strokes.py', 'studio/clips.json',
+    'studio/language.py', 'studio/letters.py', 'studio/strokes.py', 'studio/clips.json', 'studio/captions.py',
     'studio/count/arithmetic.mjs', 'code/values.mjs', 'code/parser.mjs', 'code/runtime.mjs',
 }
 CACHE = SITE / 'web.local'
+SONG_FILMS = {'Mi-gu.mp4', 'Mi-gu-electronic.mp4', 'Mi-gu-Phone.mp4'}
 
 
 def web_movie(name):
@@ -40,6 +42,10 @@ def web_movie(name):
             '-c:a', 'copy', '-c:s', 'copy', '-movflags', '+faststart', output], check=True)
         if output.stat().st_size > before.st_size:
             shutil.copyfile(src, output)
+        if name in SONG_FILMS:
+            # The lyrics are already timed and drawn into the picture. FFmpeg
+            # can re-enable its first text track even when copying it verbatim.
+            runpy.run_path(str(ROOT / 'studio/captions.py'))['optional_captions'](output)
         shutil.copystat(src, output)
         if src.stat().st_mtime_ns != before.st_mtime_ns:
             raise ValueError(f'{name} changed during encoding. Run the transfer again.')
@@ -57,6 +63,8 @@ def release_files(data, thread, include=()):
     if unknown:
         raise ValueError(f'Expected a published resource, got {sorted(unknown)}.')
     files = {f'updates/{thread}.json'}
+    if thread == 'music':
+        files.update(SYLLABLES)
     for item in items:
         files.add(item['file'])
         files.update(link['file'] for link in item['extras'])

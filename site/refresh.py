@@ -25,7 +25,12 @@ TYPES = {
     '.md': 'Notes', '.tsv': 'Data', '.json': 'Data', '.aru': 'Code', '.zip': 'Download',
     '.mid': 'Score', '.musicxml': 'Score', '.png': 'Print', '.webp': 'Print', '.jpg': 'Print',
 }
+SYLLABLES = {
+    'site/syllables/' + path.name for path in (SITE / 'syllables').glob('*.wav')
+    if re.fullmatch(r'[0-9]{2}(-[1-4])?\.wav', path.name)
+}
 SHELL = {
+    *SYLLABLES,
     'index.html', 'og.png', 'site/aru.js', 'site/style.css', 'site/catalog.js', 'site/version.json', 'site/mark.svg',
     'site/fonts/roman.woff2', 'site/fonts/italic.woff2', 'site/fonts/OFL.txt',
     *('site/words/' + word + '.mp3' for word in

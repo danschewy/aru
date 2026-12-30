@@ -283,6 +283,47 @@ async function updates(p) {
   await p.getByText('You’re up to date.').waitFor()
 }
 
+async function music(p) {
+  await route(p,'learn/music/34','.song')
+  const song = p.locator('.song')
+  const button = name => song.getByRole('button',{name,exact:true})
+  const main = song.locator('audio[controls]')
+  await p.waitForFunction(() => document.querySelector('.song audio[controls]')?.currentTime >= 33.99)
+  assert.equal(await song.locator('.sounds').textContent(),'i mi li-ro.')
+  assert.equal(await song.locator('.sounds [aria-current]').textContent(),'ro')
+  await button('One by one').click()
+  await p.waitForFunction(() => {
+    const clip = document.querySelector('.song audio[hidden]')
+    return !clip.paused && clip.currentSrc.endsWith('/08.wav') && clip.currentTime > 0
+  })
+  await p.waitForFunction(() => document.querySelector('.song audio[hidden]').paused)
+  assert.ok(await main.evaluate(a => a.paused && Math.abs(a.currentTime-34) < 0.04))
+  await button('Hear mi').click()
+  await p.waitForFunction(() => {
+    const clip = document.querySelector('.song audio[hidden]')
+    return clip.ended && clip.currentSrc.endsWith('/08-2.wav') && clip.duration > 0.29 && clip.duration < 0.32
+  })
+  await button('Voices only').click()
+  await p.waitForFunction(() => {
+    const a = document.querySelector('.song audio[controls]')
+    return a.currentSrc.endsWith('Mi-gu-vocals.mp3') && a.paused && Math.abs(a.currentTime-34) < 0.04
+  })
+  await button('0.75× speed').click()
+  await button('Replay line').click()
+  await p.waitForFunction(() => {
+    const a = document.querySelector('.song audio[controls]')
+    return a.playbackRate === 0.75 && !a.paused && a.currentTime >= 31 && a.currentTime < 32.46
+  })
+  await button('Electronic').click()
+  await p.waitForFunction(() => {
+    const a = document.querySelector('.song audio[controls]')
+    return a.currentSrc.endsWith('Mi-gu-sung.mp3') && a.paused && a.currentTime > 34.72 && a.currentTime < 34.97
+  })
+  await button('Next line').click()
+  await p.waitForFunction(() => document.querySelector('.sounds')?.textContent === 'i yo u.')
+  await sizeCheck(p)
+}
+
 async function player(p) {
   await p.locator('.listen-story').click()
   await p.waitForFunction(() => document.querySelector('.scene audio').currentTime > 0)
@@ -374,7 +415,7 @@ async function offline(p) {
   await p.frameLocator('iframe').locator('#code').waitFor()
 }
 
-const tests = { endpoints, interactions, player, updates, mobile, layout, allTools, offline }
+const tests = { endpoints, interactions, music, player, updates, mobile, layout, allTools, offline }
 const selected = process.argv.slice(2)
 try {
   if (local) await start()
@@ -385,6 +426,10 @@ try {
     try {
       if (name === 'endpoints') { await endpoints(); console.log('Passed · '+name) }
       else if (name === 'mobile') await inBrowser(webkit,'mobile WebKit',test,true)
+      else if (name === 'music') {
+        await inBrowser(chromium, name, test)
+        await inBrowser(webkit, 'music on mobile WebKit', test, true)
+      }
       else await inBrowser(chromium, name, test)
     } catch (e) {
       failures.push(name)

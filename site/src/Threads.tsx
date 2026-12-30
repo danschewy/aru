@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Minus, Plus, RotateCcw, Volume2 } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Plus, RotateCcw, Volume2 } from 'lucide-react'
 import { run } from '../../code/runtime.mjs'
 import program from '../../code/examples/contact.aru'
 import { spellInteger } from '../../studio/count/arithmetic.mjs'
-import { allThreads, href, inThread, itemLink, threadLink, threadName, threads, useSite, voice, wordLink } from './model'
-import { Choices, Cover, Fold, Glyph, ItemList, Missing, News, PageHead, SectionHead } from './ui'
+import { allThreads, href, inThread, itemLink, threadLink, threadName, threads, useSite, voice } from './model'
+import { Sing } from './Song'
+import { Cover, Fold, Glyph, ItemList, Missing, News, PageHead, SectionHead } from './ui'
 
 const greeting = [
   ['a.', 'Peace.', 'a', 'Let your jaw open. The point rests low inside a bowl.'],
@@ -57,60 +58,6 @@ function Count() {
     <div className="actions">
       <span className="mini">Try</span>{[0,4,5,9,25,1010].map(v =>
         <button key={v} className="tag" aria-pressed={String(v)===input} onClick={() => set(String(v))}>{v}</button>)}
-    </div>
-  </div>
-}
-
-const arrangements = [
-  ['Mi-gu-voices.mp3','Sampled voices'], ['Mi-gu-sung.mp3','Electronic'], ['Mi-gu.mp3','Backing'],
-] satisfies [string, string][]
-
-function Sing() {
-  const player = useRef<HTMLAudioElement>(null)
-  const {data, notice} = useSite()
-  const [choice, set] = useState(arrangements[0][0])
-  const transition = useRef<{time:number; active:boolean} | null>(null)
-  const [t, track] = useState(0)
-  const cues = (data.items.find(i => i.file === 'Mi-gu.mp4')?.cues ?? []).filter(c => c[2].includes('\n'))
-  const at = Math.max(0, cues.filter(c => c[0] <= t).length - 1)
-  const [key, en] = cues[at]?.[2].split('\n') ?? ['mi-gu', 'Belonging']
-  function resume(audio: HTMLAudioElement) {
-    audio.play().catch(() => notice('Press play to hear this part.'))
-  }
-  function change(file: string) {
-    const audio = player.current
-    if (!audio || file === choice) return
-    transition.current ??= {time: audio.currentTime, active: !audio.paused}
-    set(file)
-  }
-  function restore(audio: HTMLAudioElement) {
-    const next = transition.current
-    if (!next) return
-    transition.current = null
-    audio.currentTime = Math.min(next.time, audio.duration)
-    if (next.active) resume(audio)
-  }
-  function jump(index: number) {
-    const audio = player.current!
-    audio.currentTime = cues[index][0]
-    resume(audio)
-  }
-  return <div className="lab song">
-    <h2>Mi-gu <em>· Belonging</em></h2>
-    <p>Switch voices at the same moment in the song, or sing with just the backing.</p>
-    <Choices label="Arrangement" value={choice} choose={change} choices={arrangements}/>
-    <div className="lyric">
-      <button className="icon" aria-label="Previous line" disabled={at <= 0} onClick={() => jump(at-1)}><ChevronLeft/></button>
-      <div><Glyph>{key}</Glyph><b>{key}</b><p>{en}</p></div>
-      <button className="icon" aria-label="Next line" disabled={at+1 >= cues.length} onClick={() => jump(at+1)}><ChevronRight/></button>
-    </div>
-    <audio controls ref={player} src={choice} aria-label="Mi-gu" preload="metadata"
-      onLoadedMetadata={e => restore(e.currentTarget)}
-      onTimeUpdate={e => { if (!transition.current) track(e.currentTarget.currentTime) }}/>
-    <div className="actions">
-      <a href={wordLink('mi-ki')} className="text-link">mi-ki · loneliness</a>
-      <ArrowRight size={15}/>
-      <a href={wordLink('mi-gu')} className="text-link">mi-gu · belonging</a>
     </div>
   </div>
 }
