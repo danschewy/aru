@@ -29,12 +29,13 @@ SYLLABLES = {
     'site/syllables/' + path.name for path in (SITE / 'syllables').glob('*.wav')
     if re.fullmatch(r'[0-9]{2}(-[1-4])?\.wav', path.name)
 }
+WORD_AUDIO = ('a-ru a i-ti u-ya wa he he-pe-hi la-a la-ho wa-ta la-da-mi la-da-so mi-ki mi-gu mi-mu '
+              'la-do la-ru ba-wa ba-la ya-wa le-do da-do la-de la-da').split()
 SHELL = {
     *SYLLABLES,
     'index.html', 'og.png', 'site/aru.js', 'site/style.css', 'site/catalog.js', 'site/version.json', 'site/mark.svg',
     'site/fonts/roman.woff2', 'site/fonts/italic.woff2', 'site/fonts/OFL.txt',
-    *('site/words/' + word + '.mp3' for word in
-      'a-ru a i-ti u-ya wa he he-pe-hi la-a la-ho wa-ta la-da-mi la-da-so mi-ki mi-gu mi-mu'.split()),
+    *('site/words/' + word + '.mp3' for word in WORD_AUDIO),
     'site/art/lake.webp', 'site/art/threads.webp', 'site/notices.txt',
 }
 # Files linked from the original lessons and their notes, outside the main shelf.
@@ -193,9 +194,20 @@ def catalog():
     for entry in updates:
         entries.setdefault(entry['file'], (entry['thread'], entry['file'], entry['title'], entry['note']))
 
+    # Drafts and practice sheets remain independently downloadable. A spelling in
+    # the starter list always takes precedence over an earlier proposed version.
+    words = read_table('Words.tsv', ('key', 'en', 'form', 'ipa'))
+    keys = {word['key'] for word in words}
+    drafts = read_table('Aru-drafts.tsv', ('key', 'en', 'form', 'ipa', 'group', 'parts', 'reminder', 'source'))
+    proposals = [word for word in drafts if word['key'] not in keys]
+    for word in words + proposals:
+        if word['key'] in WORD_AUDIO:
+            word['recorded'] = True
+    columns = ('lesson', 'key', 'en')
+    readings = read_table('Readings.tsv', columns)
+    practice = read_table('Aru-practice.tsv', columns)
     result = dict(items=[resource(*values) for values in entries.values()], updates=updates,
-                  letters=read_letters(), words=read_table('Words.tsv', ('key', 'en', 'form', 'ipa')),
-                  readings=read_table('Readings.tsv', ('lesson', 'key', 'en')))
+                  letters=read_letters(), words=words, proposals=proposals, readings=readings + practice)
     if not result['words'] or not result['readings']:
         raise ValueError('The word and reading lists must both be populated.')
     result['revision'] = hashlib.sha256(encode(result)).hexdigest()[:16]
@@ -260,7 +272,7 @@ if __name__ == '__main__':
     try:
         index = refresh()
         print('Aru · ' + ' · '.join(f'{len(index[key])} {key}' for key in
-                                    ('items', 'updates', 'letters', 'words', 'readings')))
+                                    ('items', 'updates', 'letters', 'words', 'proposals', 'readings')))
         if options.dist:
             dest = ROOT / 'dist'
             if dest.is_symlink() or (dest.exists() and not (dest / '.aru-build').is_file()):

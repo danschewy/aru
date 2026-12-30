@@ -4,6 +4,8 @@
 
 The narration for *A first conversation*, its separate **u** and **yu** examples, and the English and Aru speech in *First breath*, *Love and time*, *Awe and fear* and the *wao* examples were generated with OpenAI Sound. I selected, trimmed and level-matched the excerpts. Some phrases were resequenced and the joins faded. The moving pitch marks follow the recorded voice. These are possible performances of an invented language. The reference tap and longer trill are different sounds in the chart.
 
+*The last piece*, *One circle*, *Fruit and seed* and the related dictionary recordings use edited excerpts from synthetic voices generated with OpenAI Sound. Individual syllables from several performances were joined for some words, including *la-do* and *la-ru*. The spelling and IPA record the intended pronunciation. The illustrations in these lessons, *Changing things*, *Two ways to ask* and the field book *Aru in circles* are original drawings made in code. The field book uses Aru lettering and Noto type.
+
 The long film includes all 23 core recordings and eight selected examples from the extended chart. The companion covers all 52 extended examples. The vowels in the pronunciation comparison have a synthetic voice. The 75 reference clips and the Russian words use human voices.
 
 The 35-second *Numbers in Aru* lesson uses a synthetic teaching voice generated with OpenAI Sound. The counter and tapping exercise play the five digit syllables cut from that lesson. The fingertip exercise also uses the human recordings of the 23 core sounds and ŋ from the chart below. Its listening and tapping gestures are optional design proposals.

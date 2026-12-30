@@ -1,7 +1,7 @@
 import { useRef, useState, type PointerEvent } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Eraser, Pencil, Play, Undo2 } from 'lucide-react'
 import { useFilter } from './hooks'
-import { fold, href, itemLink, matches, proposalSource, spoken, tokens, useSite, voice, wordLink, type Entry, type Letter, type Reading } from './model'
+import { fold, href, itemLink, inCircle, matches, tokens, useSite, voice, wordLink, type Entry, type Letter, type Reading } from './model'
 import { Choices, Empty, Filter, Fold, Glyph, Listen, Missing, PageHead, Save, SectionHead } from './ui'
 
 function Pad({letter}: {letter: Letter}) {
@@ -120,7 +120,7 @@ function WordList({words}: {words: Entry[]}) {
         <b>{w.key}{w.form === 'proposal' && <small>Proposed</small>}</b>
         <span>{w.en}</span>
       </a>
-      {spoken.has(w.key) && <Listen path={voice(w.key)} title={w.key}/>}
+      {w.recorded && <Listen path={voice(w.key)} title={w.key}/>}
       <Save id={wordLink(w.key)} title={w.key}/>
     </div>)}
   </div>
@@ -135,6 +135,7 @@ function Examples({readings}: {readings: Reading[]}) {
       index % 2 && words.some(w => w.key === fold(token)) ? <a href={wordLink(fold(token))} key={index}>{token}</a> : token
     )}</p>
     <p>{row.en}</p>
+    <a className="small" href={inCircle(row.key)} aria-label={'Read in a circle · ' + row.key}>Read in a circle</a>
   </article>)}</div>
 }
 
@@ -170,7 +171,10 @@ export function Dictionary() {
     </div>
     <div className="spread count">
       <span aria-live="polite">{count} {examples ? (count === 1 ? 'reading' : 'readings') : (count === 1 ? 'word' : 'words')}</span>
-      <a href={examples ? 'Readings.tsv' : 'Words.tsv'} download>Download {examples ? 'readings' : 'word list'} · TSV</a>
+      <div className="actions">
+        <a href={examples ? 'Readings.tsv' : 'Words.tsv'} download>{examples ? 'Readings' : 'Word list'} · TSV</a>
+        <a href={examples ? 'Aru-practice.tsv' : 'Aru-drafts.tsv'} download>{examples ? 'Practice' : 'Proposals'} · TSV</a>
+      </div>
     </div>
     {count ? <Fold key={[mode,query,form,lesson].join('|')} count={count} limit={examples ? 12 : 32} noun={examples ? 'readings' : 'words'}>
       {cap => examples ? <Examples readings={readings.slice(0,cap)}/> : <WordList words={entries.slice(0,cap)}/>}
@@ -184,8 +188,9 @@ export function Word() {
   const {data, current, words} = useSite()
   const word = words.find(w => w.key === current.key)
   if (!word) return <Missing/>
-  const source = word.form === 'proposal' && data.items.find(i => i.file === proposalSource(word.key))
+  const source = word.source && data.items.find(i => i.file === word.source)
   const roots = word.key.split('-')
+  const parts = word.parts?.split(' · ') ?? roots
   const readings = data.readings.filter(r => tokens(r.key).includes(word.key))
   const others = words.filter(w => w.key !== word.key && w.key.split('-').some(k => roots.includes(k))).slice(0,6)
   const letters = word.key.split('').filter(k => k !== '-').map(k => data.letters.find(l => l.key === k))
@@ -201,10 +206,11 @@ export function Word() {
         <h1>{word.key}</h1>
         <h2>{word.en}</h2>
         <div className="actions"><span className="ipa">/{word.ipa}/</span>
-          {spoken.has(word.key) && <Listen path={voice(word.key)} title={word.key} label="Hear the word"/>}
+          {word.recorded && <Listen path={voice(word.key)} title={word.key} label="Hear the word"/>}
         </div>
+        {word.reminder && <p className="small muted">{word.reminder}</p>}
         {source && <a className="text-link" href={itemLink(source.file)}>{source.title} <ArrowRight/></a>}
-        {roots.length > 1 && <div className="parts">{roots.map((r,i) => {
+        {parts.length > 1 && <div className="parts">{parts.map((r,i) => {
           const root = words.find(v => v.key === r)
           return root && <a key={i} href={wordLink(r)}><b>{r}</b> {root.en}</a>
         })}</div>}
@@ -227,6 +233,7 @@ export function Word() {
     {!!others.length && <section><SectionHead title="Shared roots"/><WordList words={others}/></section>}
     <div className="actions">
       <a className="button" href={itemLink('Write.html')}><Pencil size={17}/> Try writing</a>
+      <a className="text-link" href={inCircle(word.key)}>Read in a circle <ArrowRight/></a>
       <a className="text-link" href="#dictionary"><BookOpen size={16}/> Browse words</a>
     </div>
   </div>

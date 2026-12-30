@@ -104,7 +104,7 @@ function App({seed}: {seed: Catalog}) {
   }, [])
   const {data, check, sync, checked, markRead, hasNew} = useCatalog(seed, notice)
   const {playing, play} = usePreviewAudio(notice)
-  const words = useMemo(() => lexicon(data.words), [data.words])
+  const words = useMemo(() => lexicon(data.words, data.proposals), [data.words, data.proposals])
   const [saved, setSaved] = useState(() => {
     const ids = readStore<string[]>('saved', [])
     return Array.isArray(ids) ? ids.filter(n => typeof n === 'string') : []

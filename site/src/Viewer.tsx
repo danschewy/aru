@@ -18,7 +18,9 @@ function Files({item}: {item: Item}) {
 function Tool({item}: {item: Item}) {
   const { current } = useSite()
   const lesson = current.query.get('lesson') || ''
-  const src = item.file + (/^[a-zA-Z0-9_-]+$/.test(lesson) ? '#' + lesson : '')
+  const reading = item.file === 'One-circle.html' && current.query.get('read')
+  const src = reading ? item.file + '#read=' + encodeURIComponent(reading)
+    : item.file + (/^[a-zA-Z0-9_-]+$/.test(lesson) ? '#' + lesson : '')
   const [big, expand] = useState(false)
   const frame = useRef<HTMLIFrameElement>(null)
   useEffect(() => {
@@ -45,7 +47,7 @@ function Tool({item}: {item: Item}) {
         </button>
       </div>
     </div>
-    <iframe src={src} title={item.title} ref={frame} allowFullScreen allow="clipboard-write"/>
+    <iframe key={src} src={src} title={item.title} ref={frame} allowFullScreen allow="clipboard-write"/>
   </div>
 }
 

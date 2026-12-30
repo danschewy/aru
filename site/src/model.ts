@@ -15,7 +15,10 @@ export type Item = Download & {
   text?: string
 }
 export type Note = { file: string; thread: string; title: string; note: string; date: string }
-export type Entry = { key: string; en: string; form: string; ipa: string }
+export type Entry = {
+  key: string; en: string; form: string; ipa: string
+  source?: string; parts?: string; reminder?: string; recorded?: boolean
+}
 export type Reading = { key: string; lesson: string; en: string }
 export type Letter = {
   key: string
@@ -35,6 +38,7 @@ export type Catalog = {
   items: Item[]
   updates: Note[]
   words: Entry[]
+  proposals?: Entry[]
   readings: Reading[]
   letters: Letter[]
   revision: string
@@ -66,22 +70,12 @@ export function inThread(item: Item, id: string, data: Catalog) {
   return item.thread === id || data.updates.some(u => u.thread === id && u.file === item.file)
 }
 
-// Proposals stay separate until the word list adopts them. Link each back to its source.
-const proposals: (Entry & {source: string})[] = [
-  {key: 'la-a', en: 'flower', ipa: 'la.a', form: 'proposal', source: 'Flower-wows.html'},
-  {key: 'le-de', en: 'dawn', ipa: 'le.de', form: 'proposal', source: 'Light-and-time.html'},
-  {key: 'le-do', en: 'dusk', ipa: 'le.do', form: 'proposal', source: 'Light-and-time.html'},
-  {key: 'la-da-da', en: 'horse', ipa: 'la.da.da', form: 'proposal', source: 'Horse.html'},
-  {key: 'me-wi', en: 'cup', ipa: 'me.wi', form: 'proposal', source: 'Objects.html'},
-  {key: 'me-a', en: 'door', ipa: 'me.a', form: 'proposal', source: 'Objects.html'},
-  {key: 'me-la-ti', en: 'bed', ipa: 'me.la.ti', form: 'proposal', source: 'Objects.html'},
-]
-export function proposalSource(key: string) { return proposals.find(p => p.key === key)?.source }
-export function lexicon(words: Entry[]) {
-  return [...words, ...proposals.filter(p => !words.some(w => w.key === p.key))].sort((a,b) => a.key.localeCompare(b.key))
+// Older offline catalogs only carry the starter vocabulary.
+export function lexicon(words: Entry[], proposals: Entry[] = []) {
+  return [...words, ...proposals].sort((a,b) => a.key.localeCompare(b.key))
 }
 
-export const spoken = new Set('a-ru a i-ti u-ya wa he he-pe-hi la-a la-ho wa-ta la-da-mi la-da-so mi-ki mi-gu mi-mu'.split(' '))
+export const inCircle = (key: string) => itemLink('One-circle.html') + '?read=' + encodeURIComponent(key)
 export function voice(name: string) {
   return 'site/words/' + name + '.mp3'
 }

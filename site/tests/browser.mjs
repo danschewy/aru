@@ -399,6 +399,54 @@ async function mobile(p) {
   }
 }
 
+async function fieldBook(p) {
+  const jump = async (target, line) => {
+    await target.click()
+    const reader = p.frameLocator('iframe[src^="One-circle.html"]')
+    const source = reader.locator('#source')
+    // The input is parsed before the inline font outlines and reader logic.
+    await reader.locator('#picture[aria-label] path').first().waitFor({state:'attached'})
+    assert.equal(await source.inputValue(),line)
+    await reader.getByRole('button',{name:'One spot',exact:true}).click()
+    await reader.locator('#step').waitFor()
+    await reader.getByRole('button',{name:'Circle',exact:true}).click()
+    await sizeCheck(p)
+  }
+  await route(p,'dictionary','.word-list')
+  await p.getByLabel('Word form').selectOption('proposal')
+  await p.getByLabel('Search Aru or English').fill('fruit')
+  await p.locator('.word-list a[href="#word/la-do"]').click()
+  await p.getByRole('button',{name:'Hear the word la-do'}).click()
+  await p.locator('.word-focus a[href="#item/The-last-piece.html"]').waitFor()
+  assert.match(await p.locator('.word-focus').innerText(),/open palm|palm under/)
+  await jump(p.locator('a[href="#item/One-circle.html?read=la-do"]'),'la-do')
+  await route(p,'word/la-do-wu','.parts')
+  assert.equal(await p.locator('.parts a').first().getAttribute('href'),'#word/la-do')
+  await route(p,'word/mi-a','.word-focus a[href="#item/Two-questions.html"]')
+  const ask = 'i yi lo.+ u mi-a?'
+  await jump(p.getByRole('link',{name:'Read in a circle · '+ask,exact:true}),ask)
+  await route(p,'item/Two-questions.html','iframe[src="Two-questions.html"]')
+  const study = p.frameLocator('iframe')
+  await study.locator('#question svg').waitFor()
+  const question = await study.locator('#form').innerText()
+  await study.getByRole('button',{name:'Check in',exact:true}).click()
+  assert.equal(await study.locator('#form').innerText(), question)
+  assert.equal(await study.locator('#before').innerText(),'i nu u.')
+  await study.locator('#options button').first().click()
+  assert.match(await study.locator('#answer').innerText(),/I need space/)
+  await route(p,'item/Changing-things.html','iframe[src="Changing-things.html"]')
+  await p.frameLocator('iframe').locator('#menu button').first().waitFor()
+  await route(p,'item/The-last-piece.html','iframe[src="The-last-piece.html"]')
+  await p.frameLocator('iframe').locator('#menu button').first().waitFor()
+  await route(p,'item/Fruit-and-seed.mp3','audio[src="Fruit-and-seed.mp3"]')
+  const seconds = await p.locator('audio[src="Fruit-and-seed.mp3"]').evaluate(async a => {
+    await a.play()
+    a.pause()
+    return a.duration
+  })
+  assert.ok(seconds > 1 && seconds < 6)
+}
+
 async function allTools(p) {
   const list = await p.evaluate(() => window.aruCatalog.items.filter(i=>i.kind==='Tool').map(i=>i.file))
   for (const file of list) {
@@ -417,7 +465,7 @@ async function allTools(p) {
 
 async function layout(p) {
   for (const [hash,locator] of [['home','.hero'],['alphabet/a','.letter-picker'],['dictionary','.word-list'],
-    ['word/la-da-mi','.word-focus'],['library','.resource'],['thread/language','.greeting'],
+    ['word/la-da-mi','.word-focus'],['word/la-do-wu','.parts'],['word/mi-a','.word-focus a[href="#item/Two-questions.html"]'],['library','.resource'],['thread/language','.greeting'],
     ['learn/numbers','.number-entry'],['learn/music','.song'],['learn/code','.program'],
     ['updates','.sync-state'],['saved','.empty'],['item/Aru.mp4','.cue-list'],['item/site%2FGuide.md','.prose']]) {
     await route(p,hash,locator)
@@ -440,7 +488,7 @@ async function offline(p) {
   await p.frameLocator('iframe').locator('#code').waitFor()
 }
 
-const tests = { endpoints, interactions, music, player, updates, mobile, layout, allTools, offline }
+const tests = { endpoints, interactions, music, player, updates, mobile, layout, fieldBook, allTools, offline }
 const selected = process.argv.slice(2)
 try {
   if (local) await start()
@@ -451,9 +499,9 @@ try {
     try {
       if (name === 'endpoints') { await endpoints(); console.log('Passed · '+name) }
       else if (name === 'mobile') await inBrowser(webkit,'mobile WebKit',test,true)
-      else if (name === 'music') {
+      else if (name === 'music' || name === 'fieldBook') {
         await inBrowser(chromium, name, test)
-        await inBrowser(webkit, 'music on mobile WebKit', test, true)
+        await inBrowser(webkit, name + ' on mobile WebKit', test, true)
       }
       else await inBrowser(chromium, name, test)
     } catch (e) {

@@ -11,6 +11,14 @@ Look at the lake and pick a point to hear a word. The cat is *la-da-mi*. The dog
 - **Music.** In [Se-ro](../Se-ro.html), draw notes for one voice and listen to the other voice answer.
 - **Code.** In the [editor](../Program.html), leave a question unanswered. Compare the result with saying *fa*, “I’m not sure.”
 
+## Take one thought outside
+
+Try saying *le-do, la-do da-do.* At dusk, the fruit falls. Open [One circle](../One-circle.html) to read the whole thought. Switch to **One spot** to bring each word to the middle. Look back whenever you like. [Hear fruit and seed](../Fruit-and-seed.mp3), then choose what to do with [the last piece](../The-last-piece.html).
+
+In [Two ways to ask](../Two-questions.html), two people notice the scent of a magnolia. Try asking *u mi fa?* twice. Once you are curious. The second time you’ve drawn the flower closer and your friend’s expression has changed. See what you do with the answer.
+
+Follow a mended cup and try inventing a word for a new tool in [Changing things](../Changing-things.html). Take the [field book](../Aru-in-circles.pdf) and a pencil outdoors. Pages 13–15 list the proposals separately from the starter vocabulary. For an offline copy, download the ZIP beside the book, unpack it and open Start-here.html.
+
 ## The website edition
 
 The lake and the four thread illustrations were made with OpenAI’s image generation tool. The Aru lettering comes from the project’s own typefaces. Text headings use Fraunces under the [SIL Open Font License](fonts/OFL.txt).

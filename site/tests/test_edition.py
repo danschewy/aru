@@ -83,6 +83,45 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(all(l['strokes'] and l['sound'] in self.files for l in letters))
         self.assertTrue(all(word['ipa'] and word['en'] for word in self.catalog['words']))
 
+    def test_field_lessons(self):
+        names = release_files(self.catalog, 'language')
+        self.assertTrue({'Two-questions.html', 'One-circle.html', 'The-last-piece.html',
+                         'Changing-things.html', 'Aru-in-circles.pdf', 'Aru-in-circles.zip', 'Aru-practice.tsv',
+                         'Aru-drafts.tsv', 'Fruit-and-seed.wav', 'Fruit-and-seed.mp3'} <= names)
+        main = {w['key'] for w in self.catalog['words']}
+        drafts = self.catalog['proposals']
+        keys = main | {w['key'] for w in drafts}
+        self.assertEqual(len(keys), len(main) + len(drafts))
+        self.assertTrue({'la-do', 'mi-a', 'ge-ti', 'sa-ma'} <= keys)
+        used = {k for line in self.catalog['readings']
+                for k in re.findall(r'[a-z]+(?:-[a-z]+)*', line['key'])}
+        for w in drafts:
+            with self.subTest(word=w['key']):
+                self.assertEqual(w['form'], 'proposal')
+                self.assertIn(w['source'], self.items)
+                self.assertIn(w['key'], used)
+                self.assertTrue(w['ipa'] and w['en'] and w['reminder'])
+                parts = w['parts'].split(' · ')
+                self.assertEqual(w['key'], '-'.join(parts))
+                self.assertTrue(set(parts) <= keys)
+        recorded = {w['key'] for w in self.catalog['words'] + drafts if w.get('recorded')}
+        self.assertTrue({'la-do', 'la-ru', 'ba-wa', 'ya-wa', 'ba-la'} <= recorded)
+        for word in recorded:
+            self.assertIn(f'site/words/{word}.mp3', self.files)
+
+    def test_field_archive(self):
+        editions = {'Aru-in-circles.pdf', 'Two-questions.html', 'One-circle.html',
+                    'Changing-things.html', 'The-last-piece.html', 'Aru-drafts.tsv',
+                    'Aru-practice.tsv', 'Words.tsv', 'Readings.tsv', 'Fruit-and-seed.mp3',
+                    'Fruit-and-seed.wav'}
+        files = editions | {'Start-here.html', 'About.txt', 'Fraunces-OFL.txt'}
+        with zipfile.ZipFile(refresh.ROOT / 'Aru-in-circles.zip') as archive:
+            self.assertIsNone(archive.testzip())
+            self.assertCountEqual(archive.namelist(), ('Aru in circles/' + f for f in files))
+            # The starter edition may change independently of the snapshot.
+            for f in editions - {'Words.tsv', 'Readings.tsv'}:
+                self.assertTrue(archive.read('Aru in circles/' + f) == (refresh.ROOT / f).read_bytes(), f)
+
     def test_music_clips(self):
         lines = [text.splitlines()[0] for _, _, text in self.items['Mi-gu.mp4']['cues'] if '\n' in text]
         self.assertEqual(len(lines), 22)
