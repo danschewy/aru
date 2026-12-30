@@ -14,6 +14,7 @@ let url = process.env.ARU_URL
 let server
 const tools = process.env.ARU_TOOLS !== '0'
 const timeout = 15000
+const aruHosts = ['aru.dance','www.aru.dance']
 
 async function start() {
   server = spawn('python3', ['-B', 'site/serve.py', '--port', '0'], {
@@ -31,42 +32,62 @@ async function start() {
 async function endpoints() {
   const agent = await chromium.launch()
   try {
-    const context = await agent.newContext()
-    const response = await context.request.get(url)
-    assert.equal(response.status(),200)
+    const page = await agent.newPage()
+    const navigate = async address => {
+      const result = await page.goto(address,{waitUntil:'domcontentloaded'})
+      assert.equal(result.status(),200,address)
+      return result
+    }
+    const response = await navigate(url)
     const raw = await response.text()
     assert.match(raw, /property="og:image" content="https:\/\/aru\.dance\/og\.png"/)
-    if (['aru.dance','www.aru.dance'].includes(new URL(url).hostname)) {
-      for (const host of ['aru.dance','www.aru.dance']) {
+
+    // Use the browser's document base, including any domain and trailing-slash redirects.
+    const assets = await page.evaluate(async () => {
+      const image = await fetch('og.png')
+      const png = await image.arrayBuffer()
+      if (png.byteLength < 24) throw Error('Incomplete share image, HTTP ' + image.status)
+      const head = new DataView(png)
+      const video = await fetch('Aru.mp4', {headers:{Range:'bytes=0-63'}})
+      const files = ['updates/language.json', 'site/refresh.py', 'site/src/App.tsx']
+      const excludedFiles = await Promise.all(files.map(async file => [file,(await fetch(file)).status]))
+      return {
+        image: [image.status, image.headers.get('content-type'), head.getUint32(16), head.getUint32(20)],
+        video: [video.status,video.headers.get('content-range'),(await video.blob()).size],
+        excludedFiles,
+      }
+    })
+    assert.deepEqual(assets.image,[200,'image/png',1200,630])
+    assert.equal(assets.video[0],206)
+    assert.match(assets.video[1],/^bytes 0-63\/\d+$/)
+    assert.equal(assets.video[2],64)
+    for (const [file,status] of assets.excludedFiles) assert.equal(status,404,file)
+
+    if (aruHosts.includes(new URL(response.url()).hostname)) {
+      for (const host of aruHosts) {
         const base = 'https://' + host
-        const direct = await context.request.get(base + '/?source=test', {maxRedirects:0})
-        assert.equal(direct.status(),200,host)
+        const direct = await navigate(base + '/?source=test')
+        assert.equal(direct.request().redirectedFrom(),null,host)
         assert.match(await direct.text(), /<link rel="canonical" href="https:\/\/aru\.dance\/"/)
         for (const [from,to] of [['/aru','/'],['/aru/','/'],['/aru/site/version.json','/site/version.json']]) {
-          const redirected = await context.request.get(base + from + '?source=legacy')
-          assert.equal(redirected.status(),200,host + from)
+          const redirected = await navigate(base + from + '?source=legacy')
           assert.equal(redirected.url(),base + to + '?source=legacy')
         }
       }
-    }
-    const image = await context.request.get(new URL('og.png',url).href)
-    assert.equal(image.status(),200)
-    assert.match(image.headers()['content-type'],/^image\/png/)
-    const png = await image.body()
-    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630])
-    const res = await context.request.get(new URL('Aru.mp4',url).href, {headers:{Range:'bytes=0-63'}})
-    assert.equal(res.status(), 206)
-    assert.equal((await res.body()).length, 64)
-    assert.match(res.headers()['content-range'], /^bytes 0-63\/\d+$/)
-    for (const bad of ['updates/language.json', 'site/refresh.py', 'site/src/App.tsx']) {
-      const badRes = await context.request.get(new URL(bad, url).href)
-      assert.equal(badRes.status(), 404, bad)
     }
   } finally { await agent.close() }
 }
 
 function collect(page, fail) {
   page.setDefaultTimeout(timeout)
+  // Each address must work even when the visitor's resolver has cached a miss for the other.
+  const hostname = new URL(url).hostname
+  if (aruHosts.includes(hostname)) {
+    page.on('request', request => {
+      const host = new URL(request.url()).hostname
+      if (aruHosts.includes(host) && host !== hostname) fail.push('Cross-domain dependency on ' + host)
+    })
+  }
   page.on('pageerror', e => fail.push(e.message.slice(0,200)))
   page.on('response', r => {
     if (r.status() >= 400 && !r.url().endsWith('/site/version.json')) {
