@@ -8,6 +8,8 @@ The long film includes all 23 core recordings and eight selected examples from t
 
 The 35-second *Numbers in Aru* lesson uses a synthetic teaching voice generated with OpenAI Sound. The counter and tapping exercise play the five digit syllables cut from that lesson. The fingertip exercise also uses the human recordings of the 23 core sounds and ŋ from the chart below. Its listening and tapping gestures are optional design proposals.
 
+*A trillion on one hand* continues the counting voice. OpenAI Sound generated the synthetic narration and the original instrumental score. I timed the two spoken counts to the animation and reused a clear *zu* from the same reading for the final beat. Both versions use Aru Open and Count, Noto Sans and [Fraunces](https://github.com/undercasetype/Fraunces).
+
 ## Two Russian words
 
 The original Ogg files are embedded without edits in the soft and hard L comparison. These are two different voices.
