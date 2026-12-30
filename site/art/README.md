@@ -1,6 +1,6 @@
 # Aru illustrations
 
-The built-in image generation tool produced the two prints for the website. Both are stored as WebP files. The four thread images are regions of one print. The marks in the interface come from the Aru typefaces.
+The built-in image generation tool produced three prints for the website and its share card. The originals here are stored as WebP files. The four thread images are regions of one print. The marks in the interface come from the Aru typefaces.
 
 ## Lake
 

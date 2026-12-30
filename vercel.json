@@ -5,17 +5,17 @@
   "redirects": [
     {
       "source": "/aru",
-      "destination": "https://aru.dance/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/aru/",
-      "destination": "https://aru.dance/",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/aru/:path*",
-      "destination": "https://aru.dance/:path*",
+      "destination": "/:path*",
       "permanent": true
     }
   ],

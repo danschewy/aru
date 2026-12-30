@@ -13,7 +13,7 @@ Each ongoing Aru thread owns one JSON array in this directory. The four names ar
 ]
 ```
 
-Name a finished file directly inside `concepts/aru/`. Keep working files, private notes and large masters in subdirectories. No transcripts of conversations, file paths outside Aru, HTML in the notes or external URLs. Refresh the offline index after writing with `python3 concepts/aru/site/refresh.py` from the repository root. The live site also checks the shared folder while a page is open. No need to keep an agent running between milestones.
+Name a finished file directly inside `concepts/aru/`. Keep working files, private notes and large masters in subdirectories. No transcripts of conversations, file paths outside Aru, HTML in the notes or external URLs. Refresh the offline index after writing with `python3 concepts/aru/site/refresh.py` from the repository root. The local preview reads this folder while a page is open. Use the release steps below to update the public site.
 
 ## Web release
 

@@ -36,14 +36,18 @@ async function endpoints() {
     assert.equal(response.status(),200)
     const raw = await response.text()
     assert.match(raw, /property="og:image" content="https:\/\/aru\.dance\/og\.png"/)
-    if (new URL(url).hostname === 'aru.dance') {
-      for (const [from,to] of [['/aru','/'],['/aru/','/'],['/aru/site/version.json','/site/version.json']]) {
-        const redirected = await context.request.get(new URL(from,url).href)
-        assert.equal(redirected.status(),200,from)
-        assert.equal(redirected.url(),new URL(to,url).href)
+    if (['aru.dance','www.aru.dance'].includes(new URL(url).hostname)) {
+      for (const host of ['aru.dance','www.aru.dance']) {
+        const base = 'https://' + host
+        const direct = await context.request.get(base + '/?source=test', {maxRedirects:0})
+        assert.equal(direct.status(),200,host)
+        assert.match(await direct.text(), /<link rel="canonical" href="https:\/\/aru\.dance\/"/)
+        for (const [from,to] of [['/aru','/'],['/aru/','/'],['/aru/site/version.json','/site/version.json']]) {
+          const redirected = await context.request.get(base + from + '?source=legacy')
+          assert.equal(redirected.status(),200,host + from)
+          assert.equal(redirected.url(),base + to + '?source=legacy')
+        }
       }
-      const subdomain = await context.request.get('https://www.aru.dance/?source=www')
-      assert.equal(subdomain.url(),'https://aru.dance/?source=www')
     }
     const image = await context.request.get(new URL('og.png',url).href)
     assert.equal(image.status(),200)
