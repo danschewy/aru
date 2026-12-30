@@ -10,6 +10,7 @@ from refresh import ROOT, SITE, SHELL, catalog, public_files, regular
 
 GENERATED = {'site/aru.js', 'site/notices.txt', 'site/catalog.js', 'site/version.json'}
 SOURCE = {
+    'site/share.html', 'site/share.mjs', 'site/art/share.webp',
     'site/collection.json', 'site/tsconfig.json', 'site/build.mjs', 'site/refresh.py',
     'site/serve.py', 'site/edition.py', 'site/art/README.md', 'updates/README.md',
     'studio/language.py', 'studio/letters.py', 'studio/strokes.py', 'studio/clips.json',

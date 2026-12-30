@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import struct
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -36,6 +37,22 @@ class SiteTests(unittest.TestCase):
         cls.catalog = refresh.catalog()
         cls.files = refresh.public_files(cls.catalog)
         cls.items = {i['file']: i for i in cls.catalog['items']}
+
+    def test_share_preview(self):
+        html = (refresh.ROOT / 'index.html').read_text(encoding='utf-8')
+        meta = dict(re.findall(r'<meta (?:name|property)="([^"]+)" content="([^"]+)"', html))
+        self.assertEqual(meta['og:url'], 'https://www.danbrand.nyc/aru/')
+        self.assertEqual(meta['og:image'], meta['og:url'] + 'og.png')
+        self.assertEqual(meta['twitter:image'], meta['og:image'])
+        self.assertEqual(meta['twitter:card'], 'summary_large_image')
+        self.assertIn('og.png', self.files)
+        self.assertEqual(meta['og:image:type'], 'image/png')
+        self.assertTrue(meta['og:image:alt'])
+        header = (refresh.ROOT / 'og.png').read_bytes()[:24]
+        self.assertEqual(header[:8], b'\x89PNG\r\n\x1a\n')
+        dims = struct.unpack('>II',header[16:24])
+        self.assertEqual(dims, (1200,630))
+        self.assertEqual(dims, (int(meta['og:image:width']),int(meta['og:image:height'])))
 
     def test_available_material(self):
         for name in sorted(self.files - {'site/aru.js', 'site/catalog.js', 'site/notices.txt', 'site/version.json'}):

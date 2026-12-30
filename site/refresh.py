@@ -26,7 +26,7 @@ TYPES = {
     '.mid': 'Score', '.musicxml': 'Score', '.png': 'Print', '.webp': 'Print', '.jpg': 'Print',
 }
 SHELL = {
-    'index.html', 'site/aru.js', 'site/style.css', 'site/catalog.js', 'site/version.json', 'site/mark.svg',
+    'index.html', 'og.png', 'site/aru.js', 'site/style.css', 'site/catalog.js', 'site/version.json', 'site/mark.svg',
     'site/fonts/roman.woff2', 'site/fonts/italic.woff2', 'site/fonts/OFL.txt',
     *('site/words/' + word + '.mp3' for word in
       'a-ru a i-ti u-ya wa he he-pe-hi la-a la-ho wa-ta la-da-mi la-da-so mi-ki mi-gu mi-mu'.split()),
@@ -208,7 +208,7 @@ def public_files(data):
 
 
 def encode(data):
-    return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').encode()
+    return json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').encode()
 
 
 def refresh():
