@@ -1,0 +1,54 @@
+# Mi-gu  ·  Belonging
+# A small duet in 6/8. Count ONE two three FOUR five six.
+# A dotted beat takes three counts. Aru Code's own beat lasts half a second.
+si bpm, 72
+si pulse, 40 / bpm
+si d, 293.665
+si e, 329.628
+si fis, 369.994
+si a, 440
+si b, 493.883
+
+# xo plays the piano line. The cello answers one octave below.
+fi xo(hz, n)
+  lo hz, n * pulse
+  ro n * pulse
+ta
+
+fi xo-do(hz, n)
+  xo(hz / 2, n)
+ta
+
+po "i mi-ki."
+xo(d, 1)
+xo(fis, 2)
+xo(e, 1)
+ro 8 * pulse
+
+po "i ni fa?"
+xo(d, 1)
+xo(fis, 2)
+xo(e, 2)
+ro 7 * pulse
+
+po "i ni-gu. u yi ti?"
+xo-do(fis, 1)
+xo-do(a, 1)
+xo-do(b, 2)
+xo-do(a, 1)
+xo-do(fis, 5)
+xo-do(e, 2)
+
+po "i ti."
+xo(d, 1)
+xo(fis, 2)
+xo(e, 3)
+ro 6 * pulse
+
+# Keep the last vowel going as the note falls from E to D.
+po "i mi-gu."
+xo-do(d, 2)
+xo-do(fis, 2)
+xo-do(e, 8)
+xo-do(d, 10)
+ro 2 * pulse

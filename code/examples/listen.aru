@@ -1,0 +1,15 @@
+si li, "u"
+si su, "i"
+
+fi yo-gu(ri-ro, li, su)
+  pa ri-ro + " " + li + " yo " + su + "."
+ta
+
+po yo-gu("ri", li, su)
+ro zu
+
+da li, su
+da su, "su"
+po yo-gu("ro-hi", li, su)
+
+po se-ri(li)

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-sky="dusk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aru · Light and time</title>
+<style>
+@font-face{font-family:"Aru Open";src:url(data:font/woff2;base64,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) format("woff2");font-display:block}
+:root{
+ color-scheme:light dark;
+ --ink:var(--foreground,light-dark(#211e1a,#fff4df));
+ --soft:color-mix(in srgb,var(--ink) 77%,transparent);
+ --line:color-mix(in srgb,var(--ink) 21%,transparent);
+ --warm:light-dark(#a33a21,#ffc892);--cool:light-dark(#14635c,#9edbc8);
+ --tint:color-mix(in srgb,var(--warm) 10%,transparent);
+ --body:var(--font-sans,system-ui,sans-serif);
+ --book:Georgia,"Times New Roman",serif;
+ --type:var(--font-mono,ui-monospace,monospace)
+}
+*{box-sizing:border-box}
+body{max-width:820px;margin:auto;color:var(--ink);font:15px/1.45 var(--body)}
+main{margin:0 auto}
+p,h1,figure{margin:0}
+button,select,input,summary{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;border-radius:var(--radius,9px)}
+:focus-visible{outline:2px solid var(--cool);outline-offset:3px}
+#lake{display:block;width:100%;height:auto;min-height:160px;aspect-ratio:900/289;border-radius:var(--radius,13px);overflow:hidden}
+#lake stop{transition:stop-color .88s ease}
+#lake g,#lake path,#lake circle,#lake use{transition:fill .88s,stroke .88s,opacity .75s,transform .97s cubic-bezier(.36,.03,.24,1)}
+:root[data-sky="dusk"]{
+ --top:#2a335e;--mid:#b66474;--edge:#ffc68a;
+ --sun:#ffe0a2;--far:#9a5d6b;--ridge:#554363;--land:#273449;--pine:#16293a;
+ --water:#d57c6c;--deep:#4e3e58;--rim:#ffbc70;--inkland:#0e202e;
+ --cloud:#ffb69e;--stars:.57;--flares:.9;--damp:.18;--dye:#e9a364
+}
+:root[data-sky="dawn"]{
+ --top:#5b709d;--mid:#efae99;--edge:#ffe6b4;
+ --sun:#fff3bd;--far:#ca8887;--ridge:#916380;--land:#455376;--pine:#363c57;
+ --water:#efae91;--deep:#6d7298;--rim:#ffd29c;--inkland:#222c47;
+ --cloud:#ffe5bd;--stars:.14;--flares:.1;--damp:.23;--dye:#f9b887
+}
+:root[data-sky="daylight"]{
+ --top:#3386b7;--mid:#93d0d5;--edge:#f2e8b3;
+ --sun:#fff6cc;--far:#7eafad;--ridge:#50888c;--land:#286366;--pine:#16474e;
+ --water:#7cbfc1;--deep:#2d818a;--rim:#fffad2;--inkland:#0c353b;
+ --cloud:#fff9dd;--stars:0;--flares:0;--damp:.25;--dye:#eeca7a
+}
+:root[data-sky="night"]{
+ --top:#090f2c;--mid:#1d3362;--edge:#50718d;
+ --sun:#ffdf8d;--far:#2b4668;--ridge:#203456;--land:#112642;--pine:#0c2032;
+ --water:#355472;--deep:#0f223e;--rim:#93c7ce;--inkland:#071422;
+ --cloud:#8fb0d5;--stars:1;--flares:1;--damp:.32;--dye:#ffce81
+}
+#sun{transform:translate(634px,147px)}
+#moon{transform:translate(643px,123px);opacity:0}
+#glitter{transform:translateX(634px)}
+[data-sky="dawn"] #sun{transform:translate(363px,146px)}
+[data-sky="dawn"] #glitter{transform:translateX(363px)}
+[data-sky="daylight"] #sun{transform:translate(497px,59px)}
+[data-sky="daylight"] #glitter{transform:translateX(497px)}
+[data-sky="night"] #sun{transform:translate(738px,217px);opacity:0}
+[data-sky="night"] #glitter{transform:translateX(584px)}
+[data-sky="night"] #moon{transform:translate(584px,65px);opacity:1}
+[data-sky="night"] #wisps{opacity:.07}
+[data-sky="dawn"] #wisps{transform:translateX(-22px)}
+[data-sky="daylight"] #wisps{transform:translateX(31px);opacity:.78}
+#moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0 0}
+#moments button{position:relative;padding:8px 2px 9px;border:1px solid transparent;line-height:1.13}
+#moments button b{display:block;font:normal 19px/1.18 var(--book)}
+#moments button span{display:inline-block;margin-top:3px;font:13px/1.2 var(--type);color:var(--soft)}
+#moments button:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+#moments button[aria-pressed=true]{color:var(--warm);background:var(--tint);border-color:color-mix(in srgb,var(--warm) 24%,transparent)}
+#moments button[aria-pressed=true] span{color:inherit}
+.aru{font:normal clamp(31px,6.7vw,54px)/1.22 "Aru Open";font-synthesis:none;white-space:nowrap;letter-spacing:normal}
+#phrase{text-align:center;padding:11px 0 13px}
+#reading{font:italic 20px/1.35 var(--book);color:var(--warm);margin:3px 0 1px}
+#meaning{font:normal 24px/1.3 var(--book);text-wrap:balance}
+.hot{color:var(--warm)}.green{color:var(--cool)}
+#phrase .future{font-size:clamp(23px,5.6vw,47px)}
+#options{display:flex;justify-content:center;align-items:center;gap:12px 22px;flex-wrap:wrap;margin-bottom:15px}
+#note{font-size:14px;color:var(--soft)}
+#tomorrow{font-size:13px;border:1px solid var(--line);border-radius:24px;padding:7px 13px;white-space:nowrap}
+#tomorrow[aria-pressed=true]{border-color:var(--warm);background:var(--tint);color:var(--warm)}
+#tomorrow:before{content:"＋";display:inline-block;margin-right:5px}
+#tomorrow[aria-pressed=true]:before{content:"✓"}
+#clock{border-top:1px solid var(--line);padding:15px 0 5px}
+#titlebar,#translated{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font:normal 23px/1.23 var(--book)}
+small{font-size:13px;color:var(--soft)}
+#titlebar small{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+#translated{justify-content:flex-start;gap:clamp(15px,4vw,36px);margin:9px 0 8px}
+#civil{display:flex;gap:4px;align-items:center;font:26px/1.2 var(--type);color:var(--cool)}
+.unit{display:inline-flex;position:relative}
+.unit:after{content:"";position:absolute;right:11px;top:44%;border:solid var(--soft);border-width:0 1.5px 1.5px 0;width:6px;height:6px;transform:rotate(45deg);pointer-events:none}
+select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:transparent;padding:7px 27px 7px 10px;border-radius:8px;font-variant-numeric:tabular-nums;line-height:1.35}
+option{background:Canvas;color:CanvasText}
+#number{min-width:0}
+#tones{font-size:clamp(20px,4.35vw,37px)}
+#spoken{font:italic 19px/1.25 var(--book);color:var(--cool)}
+details{font-size:13px;color:var(--soft);margin-top:8px}
+details p{margin:8px 0 0;max-width:74ch}
+summary{color:var(--cool);width:fit-content}
+#units{display:flex;gap:9px 18px;font:14px/1.3 var(--type);flex-wrap:wrap;margin:10px 0}
+#units b{color:var(--ink);font-weight:550}
+#breakdown{font-size:14px}
+#clockhint{color:var(--soft);font-size:13px;line-height:1.5}
+@media(min-width:950px){body{padding-block:27px}}
+@media(max-width:620px){
+ #moments{gap:4px;margin-top:8px}#moments button b{font-size:17px}
+ #moments button span{font-size:12px}#moments button{padding:9px 0}
+ #phrase{padding:9px 0 13px}#meaning{font-size:22px}#reading{font-size:18px}
+ #options{gap:8px 11px}#note{font-size:13px}#tomorrow{font-size:12px;padding:6px 10px}
+ #clock{padding-top:13px}h1{font-size:21px}#titlebar small{font-size:11px}
+ #translated{flex-wrap:wrap;gap:10px 20px;margin-top:10px}#tones{font-size:clamp(21px,7vw,33px)}
+ #number{width:100%}#spoken{font-size:18px}#civil{font-size:23px}
+ #phrase .future{font-size:7vw}
+ select{padding-block:4px}
+}
+@media(max-width:360px){#moments button b{font-size:15px}#meaning{font-size:20px}#options{flex-direction:column}#titlebar small{letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){#lake *{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<figure>
+<svg id="lake" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="view" viewBox="0 0 900 289" preserveAspectRatio="xMidYMid slice">
+<title id="view">A cat and a dog look out across a lake at dusk.</title>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1">
+ <stop stop-color="var(--top)"/><stop offset=".62" stop-color="var(--mid)"/><stop offset="1" stop-color="var(--edge)"/>
+ </linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="var(--water)"/><stop offset="1" stop-color="var(--deep)"/></linearGradient>
+ <radialGradient id="haze"><stop stop-color="var(--sun)" stop-opacity=".85"/><stop offset=".23" stop-color="var(--sun)" stop-opacity=".49"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+ <path id="spark" d="M0 -5Q.4 -.45 4.4 0Q.47 .4 0 5Q-.47 .35 -4.4 0Q-.44 -.45 0 -5Z"/>
+ <path id="fir" d="M0 -43l-4 12 2 -1 -6 11 4 -1 -7 11 5 -1 -8 12H14l-8 -12 5 1 -7 -12 4 2 -6 -11 2 1z"/>
+ <path id="leaf" d="M0 0Q3 -10 17 -8Q14 2 0 0Z"/>
+ <g id="sprig"><path d="M0 0q11 -11 16 -31" fill="none" stroke="var(--inkland)" stroke-width="1.7"/>
+ <use href="#leaf" transform="translate(6 -7) rotate(-105)"/><use href="#leaf" transform="translate(10 -13) rotate(7)"/><use href="#leaf" transform="translate(12 -19) rotate(-93)"/><use href="#leaf" transform="translate(14 -24) rotate(-25)"/></g>
+ <clipPath id="ripples"><rect x="0" y="185" width="900" height="104"/></clipPath>
+</defs>
+<path fill="url(#sky)" d="M0 0H900V189H0z"/>
+<g id="stars" fill="#ffecc6" opacity="var(--stars)"></g>
+<g id="sun"><circle r="124" fill="url(#haze)" opacity=".8"/><circle r="33" fill="var(--sun)"/></g>
+<g id="moon"><circle r="68" fill="url(#haze)" opacity=".25"/><path fill="#ffe3a3" d="M5 -26A26 26 0 1 0 25 9A24 24 0 0 1 5 -26"/></g>
+<g id="wisps" fill="var(--cloud)" opacity=".54">
+ <path d="M117 88c22 -6 49 -6 70 -6 19 -7 42 -7 59 -3 32 0 85 1 128 5 -83 0 -160 5 -257 4Z"/>
+ <path d="M142 96Q243 92 320 95Q252 98 142 96Z"/>
+ <path d="M526 111q38 -7 95 -8 19 -5 43 -2 41 -1 63 3 55 0 89 6Z"/>
+ <path d="M670 76q33 -6 56 -6 19 -5 39 -1 34 1 69 6Z"/>
+ <path d="M310 137q63 -7 116 -3T544 135Z"/>
+</g>
+<g id="birds" fill="none" stroke="var(--land)" stroke-width="1.9" stroke-linecap="round">
+ <path d="M399 68q7 -1 11 4 3 -8 11 -10M439 54q6 -1 10 4 4 -7 9 -7M457 78q4 -1 8 3 3 -5 7 -6"/>
+</g>
+<path fill="var(--far)" d="M0 122L57 97 90 84 156 124 201 111 247 94 283 114 319 125 349 157 385 151 425 131 440 129 477 103 509 119 543 144 572 139 602 156 645 161 708 134 730 114 757 108 793 82 870 109 900 123V193H0Z"/>
+<path fill="var(--edge)" opacity="var(--damp)" d="M381 155L474 106 452 132 462 129 422 150 451 145 416 165ZM223 121L247 94 277 113 257 107 271 119 249 111 250 116Z"/>
+<path fill="var(--ridge)" d="M0 121Q89 104 146 115Q195 121 267 154L307 160Q380 171 427 156L480 142Q500 137 521 141L596 163Q638 173 705 146Q814 99 900 106V190H0Z"/>
+<path fill="var(--land)" d="M0 122L74 136 119 135 276 173 395 185 0 190ZM900 98Q799 110 752 139T668 167Q639 179 531 186H900Z"/>
+<path fill="var(--pine)" d="M0 140Q90 121 172 149T327 185H0ZM900 125Q800 133 753 163L631 186H900Z"/>
+<g id="trees" fill="var(--pine)"></g>
+<path d="M0 185H900V289H0Z" fill="url(#water)"/>
+<g clip-path="url(#ripples)">
+ <path d="M0 185h344l-61 7 11 2 -80 9 44 1 -121 18L0 252ZM900 185H610l70 5 -43 4 63 1 -8 4 45 4 -27 1 190 26Z" fill="var(--land)" opacity=".6"/>
+ <path d="M0 185h290l-128 8 23 4 -185 22ZM900 185H688l129 7 -28 4 111 8Z" fill="var(--pine)" opacity=".7"/>
+ <g id="lines" fill="var(--rim)" opacity=".56"></g>
+ <g id="glitter" fill="var(--sun)">
+  <ellipse cx="0" cy="188" rx="96" ry="99" fill="url(#haze)" opacity=".48"/>
+  <g id="shine"></g>
+ </g>
+</g>
+<path d="M0 240Q165 233 246 243T394 251Q427 250 493 262L554 275Q591 278 626 289H0Z" fill="var(--inkland)"/>
+<path d="M900 214Q814 229 786 240T732 256L697 267 633 289H900Z" fill="var(--inkland)"/>
+<g id="bank" fill="var(--inkland)"></g>
+<!-- The companions share the shore, with a little room between them. -->
+<g fill="var(--inkland)">
+ <path d="M307 249Q297 241 304 228Q315 216 314 211Q302 207 302 198L302 184 312 190Q322 187 329 191L339 184 337 198Q340 208 325 213Q324 219 333 230Q339 241 332 252Z"/>
+ <path d="M316 246Q294 245 277 248C252 253 250 240 257 234" fill="none" stroke="var(--inkland)" stroke-width="7" stroke-linecap="round"/>
+ <path d="M350 251C346 229 364 218 362 199C360 191 358 183 362 177C373 166 393 166 401 177Q409 186 402 201Q398 222 412 234L416 256Z"/>
+ <path d="M368 177C356 175 342 194 347 205Q358 210 365 195L370 179ZM395 175C406 173 418 197 414 204Q400 213 396 196Z"/>
+ <path d="M402 251Q434 262 448 247Q455 237 448 231Q444 246 426 244L403 240Z"/>
+ <path d="M361 205Q383 213 401 205L401 210Q383 217 362 210Z" fill="var(--dye)"/>
+ <path d="M303 185L313 191Q320 188 328 191L338 186 329 194Q318 191 311 193Z" fill="var(--rim)" opacity=".56"/>
+ <path d="M364 178Q380 162 398 178Q381 167 364 178Z" fill="var(--rim)" opacity=".55"/>
+</g>
+<g id="tree" fill="var(--inkland)">
+ <path d="M16 276Q107 199 106 107Q78 57 11 48L1 39Q68 42 100 70Q90 15 50 0H117Q134 42 129 92Q186 84 223 42L277 4 227 53Q207 87 130 111Q141 191 162 221Q193 252 245 252L256 263Z"/>
+ <path d="M92 96Q90 38 151 1L185 -7Q113 43 118 91ZM172 80Q217 55 206 20Q231 53 187 78ZM170 87Q253 80 275 54L303 34Q267 86 184 92Z"/>
+ <path d="M0 0H350Q345 19 307 18Q313 49 270 42Q240 58 208 40Q196 65 159 56Q127 67 103 44Q70 58 39 45Q13 60 0 53Z"/>
+ <g id="leaves"></g>
+ <use href="#sprig" transform="translate(196 72) rotate(57)"/><use href="#sprig" transform="translate(264 65) rotate(81)"/>
+ <use href="#sprig" transform="translate(295 19) rotate(153)"/><use href="#sprig" transform="translate(333 7) rotate(129)"/>
+ <path d="M125 131Q129 179 144 211Q124 188 125 131Z" fill="var(--dye)" opacity=".36"/>
+</g>
+<g id="flies" fill="#ffdd8f" opacity="var(--flares)"></g>
+</svg>
+<figcaption>
+<nav id="moments" aria-label="Time of day">
+<button data-step="dawn" aria-pressed="false"><b>Dawn</b><span>le-de</span></button>
+<button data-step="daylight" aria-pressed="false"><b>Daylight</b><span>he-le</span></button>
+<button data-step="dusk" aria-pressed="true"><b>Dusk</b><span>le-do</span></button>
+<button data-step="night" aria-pressed="false"><b>Night</b><span>he-ke</span></button>
+</nav>
+</figcaption></figure>
+<section aria-label="An invitation">
+<div id="phrase" aria-live="polite" aria-atomic="true">
+<p class="aru" id="script" aria-hidden="true"><span class="hot">le-do</span>, gu da?</p>
+<p id="reading">le-do, gu da?</p>
+<p id="meaning">Shall we go at dusk?</p>
+</div>
+<div id="options"><span id="note">Le is light. Do is down.</span><button id="tomorrow" aria-pressed="false">Tomorrow</button></div>
+</section>
+<section id="clock" aria-labelledby="proposed">
+<div id="titlebar"><h1 id="proposed">A 24-hour clock</h1><small>Proposed reading</small></div>
+<div id="translated">
+<div id="civil" role="group" aria-label="Choose local clock time">
+<span class="unit"><select aria-label="Hour" id="hour"></select></span><span aria-hidden="true">:</span><span class="unit"><select aria-label="Minute" id="minute"></select></span>
+</div>
+<div id="number" aria-live="polite" aria-atomic="true">
+<p id="tones" class="aru" aria-hidden="true">ro ze-ze, zi-zi-za</p>
+<p id="spoken">ro ze-ze, zi-zi-za</p>
+</div>
+</div>
+<p id="clockhint">Say <em>ro</em>, then the hour. Pause before the minutes. The clock and the light can change independently.</p>
+<details>
+<summary>How to count the beats</summary>
+<p>Ro means one beat. Count the hours and minutes separately in base five. Start each number at its first nonzero place. Zero on its own is <em>za</em>.</p>
+<div id="units"><span>0 <b>za</b></span><span>1 <b>zi</b></span><span>2 <b>zu</b></span><span>3 <b>ze</b></span><span>4 <b>zo</b></span></div>
+<p id="breakdown"></p>
+</details>
+</section>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+const root=document.documentElement
+const moments={
+ dawn:['le-de','at dawn','Le is light. De is up. We propose le-de for dawn.'],
+ daylight:['he-le','in daylight','He is sky. Le is light.'],
+ dusk:['le-do','at dusk','Le is light. Do is down. We propose le-do for dusk.'],
+ night:['he-ke','at night','He is sky. Ke means out of sight.']
+}
+let tomorrow=false
+const controls=Array.from(document.querySelectorAll('[data-step]'))
+function read(key){
+ root.dataset.sky=key
+ const [word,sense,explanation]=moments[key]
+ for(const b of controls)b.setAttribute('aria-pressed',String(b.dataset.step===key))
+ byId('view').textContent='A cat and a dog look out across a lake '+sense+'.'
+ const script=byId('script')
+ script.classList.toggle('future',tomorrow)
+ const part=document.createElement('span')
+ part.textContent=word;part.className='hot'
+ script.replaceChildren(tomorrow?'ro-he-ru ':'',part,', gu da?')
+ byId('reading').textContent=script.textContent
+ byId('meaning').textContent=tomorrow?'Tomorrow '+sense+', shall we go?':'Shall we go '+sense+'?'
+ byId('note').textContent=tomorrow?'Ro-he is a day. Ru is next. Ro-he-ru is tomorrow.':explanation
+ byId('tomorrow').setAttribute('aria-pressed',String(tomorrow))
+}
+for(const button of controls)button.onclick=()=>read(button.dataset.step)
+byId('tomorrow').onclick=()=>{tomorrow=!tomorrow;read(root.dataset.sky)}
+const digit=['za','zi','zu','ze','zo']
+const two=x=>String(x).padStart(2,'0')
+const numberWords=x=>Array.from(x.toString(5),v=>digit[Number(v)]).join('-')
+function parts(n){
+ const places=Array.from(n.toString(5),Number)
+ return places.map((v,j)=>j===places.length-1?String(v):v+' × '+5**(places.length-j-1)).join(' + ')
+}
+function setTime(){
+ const h=Number(byId('hour').value),m=Number(byId('minute').value)
+ const time=two(h)+':'+two(m)
+ const words='ro '+numberWords(h)+', '+numberWords(m)
+ byId('tones').textContent=byId('spoken').textContent=words
+ byId('civil').setAttribute('aria-label','Choose local clock time, '+time)
+ byId('breakdown').textContent=h+' h = '+parts(h)+' ('+numberWords(h)+'). '+m+' min = '+parts(m)+' ('+numberWords(m)+').'
+}
+for(const [id,count,start] of [['hour',24,18],['minute',60,30]]){
+ const picker=byId(id)
+ for(let n=0;n<count;n++)picker.add(new Option(two(n),String(n),n===start,n===start))
+ picker.addEventListener('change',setTime)
+}
+read('dusk')
+setTime()
+// Keep the cut edges fixed while the color of the light changes.
+let seed=50987
+function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function draw(group,tag,attributes){
+ const d=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ for(const [key,value] of Object.entries(attributes))d.setAttribute(key,value)
+ byId(group).appendChild(d);return d
+}
+function repeat(group,id,x,y,scale,angle=0){
+ return draw(group,'use',{href:'#'+id,transform:'translate('+x+' '+y+') rotate('+angle+') scale('+scale+')'})
+}
+for(let j=0;j<93;j++){
+ const x=random()*900,y=random()**1.25*119
+ draw('stars','circle',{cx:x,cy:y,r:random()*.91+.23,opacity:.35+random()*.65})
+}
+for(const [x,y,k] of [[384,36,.9],[497,80,.72],[529,23,.91],[748,35,.75],[677,53,1.18],[256,58,.68]])repeat('stars','spark',x,y,k)
+for(let j=0;j<88;j++){
+ const x=random()*900,y=random()*96+186
+ draw('lines','ellipse',{cx:x,cy:y,rx:random()*16+1,ry:.2+random()*.48,opacity:.3+random()*.52})
+}
+for(let j=0;j<49;j++){
+ const d=j/48
+ draw('shine','ellipse',{cx:(random()-.5)*(28+d*164),cy:186+89*d,rx:3+(1-d)*random()*26,ry:.5+random()*.76,opacity:1-d*.75})
+}
+for(let j=0;j<65;j++){
+ const f=random()
+ repeat('trees','fir',52+266*f,138+48*f,random()*.43*(1-f)+.14)
+ repeat('trees','fir',650+250*f,185-51*f,.09+random()*.85*f)
+}
+for(let j=0;j<109;j++){
+ const x=random()*360,y=15+31*Math.sin(.45+x/122)
+ repeat('leaves','leaf',x,y+random()*11-9,.55+random()*.91,38+random()*145)
+}
+for(let j=0;j<34;j++){
+ const f=random(),g=random()
+ repeat('bank','sprig',g*200,246,.19+random()*.88,random()*60-50)
+ repeat('bank','sprig',750+151*f,260-36*f,.35+random()*1.34,random()*70-38)
+}
+for(const [x,y] of [[185,203],[214,218],[255,196],[187,108],[734,233],[767,203],[803,188],[82,160],[461,250]]){
+ draw('flies','circle',{cx:x,cy:y,r:7,fill:'url(#haze)'})
+ draw('flies','circle',{cx:x,cy:y,r:1.55})
+}
+</script>
+</body></html>

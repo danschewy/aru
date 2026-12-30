@@ -1,0 +1,352 @@
+// Run after the build. ARU_URL can also point these checks at a deployment below a path.
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
+import { createInterface } from 'node:readline'
+
+const require = createRequire(import.meta.url)
+const { chromium, webkit } = require('playwright')
+const root = new URL('../../', import.meta.url)
+const local = !process.env.ARU_URL
+let url = process.env.ARU_URL
+let server
+const tools = process.env.ARU_TOOLS !== '0'
+const timeout = 15000
+
+async function start() {
+  server = spawn('python3', ['-B', 'site/serve.py', '--port', '0'], {
+    cwd: fileURLToPath(root), stdio:['ignore', 'pipe', 'inherit'],
+  })
+  const reader = createInterface({input:server.stdout})
+  const [line] = await Promise.race([
+    once(reader,'line'),
+    once(server,'exit').then(() => { throw Error('Could not start the local reader') }),
+  ])
+  reader.close()
+  url = line.split(' ').pop()
+}
+
+async function endpoints() {
+  const agent = await chromium.launch()
+  try {
+    const context = await agent.newContext()
+    const res = await context.request.get(new URL('Aru.mp4',url).href, {headers:{Range:'bytes=0-63'}})
+    assert.equal(res.status(), 206)
+    assert.equal((await res.body()).length, 64)
+    assert.match(res.headers()['content-range'], /^bytes 0-63\/\d+$/)
+    for (const bad of ['updates/language.json', 'site/refresh.py', 'site/src/App.tsx']) {
+      const badRes = await context.request.get(new URL(bad, url).href)
+      assert.equal(badRes.status(), 404, bad)
+    }
+  } finally { await agent.close() }
+}
+
+function collect(page, fail) {
+  page.setDefaultTimeout(timeout)
+  page.on('pageerror', e => fail.push(e.message.slice(0,200)))
+  page.on('response', r => {
+    if (r.status() >= 400 && !r.url().endsWith('/site/version.json')) {
+      fail.push(r.status() + ' ' + r.url().slice(0,180))
+    }
+  })
+}
+async function route(page, hash, locator) {
+  await page.evaluate(hash => { location.hash = hash }, hash)
+  await page.waitForFunction(hash => location.hash === '#' + hash, hash)
+  await page.locator(locator).first().waitFor({state:'attached'})
+  await page.evaluate(() => document.fonts.ready)
+}
+async function sizeCheck(p) {
+  const viewport = await p.evaluate(() => {
+    const w = document.documentElement.scrollWidth
+    return {extra:w - innerWidth, hash:location.hash, width:innerWidth}
+  })
+  assert.ok(viewport.extra <= 1, JSON.stringify(viewport))
+}
+async function accessibility(p) {
+  if (!await p.evaluate(() => !!window.axe)) await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
+  const failures = await p.evaluate(async () => {
+    const report = await window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})
+    return report.violations.map(v => [location.hash, v.id, v.nodes.length, v.nodes[0].target])
+  })
+  assert.deepEqual(failures,[])
+}
+
+async function inBrowser(browser, title, doWork, mobile=false) {
+  const b = await browser.launch()
+  const fail = []
+  const p = await b.newPage({viewport: mobile ? {width:390,height:844} : {width:1366,height:900},
+    reducedMotion:'reduce',isMobile:mobile,hasTouch:mobile})
+  try {
+    collect(p,fail)
+    await p.goto(url, {waitUntil:'domcontentloaded'})
+    await p.locator('.hero').waitFor()
+    await p.evaluate(() => document.fonts.ready)
+    await doWork(p)
+    assert.deepEqual(fail,[])
+    console.log('Passed · '+title)
+  } catch (e) {
+    console.error(title, p.url(), fail.slice(0,4))
+    throw e
+  } finally { await b.close() }
+}
+
+async function interactions(p) {
+  assert.equal(await p.locator('.threads a').count() >= 4, true)
+  assert.equal(await p.locator('.sample-keyboard button').count(),23)
+  assert.equal(await p.locator('.pin').count(),8)
+  await p.locator('[aria-label="Hear cat in Aru"]').click()
+  assert.equal(await p.locator('.word-pop b').innerText(),'la-da-mi')
+  await p.locator('.word-pop a').click()
+  await p.locator('.word-focus').waitFor()
+  await p.getByRole('button',{name:'Save la-da-mi',exact:true}).click()
+  await p.locator('.bookmark').click()
+  await p.locator('a[href="#word/la-da-mi"]').waitFor()
+  await p.reload()
+  await p.locator('a[href="#word/la-da-mi"]').waitFor()
+  await p.locator('button.save').click()
+  await p.locator('.empty').waitFor()
+  await p.keyboard.press('/')
+  await p.getByLabel('Search everywhere').fill('horse')
+  await p.keyboard.press('Enter')
+  await p.locator('.word-focus').waitFor()
+  assert.equal(await p.locator('h1').innerText(),'la-da-da')
+  await p.locator('.search-button').click()
+  await p.getByLabel('Search everywhere').fill('fingertips')
+  await p.locator('.hit-list a').first().click()
+  await p.locator('iframe[src="Fingertips.html"]').waitFor()
+  await route(p,'dictionary','input[aria-label="Search Aru or English"]')
+  await p.getByLabel('Search Aru or English').fill('love')
+  assert.ok(await p.locator('.word-list>div').count())
+  await p.locator('.word-list a').first().click()
+  await p.locator('.word-focus').waitFor()
+  await p.goBack()
+  await p.locator('.word-list').waitFor()
+  assert.equal(await p.getByLabel('Search Aru or English').inputValue(),'love')
+  await p.getByRole('button',{name:'Readings'}).click()
+  await p.locator('.readings a').first().waitFor()
+  await p.getByLabel('Search Aru or English').fill('no-such-reading-here')
+  await p.getByRole('button',{name:'Clear filters'}).click()
+  await p.locator('.readings').waitFor()
+  await route(p,'library','.resource')
+  await p.getByLabel('Filter by thread').selectOption('numbers')
+  await p.locator('a[href="#item/Write.html"]').waitFor()
+  await p.getByLabel('Filter by format').selectOption('Film')
+  assert.ok((await p.locator('.resource').count()) >= 1)
+  await p.getByLabel('Sort library').selectOption('new')
+  await p.getByLabel('Search the library').fill('hand')
+  assert.ok(await p.locator('.resource').count())
+  await route(p,'learn/language','.greeting-lines')
+  await p.locator('.greeting-lines button').nth(1).click()
+  await p.getByRole('link',{name:'Next · Numbers'}).click()
+  await p.getByLabel('Decimal number').fill('9')
+  assert.match(await p.locator('.number-output p').innerText(),/9 = zi-zo/)
+  await p.getByLabel('Add one').click()
+  assert.match(await p.locator('.number-output p').innerText(),/10 = zu-za/)
+  await p.getByLabel('Decimal number').fill('99999999')
+  await sizeCheck(p)
+  await p.getByRole('link',{name:'Next · Music'}).click()
+  await p.getByRole('button',{name:'Next line'}).click()
+  await p.waitForFunction(() => document.querySelector('.song audio')?.currentTime > 5)
+  await p.getByRole('button',{name:'Electronic',exact:true}).click()
+  await p.waitForFunction(() => {
+    const audio = document.querySelector('.song audio')
+    return audio.currentSrc.endsWith('Mi-gu-sung.mp3') && !audio.paused && audio.currentTime > 5
+  })
+  await p.getByRole('link',{name:'Next · Code'}).click()
+  for (const [choice,expect] of [['ga','i da bu.'],['ka','i ti.'],['fa','i tu.']]) {
+    await p.locator('.program button.tag').filter({hasText:choice}).click()
+    assert.equal(await p.locator('.response b').innerText(),expect)
+  }
+  await p.getByRole('button',{name:'Try silence'}).click()
+  assert.match(await p.locator('.response').innerText(),/Waiting for a reply/)
+  await route(p,'updates','.sync-state')
+  await p.getByRole('button',{name:'Music', exact:true}).click()
+  assert.ok((await p.locator('.news article:not(.theme-music)').count()) === 0)
+  await p.getByRole('button',{name:'Check for updates'}).click()
+  await p.getByText('You’re up to date.').waitFor()
+}
+
+async function draw(p) {
+  const paper = p.locator('.paper')
+  await paper.scrollIntoViewIfNeeded()
+  const {x,y,width} = await paper.boundingBox()
+  await p.mouse.move(x+width*.2,y+width*.3)
+  await p.mouse.down()
+  await p.mouse.move(x+width*.6,y+width*.7,{steps:10})
+  await p.mouse.up()
+  await p.waitForFunction(() => document.querySelector('.paper > g:last-child path')?.getAttribute('d').length > 20)
+}
+
+async function updates(p) {
+  // Inject a release into this browser only. Exercise the real 60-second timer
+  // with a virtual clock. Check that the open lesson keeps its state throughout.
+  let n = 0
+  let broken = false
+  let probeCount = 0
+  const getRevision = () => 'test-edition-' + n
+  await p.route('**/site/version.json', r => {
+    probeCount++
+    return r.fulfill(broken ? {status:503,body:'Unavailable'} : {json:{revision:getRevision()}})
+  })
+  await p.route('**/site/catalog.js?v=*', async r => {
+    const revision = getRevision()
+    await r.fulfill({contentType:'text/javascript',body:'window.aruCatalog={...window.aruCatalog,revision:'+JSON.stringify(revision)+'};'})
+  })
+  const edition = async () => {
+    n++
+    await p.evaluate(() => window.dispatchEvent(new Event('online')))
+    await p.waitForFunction(r => window.aruCatalog.revision === r, getRevision())
+    await p.getByText('The library has been updated.').waitFor()
+  }
+  await p.clock.install()
+  await p.reload()
+  await p.locator('.hero').waitFor()
+  await p.clock.fastForward(60100)
+  await p.waitForFunction(() => window.aruCatalog.revision === 'test-edition-0')
+  assert.ok(probeCount >= 1)
+  await route(p,'alphabet/a','.paper')
+  await p.getByRole('button',{name:'Watch strokes'}).click()
+  await p.locator('path.draw').first().waitFor({state:'attached'})
+  await draw(p)
+  await edition()
+  assert.equal(await p.locator('.paper > g:last-child path').count(),1)
+  await p.getByLabel('Undo last stroke').click()
+  assert.equal(await p.locator('.paper > g:last-child path').count(),0)
+  await p.getByLabel('Next letter').click()
+  await p.waitForFunction(() => location.hash !== '#alphabet/a')
+  await route(p,'item/Program.html','iframe')
+  const code = p.frameLocator('iframe').locator('#code')
+  await code.fill('po "i ti."')
+  await p.getByLabel('Expand lesson').click()
+  await edition()
+  assert.equal(await code.inputValue(),'po "i ti."')
+  await p.getByLabel('Restore lesson').click()
+  await route(p,'item/Lakeshore.mp3','.cue-list button')
+  await p.locator('.cue-list button').nth(5).click()
+  await p.waitForFunction(() => document.querySelector('.player audio')?.currentTime > 1)
+  const time = await p.locator('.player audio').evaluate(m => m.currentTime)
+  await edition()
+  assert.ok(await p.locator('.player audio').evaluate((m,time) => !m.paused && m.currentTime >= time,time))
+  await route(p,'updates','.sync-state')
+  broken = true
+  await p.getByRole('button',{name:'Check for updates'}).click()
+  await p.getByText(/last check failed/).waitFor()
+  assert.ok(await p.locator('.news article').count())
+  broken = false
+  await p.getByRole('button',{name:'Check for updates'}).click()
+  await p.getByText('You’re up to date.').waitFor()
+}
+
+async function player(p) {
+  await p.locator('.listen-story').click()
+  await p.waitForFunction(() => document.querySelector('.scene audio').currentTime > 0)
+  await p.locator('.listen-story').click()
+  await p.locator('.watch').click()
+  await p.locator('.player video').waitFor()
+  await p.waitForFunction(() => document.querySelector('video').readyState >= 1)
+  await p.locator('.cue-list button').nth(4).click()
+  await p.waitForFunction(() => document.querySelector('video').currentTime >= 8)
+  await p.getByRole('button',{name:'Captions off'}).click()
+  await p.waitForFunction(() => [...document.querySelector('video').textTracks].some(t => t.mode === 'showing' && t.cues?.length))
+  await p.getByLabel('Playback speed').selectOption('1.5')
+  assert.equal(await p.locator('video').evaluate(v => v.playbackRate),1.5)
+  await p.locator('video').evaluate(v => v.pause())
+  await route(p,'saved','.page-head')
+  await route(p,'item/Aru.mp4','video')
+  await p.waitForFunction(() => document.querySelector('video')?.currentTime >= 8)
+  await route(p,'item/Aru-Can-I-Talk-to-It.mp4','a[href*="lesson=offer"]')
+  await p.locator('a[href*="lesson=offer"]').click()
+  const example = p.frameLocator('iframe').locator('#example')
+  await example.waitFor()
+  assert.equal(await example.inputValue(),'offer')
+}
+
+async function mobile(p) {
+  await sizeCheck(p)
+  for(const name of ['Cat','Dog','Shore','Sky','Flower','Tree','Sun','Water']){
+    const pin = p.locator('button[title="'+name+'"]')
+    await pin.tap()
+    const bubble = p.locator('.word-pop')
+    await bubble.waitFor()
+    assert.equal((await bubble.locator('span').innerText()).trim(),name)
+    const box = await bubble.boundingBox()
+    assert.ok(box.x >= 0 && box.x + box.width <= 391, name+' popover fits')
+    await p.getByLabel('Close word').tap()
+  }
+  await p.getByLabel('Open menu').tap()
+  await p.locator('#main-nav a[href="#alphabet"]').tap()
+  await p.locator('.letter-picker a[aria-label="Letter f"]').tap()
+  await p.waitForFunction(() => document.querySelector('.letter-summary h2')?.textContent.startsWith('f '))
+  assert.equal(await p.locator('.menu.open').count(),0)
+  for(const [hash, selector] of [['word/me-la-ti','.word-focus'], ['dictionary','.word-list'],
+    ['library','.item-list'],['thread/code','.program'],['thread/numbers','.number-output'],
+    ['learn/music','.song'],['updates','.sync-state'],['item/Lakeshore.mp3','.cue-list'],
+    ['item/Aru-Can-I-Talk-to-It-Phone.mp4','video.portrait'],['item/site%2FGuide.md','.prose']]){
+    await route(p,hash,selector)
+    await sizeCheck(p)
+  }
+}
+
+async function allTools(p) {
+  const list = await p.evaluate(() => window.aruCatalog.items.filter(i=>i.kind==='Tool').map(i=>i.file))
+  for (const file of list) {
+    await route(p,'item/'+encodeURIComponent(file),'iframe[src="'+file+'"]')
+    const frame = p.frameLocator('iframe')
+    await frame.locator('body').waitFor()
+    await p.waitForFunction(file => {
+      const frame = document.querySelector('iframe')?.contentDocument
+      return frame?.readyState === 'complete' && frame.location.pathname.endsWith('/' + file)
+        && (frame.body.innerText.trim().length > 8 || !!frame.querySelector('svg[role=img] path'))
+    },file)
+    await sizeCheck(p)
+  }
+  console.log('Opened '+list.length+' original tools')
+}
+
+async function layout(p) {
+  for (const [hash,locator] of [['home','.hero'],['alphabet/a','.letter-picker'],['dictionary','.word-list'],
+    ['word/la-da-mi','.word-focus'],['library','.resource'],['thread/language','.greeting'],
+    ['learn/numbers','.number-entry'],['learn/music','.song'],['learn/code','.program'],
+    ['updates','.sync-state'],['saved','.empty'],['item/Aru.mp4','.cue-list'],['item/site%2FGuide.md','.prose']]) {
+    await route(p,hash,locator)
+    for (const width of [320,375,430,768,1024,1440]) {
+      await p.setViewportSize({width,height:900})
+      await sizeCheck(p)
+    }
+    await accessibility(p)
+  }
+}
+
+async function offline(p) {
+  const homepage = new URL('index.html',root)
+  await p.goto(homepage.href)
+  await p.locator('.hero').waitFor()
+  await route(p,'updates','.sync-state')
+  await p.getByRole('button',{name:'Check for updates'}).click()
+  await p.getByText('You’re up to date.').waitFor()
+  await route(p,'item/Program.html','iframe')
+  await p.frameLocator('iframe').locator('#code').waitFor()
+}
+
+const tests = { endpoints, interactions, player, updates, mobile, layout, allTools, offline }
+const selected = process.argv.slice(2)
+try {
+  if (local) await start()
+  const failures = []
+  for (const [name,test] of Object.entries(tests)) {
+    if (selected.length && !selected.includes(name)) continue
+    if ((!tools && name === 'allTools') || (!local && name === 'offline')) continue
+    try {
+      if (name === 'endpoints') { await endpoints(); console.log('Passed · '+name) }
+      else if (name === 'mobile') await inBrowser(webkit,'mobile WebKit',test,true)
+      else await inBrowser(chromium, name, test)
+    } catch (e) {
+      failures.push(name)
+      console.error(String(e).slice(0,800),e.stack?.split('\n').filter(l=>l.includes('browser.mjs')).slice(-3))
+    }
+  }
+  if (failures.length) throw Error('Failed checks · '+failures.join(', '))
+} finally { server?.kill('SIGTERM') }

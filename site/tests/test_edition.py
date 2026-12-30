@@ -1,0 +1,190 @@
+"""Release checks that only need Python's standard library."""
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from urllib.parse import unquote, urlsplit
+import zipfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import refresh
+from edition import release_files
+from serve import byte_range
+
+
+class LocalLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.files = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('a', 'img', 'video', 'audio', 'source', 'link', 'track', 'iframe', 'object', 'script'):
+            for key, value in attrs:
+                if key in ('data', 'href', 'src', 'poster') and value and not value.startswith(('data:', '#')):
+                    url = urlsplit(value)
+                    if not url.scheme and not url.netloc and url.path:
+                        self.files.add(unquote(url.path))
+
+
+class SiteTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = refresh.catalog()
+        cls.files = refresh.public_files(cls.catalog)
+        cls.items = {i['file']: i for i in cls.catalog['items']}
+
+    def test_available_material(self):
+        for name in sorted(self.files - {'site/aru.js', 'site/catalog.js', 'site/notices.txt', 'site/version.json'}):
+            self.assertTrue(refresh.regular(name), name)
+        self.assertTrue({'Start.html', 'Aru.mp4', 'Write.html', 'Numbers.html', 'Se-ro.html',
+                         'Program.html', 'Lakeshore.mp3', 'Aru-Open.ttf'} <= self.items.keys())
+        self.assertEqual(len(self.items), len(self.catalog['items']))
+        self.assertTrue({'language', 'numbers', 'music', 'code'} <= {i['thread'] for i in self.items.values()})
+        self.assertFalse(any(name.startswith(('updates/', 'site/src/')) or name.endswith(('.dat', '.latents', '.local'))
+                             for name in self.files))
+
+    def test_update_links(self):
+        latest = self.catalog['updates']
+        self.assertEqual(latest, sorted(latest, key=lambda x: x['date'], reverse=True))
+        self.assertEqual(len({(v['date'], v['file'], v['thread']) for v in latest}), len(latest))
+        for note in latest:
+            self.assertIn(note['file'], self.items)
+
+    def test_language_data(self):
+        letters = self.catalog['letters']
+        keys = {entry['key'] for entry in self.catalog['words']}
+        self.assertEqual(len(keys), len(self.catalog['words']))
+        self.assertTrue({'wa', 'he', 'la-ho', 'wa-ta', 'he-pe-hi', 'la-da-mi', 'la-da-so', 'mi-ki', 'mi-gu'} <= keys)
+        self.assertEqual(len(letters), 23)
+        self.assertEqual(len(set(l['key'] for l in letters)), len(letters))
+        self.assertTrue(all(l['strokes'] and l['sound'] in self.files for l in letters))
+        self.assertTrue(all(word['ipa'] and word['en'] for word in self.catalog['words']))
+
+    def test_media(self):
+        for item in self.items.values():
+            if item['kind'] not in ('Film', 'Audio'):
+                continue
+            with self.subTest(name=item['file']):
+                self.assertGreater(item.get('duration', 0), 0)
+                cues = item.get('cues', [])
+                if item['kind'] == 'Film' or item['file'] == 'Lakeshore.mp3':
+                    self.assertTrue(cues)
+                last = -1
+                for a, b, text in cues:
+                    self.assertTrue(last <= a < b <= item['duration'] + .25)
+                    self.assertTrue(text.strip())
+                    last = a
+
+    def test_lesson_dependencies(self):
+        for name in self.files:
+            if name.endswith('.html'):
+                parser = LocalLinks()
+                parser.feed((refresh.ROOT / name).read_text(encoding='utf-8'))
+                for link in parser.files:
+                    self.assertIn(link.removeprefix('./'), self.files, name)
+            if name.endswith('.md'):
+                doc = (refresh.ROOT / name).read_text(encoding='utf-8')
+                for target in re.findall(r'\]\(([^ )]+)', doc):
+                    url = urlsplit(target)
+                    if not url.scheme and url.path:
+                        path = (refresh.ROOT / Path(name).parent / unquote(url.path)).resolve()
+                        self.assertIn(str(path.relative_to(refresh.ROOT)), self.files, name)
+
+    def test_desktop_archive(self):
+        with zipfile.ZipFile(refresh.ROOT / 'Aru-Code.zip') as archive:
+            self.assertIsNone(archive.testzip())
+            for file in archive.namelist():
+                self.assertFalse(set(Path(file).parts) & {'..', '.git', '.env', 'node_modules'})
+                self.assertFalse(file.startswith('/'))
+
+    def test_single_thread_release(self):
+        names = release_files(self.catalog, 'numbers')
+        self.assertIn('updates/numbers.json', names)
+        self.assertIn('Numbers.mp4', names)
+        self.assertIn('Numbers.srt', names)
+        self.assertNotIn('updates/music.json', names)
+        self.assertNotIn('Program.html', names)
+        self.assertIn('Music.md', release_files(self.catalog, 'music', ['Music.md']))
+        with self.assertRaises(ValueError):
+            release_files(self.catalog, 'numbers', ['.env'])
+        with self.assertRaises(ValueError):
+            release_files(self.catalog, 'unknown-thread')
+
+    def test_media_fallback(self):
+        if not (refresh.SITE / 'media.json').is_file():
+            self.skipTest('Metadata is bundled with the web edition.')
+        with patch.object(refresh.shutil, 'which', return_value=None):
+            for file, item in self.items.items():
+                if item['kind'] not in ('Film', 'Audio'):
+                    continue
+                metadata = refresh.probe(file, 'build-without-ffprobe')
+                self.assertAlmostEqual(metadata['duration'], item['duration'], delta=.25, msg=file)
+                self.assertEqual(metadata.get('chapters'), item.get('chapters'), file)
+
+    def test_embedding_is_safe(self):
+        text = {'title': '</script><img src=x>', 'name': 'Aru · ɾ'}
+        encoded = refresh.encode(text)
+        self.assertNotIn(b'<', encoded)
+        self.assertEqual(json.loads(encoded), text)
+
+    def test_byte_ranges(self):
+        self.assertEqual(byte_range('bytes=0-0', 100), (0, 0))
+        self.assertEqual(byte_range('bytes=90-', 100), (90, 99))
+        self.assertEqual(byte_range('bytes=-10', 100), (90, 99))
+        self.assertEqual(byte_range('bytes=15-135', 100), (15, 99))
+        self.assertEqual(byte_range('bytes=-135', 100), (0, 99))
+        for value in ('bytes=100-', 'bytes=8-3', 'bytes=0-1,4-6', 'bytes=-0', 'bytes=-', 'bad'):
+            with self.assertRaises(ValueError):
+                byte_range(value, 100)
+
+
+class NotesTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name).resolve()
+        (self.root / 'updates').mkdir()
+        (self.root / 'Lesson.html').write_text('Ready')
+        (self.root / 'index.html').write_text('Home')
+        (self.root / 'Draft.html').touch()
+        (self.root / 'Link.html').symlink_to(self.root / 'Lesson.html')
+        self.notes = self.root / 'updates' / 'notation.json'
+        self.note = {'file': 'Lesson.html', 'date': '2026-04-04T10:30:12+02:00', 'title': 'A song', 'note': 'Sing along.'}
+        mock = patch.object(refresh, 'ROOT', self.root)
+        mock.start()
+        self.addCleanup(mock.stop)
+
+    def test_new_thread_and_timezone(self):
+        self.notes.write_text(json.dumps([self.note]))
+        expected = dict(self.note, date='2026-04-04T08:30:12Z', thread='notation')
+        self.assertEqual(refresh.read_notes(), [expected])
+
+    def test_only_finished_files(self):
+        for file in ('Draft.html', 'Link.html', 'Missing.html', 'index.html', '../Lesson.html', 'folder/Lesson.html',
+                     'https://example.org/Lesson.html', '.env', 'Lesson.html#x', '/tmp/Lesson.html'):
+            with self.subTest(file=file), self.assertRaises(ValueError):
+                self.notes.write_text(json.dumps([dict(self.note, file=file)]))
+                refresh.read_notes()
+
+    def test_atomic_refresh(self):
+        script = self.root / 'catalog.js'
+        script.write_text('Good version')
+        self.notes.write_text('[{"date":')
+        with patch.object(refresh, 'OUTPUT', script), self.assertRaises(ValueError):
+            refresh.refresh()
+        self.assertEqual(script.read_text(), 'Good version')
+
+    def test_invalid_notes(self):
+        for note in (None, {}, dict(self.note, note=''), dict(self.note, date='2026-04-04'),
+                     dict(self.note, title='x'*141), dict(self.note, date='yesterday')):
+            with self.assertRaises(ValueError):
+                self.notes.write_text(json.dumps([note]))
+                refresh.read_notes()
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aru · When writing can move</title>
+<style>
+:root{color-scheme:light dark;--paper:var(--card,light-dark(#faf6ed,#1a1c20));--ink:var(--foreground,light-dark(#211e19,#eee9dc));--copper:color-mix(in srgb,var(--chart-4,light-dark(#ac451d,#fcac6c)) 81%,var(--ink));--blue:color-mix(in srgb,var(--chart-2,light-dark(#106858,#65d2be)) 78%,var(--ink));--pencil:color-mix(in srgb,var(--ink) 64%,var(--paper));--rule:color-mix(in srgb,var(--ink) 16%,var(--paper))}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:950px;color:var(--ink);font:14px/1.5 var(--font-sans,system-ui)}
+section{padding:16px;background:var(--paper);border-radius:var(--radius,14px)}
+figure{margin:auto;position:relative}
+#score{display:block;width:100%;margin:auto;max-height:405px;overflow:visible}
+#score text{font:normal 16px var(--font-mono,monospace);fill:var(--pencil);letter-spacing:.03em}
+#score .group{cursor:pointer;outline:none}
+#score .group:focus-visible .target{stroke:currentColor;stroke-width:1.75;stroke-dasharray:6 6}
+#score .group:hover text{fill:currentColor}
+#score .group path{fill:currentColor}
+#score .group[data-color=far]{color:var(--copper)}
+#score .group[data-color=near]{color:var(--blue)}
+#score .group.active text{fill:currentColor}
+#score .group.active{color:var(--blue)}
+#score .group.active[data-color=far]{color:var(--copper)}
+#translation{font:normal clamp(21px,3.8vw,33px)/1.26 Georgia,serif;text-align:center;text-wrap:balance;margin:8px auto 22px;max-width:735px;letter-spacing:-.02em}
+#translation span.hot{color:var(--blue);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+#translation span.hot:first-child{color:var(--copper)}
+footer{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:12px}
+button,input{cursor:pointer;font:inherit;color:inherit}
+button{border-radius:var(--radius,7px);background:none;border:1px solid var(--rule);padding:8px 14px;white-space:nowrap;min-width:82px}
+button[aria-pressed=true]{color:var(--blue);border-color:currentColor}button:hover{background:var(--rule)}button:focus-visible{outline:2px solid currentColor}
+input{width:100%;flex:1;min-width:42px;accent-color:var(--blue)}
+output{display:block;margin:10px auto 4px;line-height:1.4;min-height:1.4em;font-size:13px;text-align:center;color:var(--pencil);text-wrap:balance}
+@media(max-width:480px){section{padding:16px 10px}#translation{margin:6px auto 19px;font-size:21px}footer{gap:7px}button{padding:8px;min-width:63px;font-size:12px}output{min-height:2.8em}}
+@media print{footer,output{display:none}#score .group{color:black!important}section{background:white!important;color:black}}
+</style>
+</head>
+<body>
+<section>
+<figure>
+<svg id="score" role="group" xmlns="http://www.w3.org/2000/svg" aria-label="fu-hu (ru za-ku se-so fu-da)."></svg>
+<figcaption id="translation" aria-label="I doubt there’ll ever be a time when all writing can move."><span>I doubt</span> <span>there’ll ever be a time when</span> <span>all</span> <span>writing</span> <span>can move.</span></figcaption>
+</figure>
+<footer><button id="play" type="button">▷ Play</button><input id="seek" type="range" min="0" max="9000" value="0" aria-label="Move through the sentence" step="10"><button id="aha" type="button" aria-pressed="false" title="Trace the two uses of fu">↶ Aha</button><button id="paper" type="button">Still ink</button></footer>
+<output aria-live="polite"></output>
+</section>
+<script>
+const letters={" ":[360,""],"(":[359,"M307 -706 175 -628 144 -18 294 77 62 40 93 -688Z"],")":[359,"M52 -706 266 -688 297 40 65 77 215 -18 184 -628Z"],"-":[445,"M46 -276Q103 -380 394 -368L372 -281Q206 -299 46 -276Z"],".":[294,"M76 -52 139 -120 214 -58 148 15Z"],"a":[864,"M45 -489Q56 -537 83 -562Q110 -587 145 -588Q180 -589 215 -565Q233 -553 229.5 -540.5Q226 -528 215 -510Q206 -495 196.5 -475.5Q187 -456 185 -429Q180 -364 201.5 -308Q223 -252 263 -210.5Q303 -169 355.5 -145.5Q408 -122 465 -122Q510 -122 544.5 -140Q579 -158 607.5 -189.5Q636 -221 660.5 -261Q685 -301 709.5 -345Q734 -389 760.5 -432.5Q787 -476 819 -513Q801 -476 784 -430Q767 -384 750 -334.5Q733 -285 713 -236Q693 -187 668 -143.5Q643 -100 611 -66.5Q579 -33 538 -13.5Q497 6 444 6Q376 6 318 -18Q260 -42 216 -85.5Q172 -129 144 -188Q116 -247 107.5 -318Q99 -389 112 -467Q117 -494 107.5 -503.5Q98 -513 81 -509Q64 -505 45 -489ZM366 -272Q366 -300 386 -320Q406 -340 434 -340Q462 -340 482 -320Q502 -300 502 -272Q502 -244 482 -224Q462 -204 434 -204Q406 -204 386 -224Q366 -244 366 -272Z"],"d":[682,"M324 -614Q379 -669 451 -642Q424 -513 416 -380Q567 -440 573 -606Q642 -463 598 -383Q557 -307 413 -287Q412 -156 429 -22Q360 21 307 3Q322 -153 327 -295Q125 -272 83 -241L55 -328Q150 -367 329 -366Q331 -496 324 -614Z"],"e":[864,"M39 -335Q82 -424 140.5 -485Q199 -546 267 -577Q335 -608 408 -608Q481 -608 553.5 -575.5Q626 -543 694 -477Q762 -411 819 -310Q753 -217 675.5 -158Q598 -99 514.5 -78Q431 -57 347.5 -76.5Q264 -96 185 -159.5Q106 -223 39 -335ZM126 -309Q174 -260 230 -223.5Q286 -187 347.5 -170.5Q409 -154 473.5 -165Q538 -176 602.5 -221.5Q667 -267 729 -355Q654 -439 573 -480.5Q492 -522 412 -519Q332 -516 259 -464.5Q186 -413 126 -309ZM256 -377Q256 -403 274 -421Q292 -439 318 -439Q344 -439 362 -421Q380 -403 380 -377Q380 -351 362 -333Q344 -315 318 -315Q292 -315 274 -333Q256 -351 256 -377Z"],"f":[563,"M247 15Q249 -172 335 -370Q424 -545 372 -653Q483 -649 503 -569Q523 -475 383 -272Q324 -156 322 -39ZM50 -326Q93 -600 196 -643Q243 -641 283 -598Q186 -527 132 -349Z"],"h":[692,"M68 -82Q151 -333 382 -268Q509 -233 632 -387Q580 -177 474 -145Q414 -127 336 -168Q215 -224 68 -82ZM56 -395Q145 -582 255 -596Q304 -602 358 -572Q501 -492 633 -623Q588 -496 505 -463Q432 -433 329 -477Q235 -521 56 -395Z"],"k":[590,"M48 -98Q167 -145 231 -305Q143 -395 50 -467Q77 -550 145 -549L267 -406Q318 -540 411 -657Q491 -653 531 -581Q403 -515 338 -322L540 -86L477 -6Q391 -129 300 -232Q224 -82 104 2Z"],"o":[738,"M87 -384Q79 -445 97.5 -494Q116 -543 153.5 -579.5Q191 -616 240 -637.5Q289 -659 344 -665Q399 -671 452 -660Q505 -649 550.5 -619Q596 -589 626.5 -539Q657 -489 665 -417Q672 -366 663 -330Q654 -294 634.5 -267Q615 -240 589.5 -219.5Q564 -199 537 -181Q506 -159 477.5 -135Q449 -111 431 -78Q413 -45 414 4Q336 18 302 -48Q305 -90 324.5 -120.5Q344 -151 373 -175Q402 -199 433 -221Q460 -240 486.5 -261.5Q513 -283 532 -309Q551 -335 558.5 -369Q566 -403 557 -449Q544 -506 512 -536Q480 -566 436.5 -574Q393 -582 344 -570.5Q295 -559 246.5 -532.5Q198 -506 156.5 -468Q115 -430 87 -384ZM241 -97Q98 -222 285 -460Q218 -266 329 -173ZM373 -377Q373 -403 391.5 -421.5Q410 -440 436 -440Q462 -440 480.5 -421.5Q499 -403 499 -377Q499 -351 480.5 -332.5Q462 -314 436 -314Q410 -314 391.5 -332.5Q373 -351 373 -377Z"],"r":[725,"M632 -584Q588 -590 548 -590Q508 -590 473 -585Q533 -574 574.5 -543Q616 -512 640 -468Q664 -424 671 -372.5Q678 -321 668.5 -269Q659 -217 634 -169.5Q609 -122 568 -85Q527 -48 471 -28Q415 -8 345 -11Q265 -14 210 -39.5Q155 -65 123 -106.5Q91 -148 80 -199.5Q69 -251 76 -306.5Q83 -362 107 -416Q131 -470 168.5 -516Q206 -562 256 -594.5Q306 -627 365.5 -640Q425 -653 492.5 -640.5Q560 -628 632 -584ZM422 -575Q357 -557 308.5 -524Q260 -491 228.5 -448.5Q197 -406 182 -359.5Q167 -313 169 -268.5Q171 -224 190 -186.5Q209 -149 245 -124.5Q281 -100 334 -94Q389 -89 431.5 -104.5Q474 -120 504.5 -150Q535 -180 552 -218Q569 -256 573.5 -296.5Q578 -337 569 -373.5Q560 -410 538 -436.5Q516 -463 480 -474Q444 -485 394 -474Q398 -537 422 -575Z"],"s":[759,"M43 -267Q48 -349 70 -409.5Q92 -470 125.5 -511Q159 -552 198.5 -575Q238 -598 279 -604.5Q320 -611 357 -602Q394 -593 422 -570Q450 -547 464.5 -512Q479 -477 474 -430Q465 -346 476.5 -297Q488 -248 513 -234.5Q538 -221 571.5 -243Q605 -265 641 -322.5Q677 -380 710 -473Q707 -374 684.5 -300Q662 -226 627.5 -178.5Q593 -131 553.5 -110Q514 -89 476 -94.5Q438 -100 409.5 -133Q381 -166 368.5 -226.5Q356 -287 367 -376Q376 -448 360.5 -482Q345 -516 312 -517Q279 -518 235 -488.5Q191 -459 141 -402.5Q91 -346 43 -267Z"],"u":[679,"M50 -72Q153 -81 169 -317Q177 -415 199.5 -481.5Q222 -548 254 -586Q286 -624 323 -636Q360 -648 397 -637Q344 -590 360 -547Q293 -526 282 -290Q281 -270 279 -251Q422 -276 505 -416Q486 -227 256 -132Q220 -23 133 12Q74 7 50 -72ZM472 -568Q472 -596 492 -616Q512 -636 540 -636Q568 -636 588 -616Q608 -596 608 -568Q608 -540 588 -520Q568 -500 540 -500Q512 -500 492 -520Q472 -540 472 -568Z"],"z":[777,"M43 -267Q48 -349 70 -409.5Q92 -470 125.5 -511Q159 -552 198.5 -575Q238 -598 279 -604.5Q320 -611 357 -602Q394 -593 422 -570Q450 -547 464.5 -512Q479 -477 474 -430Q466 -349 476 -301Q486 -253 509.5 -237.5Q533 -222 564.5 -239Q596 -256 630 -306Q637 -332 641 -361L707 -471Q707 -468 707 -466Q709 -469 710 -473Q710 -460 709 -447Q722 -257 634 -147Q495 26 104 -2Q84 -40 106 -118Q317 -65 445 -105Q416 -120 395 -154.5Q374 -189 365.5 -244.5Q357 -300 367 -376Q376 -448 360.5 -482Q345 -516 312 -517Q279 -518 235 -488.5Q191 -459 141 -402.5Q91 -346 43 -267Z"]}
+const words=['fu-hu','(ru','za-ku','se-so','fu-da).']
+const gloss=['fu-hu','ru','za-ku','se-so','fu-da']
+const details=[
+ 'fu-hu  ·  A possibility recedes. The doubt reaches over everything in the brackets.',
+ 'ru  ·  Time reaches forward. The claim is about a possible future.',
+ 'za-ku  ·  Zero exceptions. Every kind of writing is included.',
+ 'se-so  ·  Marks carrying a message. The strokes arrive in reading order.',
+ 'fu-da  ·  Here possibility belongs to one action. The writing can move even while it rests.'
+]
+const marks=[0,2240,3540,4960,6530,9000]
+const el=id=>document.getElementById(id)
+const svg=el('score')
+const full=9000, quiet=matchMedia('(prefers-reduced-motion: reduce)')
+const ver=matchMedia('(max-width:520px)')
+const htmlWords=[...document.querySelectorAll('#translation span')]
+const note=document.querySelector('output')
+const NS=svg.namespaceURI
+const clamp=n=>Math.min(1,Math.max(0,n))
+const smooth=n=>{const t=clamp(n);return t*t*(3-2*t)}
+function make(tag,attributes,parent=svg){
+ const n=document.createElementNS(NS,tag)
+ for(const [a,b] of Object.entries(attributes))n.setAttribute(a,b)
+ parent.appendChild(n);return n
+}
+let echo,rootDot,seen=false,hookFrame,beginning
+let nodes=[],arc,bow,index=-2,progress=0,frame=null,origin=0,playing=false,positions
+function build(){
+ svg.replaceChildren()
+ const narrow=ver.matches
+ const W=narrow?590:952,H=narrow?466:322
+ svg.setAttribute('viewBox','0 0 '+W+' '+H)
+ nodes=[]
+ const rows=narrow?[[0],[1,2],[3,4]]:[[0],[1,2,3,4]]
+ const base=narrow?[118,267,403]:[115,249]
+ const pen=narrow?[133,80,66]:[126,60]
+ const settings=[]
+ for(const [row,g] of rows.entries()){
+   const a=pen[row]/1000
+   const gap=row===0?0:narrow?40:32
+   const sizes=g.map(i=>[...words[i]].reduce((n,c)=>n+letters[c][0]*a,0))
+   const total=sizes.reduce((a,b)=>a+b)+(g.length-1)*gap
+   let x=(W-total)/2
+   g.forEach((i,j)=>{
+    settings[i]={x,y:base[row],scale:a,w:sizes[j]}
+    x+=sizes[j]+gap
+   })
+ }
+ positions=settings
+ const mid=W/2
+ arc=make('path',{fill:'none',stroke:'var(--copper)','stroke-width':1.9,'stroke-linecap':'round','pathLength':1,opacity:0,d:'M'+(mid-16)+' 147 Q'+(mid-74)+' 159 '+(positions[1].x+3)+' '+(positions[1].y-69)+' Q'+mid+' '+(positions[1].y-94)+' '+(positions[narrow?2:4].x+positions[narrow?2:4].w)+' '+(positions[1].y-69)})
+ bow=make('path',{fill:'none',stroke:'var(--blue)','stroke-width':2,'stroke-linecap':'round','pathLength':1,opacity:0})
+ for(const [i,s] of words.entries()){
+  const {x,y,w,scale}=settings[i]
+  const g=make('g',{class:'group',role:'button',tabindex:'0','aria-label':gloss[i]+'. '+details[i].split('·')[1],'data-color':i===0?'far':i===4?'near':'plain'})
+  make('rect',{x:x-10,y:y-pen[i===0?0:1]*.83,width:w+20,height:pen[i===0?0:1]*.86+44,fill:'transparent',class:'target',rx:8},g)
+  const ink=make('g',{},g)
+  let offset=0
+  const shapes=[]
+  for(const [j,c] of [...s].entries()){
+   const [advance,d]=letters[c]
+   const glyph=make('g',{transform:'translate('+(x+scale*offset)+' '+y+') scale('+scale+')'},ink)
+   const part=make('path',{d},glyph)
+   shapes.push(part);offset+=advance
+  }
+  const lab=make('text',{x:x+w/2,y:y+(narrow?32:30),'text-anchor':'middle'},g)
+  lab.textContent=gloss[i]
+  if(narrow)lab.style.fontSize='21px'
+  const focus=()=>{halt();progress=marks[i]+(marks[i+1]-marks[i])*.53;paint(progress)}
+  g.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();focus()}})
+  g.addEventListener('click',focus)
+  nodes.push({g,ink,shapes,lab,x,y,w,scale})
+ }
+ const last=nodes[4],first=nodes[0]
+ const startX=last.x+last.scale*610,startY=last.y+7
+ const endX=first.x+first.scale*525,endY=first.y+6
+ const left=11
+ const under=nodes[1].y+10
+ const lead='M'+startX+' '+startY
+ const travel=narrow?` Q${startX-50} ${startY+18} ${left+28} ${startY+11} C-3 ${startY+9} -2 ${under+6} ${left+27} ${under+6}`:` Q${startX-150} ${startY+14} ${left+48} ${startY+6} C${left-7} ${startY+6} ${left-18} ${endY+48} ${left+55} ${endY+30}`
+ const rise=narrow?` C${left-12} ${under+5} 0 ${endY+52} ${left+50} ${endY+34}`:''
+ const join=` Q${endX+63} ${endY-5} ${endX+21} ${endY+8} Q${endX-6} ${endY+14} ${endX-1} ${endY-7}`
+ echo=make('path',{d:lead+travel+rise+join,stroke:'var(--blue)','pointer-events':'none','stroke-width':narrow?3.5:2.9,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none',opacity:0,pathLength:1})
+ rootDot=make('circle',{cx:startX,cy:startY,r:4.7,fill:'var(--blue)',opacity:0})
+ index=-2;paint(progress)
+}
+function clearEcho(){
+ cancelAnimationFrame(hookFrame)
+ seen=false
+ el('aha').setAttribute('aria-pressed','false')
+ echo.setAttribute('opacity',0)
+ rootDot.setAttribute('opacity',0)
+ for(const i of [0,4])nodes[i].shapes.slice(0,2).forEach(p=>p.style.removeProperty('fill'))
+}
+function reflection(p){
+ const a=quiet.matches?1:smooth(p)
+ echo.setAttribute('stroke-dasharray',a+' 1')
+ echo.setAttribute('opacity',.95)
+ rootDot.setAttribute('opacity',1)
+ nodes[4].shapes.slice(0,2).forEach(g=>g.style.fill='var(--blue)')
+ if(a>.8)nodes[0].shapes.slice(0,2).forEach(g=>g.style.fill='var(--blue)')
+}
+function reveal(){
+ const held=seen
+ halt()
+ paint(progress,true)
+ if(held)return
+ seen=true
+ el('aha').setAttribute('aria-pressed','true')
+ note.textContent='The same fu opens both thoughts. How likely is it? What is it capable of?'
+ beginning=performance.now()
+ const sweep=time=>{
+  if(!seen)return
+  const p=(time-beginning)/1760
+  reflection(p)
+  if(p<1&&!quiet.matches)hookFrame=requestAnimationFrame(sweep)
+ }
+ sweep(beginning)
+}
+el('aha').onclick=reveal
+function paint(ms,rest=false){
+ if(seen){clearEcho();index=-2}
+ const step=rest||ms>=full?-1:marks.findLastIndex(t=>ms>=t)
+ let t=step<0?0:(ms-marks[step])/(marks[step+1]-marks[step])
+ const beat=Math.sin(t*Math.PI)**2
+ el('seek').value=ms
+ if(index!==step){
+  note.textContent=step<0?'Choose a word or play the line.':details[step]
+  index=step
+ }
+ arc.setAttribute('opacity',0);bow.setAttribute('opacity',0)
+ nodes.forEach(({g,ink,shapes,lab},i)=>{
+  g.classList.toggle('active',step===i)
+  htmlWords[i].classList.toggle('hot',step===i)
+  ink.setAttribute('opacity',step<0||step===i?1:step===0?.74:.53)
+  ink.removeAttribute('transform')
+  shapes.forEach(p=>{p.removeAttribute('transform');p.removeAttribute('opacity')})
+ })
+ if(step<0||quiet.matches)return
+ const {x,y,scale,w,shapes,ink}=nodes[step]
+ if(step===0){
+   const ratio=1-.31*beat
+   shapes.slice(3).forEach((p,i)=>{
+    const a=letters[words[0][i+3]][0]
+    p.setAttribute('transform','translate('+(125+100*i)*beat+' '+(-235*beat)+') translate('+a/2+' -380) scale('+ratio+') translate('+(-a/2)+' 380)')
+    p.setAttribute('opacity',1-.41*beat)
+   })
+   shapes[2].setAttribute('transform','scale('+(1+.42*beat)+' 1)')
+   arc.setAttribute('opacity',beat*.72)
+   arc.setAttribute('stroke-dasharray',smooth((t-.05)*1.6)+' 1')
+ }
+ if(step===1)shapes.slice(1).forEach((p,i)=>p.setAttribute('transform','translate('+(i===0?130:240)*beat+' 0)'))
+ if(step===2){
+   const off=24*beat
+   shapes.slice(0,2).forEach(p=>p.setAttribute('transform','translate('+(-off/scale*.62)+' 0)'))
+   shapes.slice(3).forEach(p=>p.setAttribute('transform','translate('+(off/scale*.62)+' 0)'))
+   
+   shapes[2].setAttribute('transform','translate('+(-off/scale*.62)+' 0) scale('+(1+off/scale*1.24/letters['-'][0])+' 1)')
+   bow.setAttribute('d','M'+(x-off*.7)+' '+(y+6)+' Q'+(x+w/2)+' '+(y+17)+' '+(x+w+off*.7)+' '+(y+6))
+   bow.setAttribute('opacity',beat)
+ }
+ if(step===3)shapes.forEach((p,i)=>{
+    const u=smooth(2*t-.235*i)
+    p.setAttribute('opacity',.23+.77*u)
+    p.setAttribute('transform','translate(0 '+((1-u)*110*beat)+')')
+ })
+ if(step===4){
+    const go=Math.sin(Math.PI*clamp((t-.2)/.67))**2
+    shapes.slice(3,5).forEach((p,j)=>{
+      const lift=Math.sin(Math.PI*clamp((t-.22-j*.075)/.6))**2
+      p.setAttribute('transform','translate('+(go*88)+' '+(-370*lift)+')')
+    })
+    bow.setAttribute('d','M'+(x+6)+' '+(y+4)+' Q'+(x+w*.57)+' '+(y+18)+' '+(x+w*.76)+' '+(y+1))
+    bow.setAttribute('opacity',beat)
+ }
+}
+function halt(){playing=false;cancelAnimationFrame(frame);el('play').textContent=progress===full?'▷ Replay':'▷ Play'}
+function tick(time){
+ if(!playing)return
+ progress=Math.min(full,Math.max(0,time-origin));paint(progress)
+ if(progress>=full)halt()
+ else frame=requestAnimationFrame(tick)
+}
+el('play').onclick=()=>{
+ if(playing){halt();return}
+ if(progress>=full)progress=0
+ origin=performance.now()-progress;playing=true;el('play').textContent='Ⅱ Pause'
+ frame=requestAnimationFrame(tick)
+}
+el('paper').onclick=()=>{progress=0;halt();paint(0,true)}
+el('seek').oninput=e=>{progress=+e.target.value;halt();paint(progress)}
+ver.addEventListener('change',()=>{const still=index===-1,wasSeen=seen;build();paint(progress,still);if(wasSeen){reveal();cancelAnimationFrame(hookFrame);reflection(1)}})
+addEventListener('pagehide',halt)
+addEventListener('beforeprint',()=>{if(seen){cancelAnimationFrame(hookFrame);reflection(1)}else el('paper').click()})
+build();paint(0,true)
+</script></body></html>

@@ -1,0 +1,301 @@
+1
+00:00:00,000 --> 00:00:03,396
+[Jazz plays]
+Founder — We built a programming
+language called Aru.
+
+2
+00:00:03,501 --> 00:00:06,434
+[Phone rings]
+Here’s how our first investor
+meeting went.
+
+3
+00:00:06,600 --> 00:00:07,812
+Investor — Can I talk to it?
+
+4
+00:00:07,940 --> 00:00:10,170
+Aru — i yo u.
+
+5
+00:00:10,286 --> 00:00:12,580
+Investor — Wait. Did that thing
+just say “yo”?
+
+6
+00:00:12,715 --> 00:00:16,180
+Founder — It did. In Aru,
+yo means listen.
+
+7
+00:00:16,460 --> 00:00:18,085
+See that dot on the left?
+
+8
+00:00:18,200 --> 00:00:20,230
+i. That’s me.
+
+9
+00:00:20,335 --> 00:00:23,559
+On the right, u. That’s you.
+
+10
+00:00:23,713 --> 00:00:25,351
+Start with who’s listening.
+
+11
+00:00:25,514 --> 00:00:26,619
+Then the action.
+
+12
+00:00:26,716 --> 00:00:28,508
+Then who it reaches.
+
+13
+00:00:28,544 --> 00:00:30,568
+Aru — i yo u.
+
+14
+00:00:30,617 --> 00:00:32,176
+I’m listening to you.
+
+15
+00:00:32,365 --> 00:00:34,232
+Founder — Now swap the ends.
+[Tiles swoop and click.]
+
+16
+00:00:34,604 --> 00:00:36,443
+Investor — u yo i.
+
+17
+00:00:36,558 --> 00:00:38,322
+You’re listening to me.
+
+18
+00:00:38,587 --> 00:00:39,250
+Aru — ga.
+
+19
+00:00:39,348 --> 00:00:40,953
+Founder — That means yes.
+
+20
+00:00:41,068 --> 00:00:43,778
+Investor — How do you make it
+listen in code?
+
+21
+00:00:44,004 --> 00:00:45,485
+Founder — Watch the first line.
+
+22
+00:00:45,645 --> 00:00:47,376
+po means speak.
+
+23
+00:00:47,485 --> 00:00:50,993
+It prints the words inside the quotes.
+
+24
+00:00:51,301 --> 00:00:54,127
+Now, there’s yo again. Listen.
+
+25
+00:00:54,481 --> 00:00:56,029
+Give it a question,
+
+26
+00:00:56,042 --> 00:00:58,614
+and the program waits for your answer.
+
+27
+00:00:58,893 --> 00:01:01,625
+Aru — u yi ni-la?
+
+28
+00:01:01,733 --> 00:01:03,996
+Investor — Okay. u means you.
+
+29
+00:01:04,053 --> 00:01:05,524
+yi means want.
+
+30
+00:01:05,626 --> 00:01:06,431
+ni-la?
+
+31
+00:01:06,615 --> 00:01:08,206
+Founder — ni means need.
+
+32
+00:01:08,274 --> 00:01:09,999
+la means live.
+
+33
+00:01:10,203 --> 00:01:12,521
+Put them together and you get food.
+
+34
+00:01:12,695 --> 00:01:14,946
+Investor — Would you like some food?
+[A tray slides open.]
+
+35
+00:01:15,520 --> 00:01:16,751
+Is that a cookie?
+
+36
+00:01:17,012 --> 00:01:20,089
+Founder — See? The program’s
+still on the question.
+
+37
+00:01:20,220 --> 00:01:22,176
+She can say ga for yes.
+
+38
+00:01:22,387 --> 00:01:23,764
+ka for no.
+
+39
+00:01:23,866 --> 00:01:27,290
+Or fa for… I’m not sure.
+
+40
+00:01:27,575 --> 00:01:28,244
+Investor — fa. [Click.]
+
+41
+00:01:28,383 --> 00:01:29,377
+Founder — See it move?
+
+42
+00:01:29,578 --> 00:01:31,505
+Silence leaves the question open.
+
+43
+00:01:31,656 --> 00:01:33,039
+fa is an answer.
+
+44
+00:01:33,166 --> 00:01:36,621
+si gives that answer a name.
+
+45
+00:01:36,942 --> 00:01:39,187
+sa-ba means reply.
+
+46
+00:01:39,493 --> 00:01:40,767
+fu means if.
+
+47
+00:01:40,939 --> 00:01:42,513
+It checks the reply.
+
+48
+00:01:42,944 --> 00:01:44,183
+Yes goes here.
+
+49
+00:01:44,674 --> 00:01:45,893
+No goes here.
+
+50
+00:01:46,604 --> 00:01:49,782
+And her fa takes us down to this line.
+
+51
+00:01:49,941 --> 00:01:51,581
+Aru — i tu.
+
+52
+00:01:51,808 --> 00:01:52,714
+Investor — I’ll wait?
+
+53
+00:01:52,928 --> 00:01:53,587
+Aru — ga.
+
+54
+00:01:53,823 --> 00:01:55,921
+Investor — Let’s run that again.
+
+55
+00:01:56,433 --> 00:01:59,039
+Aru — u yi ni-la?
+
+56
+00:01:59,240 --> 00:01:59,926
+Investor — ka. [Click.]
+
+57
+00:02:00,015 --> 00:02:01,811
+Aru — i yo u.
+[The tray slides shut.]
+
+58
+00:02:02,013 --> 00:02:03,499
+Investor — Wait. That’s it?
+
+59
+00:02:03,583 --> 00:02:04,835
+Aru — You said no.
+
+60
+00:02:04,884 --> 00:02:07,726
+Investor — You’re not gonna ask me
+again in five minutes?
+
+61
+00:02:07,789 --> 00:02:09,366
+Aru — Would you like me to?
+
+62
+00:02:09,422 --> 00:02:10,034
+Investor — No.
+
+63
+00:02:10,104 --> 00:02:11,001
+Aru — Okay.
+
+64
+00:02:11,128 --> 00:02:12,687
+Investor — Can you make the “No” button
+
+65
+00:02:12,732 --> 00:02:14,419
+a little harder to find?
+
+66
+00:02:14,766 --> 00:02:16,267
+Aru — No.
+[A spring twangs.]
+
+67
+00:02:16,399 --> 00:02:17,554
+Investor — We’re gonna pass.
+
+68
+00:02:17,615 --> 00:02:18,558
+Aru — Okay.
+
+69
+00:02:18,598 --> 00:02:19,260
+[Two crunches.]
+
+70
+00:02:19,285 --> 00:02:20,898
+Founder — We’re gonna ask her again…
+
+71
+00:02:21,405 --> 00:02:22,914
+in five minutes.
+
+72
+00:02:23,033 --> 00:02:24,507
+[Motor whirs. One last plink.]
+

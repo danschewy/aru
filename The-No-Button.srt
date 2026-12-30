@@ -1,0 +1,88 @@
+1
+00:00:00,000 --> 00:00:03,396
+[Jaunty jazz plays]
+Founder — We built a programming language
+called Aru.
+
+2
+00:00:03,501 --> 00:00:06,434
+Here’s how our first
+investor meeting went.
+
+3
+00:00:06,556 --> 00:00:08,489
+Computer — Would you like to accept cookies?
+[A tray slides open.]
+
+4
+00:00:08,538 --> 00:00:09,370
+Investor — No.
+
+5
+00:00:09,451 --> 00:00:10,481
+Computer — Okay.
+[The tray slides shut.]
+
+6
+00:00:11,013 --> 00:00:12,499
+Investor — Wait. That’s it?
+
+7
+00:00:12,583 --> 00:00:13,835
+Computer — You said no.
+
+8
+00:00:13,884 --> 00:00:16,726
+Investor — You’re not gonna ask me
+again in five minutes?
+
+9
+00:00:16,789 --> 00:00:18,366
+Computer — Would you like me to?
+
+10
+00:00:18,422 --> 00:00:19,034
+Investor — No.
+
+11
+00:00:19,104 --> 00:00:20,001
+Computer — Okay.
+
+12
+00:00:20,128 --> 00:00:21,687
+Investor — Can you make the “No” button
+
+13
+00:00:21,732 --> 00:00:23,419
+a little harder to find?
+
+14
+00:00:23,766 --> 00:00:25,235
+Computer — No.
+[Spring twangs.]
+
+15
+00:00:25,399 --> 00:00:26,554
+Investor — We’re gonna pass.
+[Jazz resumes.]
+
+16
+00:00:26,615 --> 00:00:27,558
+Computer — Okay.
+
+17
+00:00:27,592 --> 00:00:28,224
+[Two quick crunches.]
+
+18
+00:00:28,285 --> 00:00:29,898
+Founder — We’re gonna ask her again…
+
+19
+00:00:30,405 --> 00:00:31,914
+in five minutes.
+
+20
+00:00:32,033 --> 00:00:33,495
+[Motor whirs. A final plink.]
+

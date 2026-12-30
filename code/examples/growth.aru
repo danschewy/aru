@@ -1,0 +1,11 @@
+fi la(n)
+  fu n < zu
+    pa n
+  ta
+  pa la(n - zi) + la(n - zu)
+ta
+
+ra 10, n
+  si z, la(n)
+  po so(z) + "  ·  " + za-se(z)
+ta

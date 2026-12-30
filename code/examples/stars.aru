@@ -1,0 +1,15 @@
+si he-pe, zi-zu
+si he, [294, 440, 392, 330, 494, 440, 587]
+
+ra he-pe, n
+  si v, re(n / he-pe + 0.25)
+  si x, 72 * v[0]
+  si y, 72 * v[1]
+  ha-da 0, 0, x, y, 0.45, "le"
+  se x, y, n + 1, "u"
+  lo he[n - zi], 1.5
+  ro zi
+ta
+
+se 0, 0, 9, "i"
+po "i be " + za-se(he-pe) + " he-pe."

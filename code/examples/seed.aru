@@ -1,0 +1,15 @@
+si la-ru, 240
+si re-da, 0.381966
+
+ra la-ru, n
+  si v, re(n * re-da)
+  si r, 5.7 * sqrt(n)
+  si ink, "u"
+  fu n % 5 ge za
+    da ink, "i"
+  ta
+  se v[0] * r, v[1] * r, 1 + r / 30, ink
+  ro 0.04
+ta
+
+po "ru gu la."

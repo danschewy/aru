@@ -1,0 +1,29 @@
+{
+  "name": "aru",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node site/build.mjs --dist",
+    "dev": "node site/build.mjs && python3 -B site/serve.py",
+    "pack:offline": "node site/build.mjs --pack",
+    "check": "tsc -p site/tsconfig.json && python3 -B -m unittest discover site/tests",
+    "test:browser": "node site/tests/browser.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "0.462.0",
+    "markdown-it": "15.0.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "14.2.0",
+    "@types/node": "22.7.9",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "axe-core": "4.14.1",
+    "esbuild": "^0.27.0",
+    "playwright": "1.66.0",
+    "typescript": "5.6.3"
+  }
+}

@@ -1,0 +1,14 @@
+.vercel
+.env*
+*.local
+*.dat
+*.latents
+*.log
+node_modules/
+dist/
+__pycache__/
+.DS_Store
+site/aru.js
+site/catalog.js
+site/notices.txt
+site/version.json
