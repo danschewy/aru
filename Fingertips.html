@@ -900,8 +900,12 @@ function call(name, args) {
 const superscript = '⁰¹²³⁴⁵⁶⁷⁸⁹'
 function tokens(source) {
   if (source.length > maxLength) throw new Error('Use a shorter expression, up to 480 characters.')
-  const s = normalize(source).replace(/\.$/, '')
-    .replace(/\b([ix])-(?=[a-z])/g, '$1 − ')
+  // A decimal coefficient can touch i or x. Preserve the hyphens in
+  // Aru spellings such as zi-zo, ra-ri and re-de when splitting a minus.
+  const text = normalize(source).replace(/\.$/, '')
+  const aru = /\b(?:z[aiueo]|fa-za|re-de)\b/.test(text)
+  const s = (aru ? text : text.replace(/(?<![a-z])(ix|xi)(?![a-z])/g, pair=>pair[0]+' '+pair[1]))
+    .replace(/(?<![a-z])([ix])-(?=[a-z])/g, '$1 − ')
     .replace(/⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, raw => '^' + [...raw].map(c=>c==='⁻' ? '−' : superscript.indexOf(c)).join(''))
     .replace(/(z[aiueo]|[0-9)]|re-de|[0-9]i|\bi)\s*\?$/, '$1').trim()
   if (!s) throw new Error('Write a number or an equation to begin.')
