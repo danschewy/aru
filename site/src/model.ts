@@ -51,7 +51,7 @@ export const threads = [
   { id: 'language', title: 'Language', short: 'Letters, sounds & writing', first: 'Write.html', action: 'Open the writing desk',
     intro: 'Say a greeting in three short breaths, then follow a sound from your mouth to the page.' },
   { id: 'numbers', title: 'Numbers', short: 'Counting & mathematics', first: 'Numbers.html', action: 'Try the calculator',
-    intro: 'Count in groups of five. Each place has a name, a sound and a mark you can draw.' },
+    intro: 'Count in groups of five. Tap a trillion, turn a point through a right angle and find the slope of a curve.' },
   { id: 'music', title: 'Music', short: 'Songs, voices & notation', first: 'Se-ro.html', action: 'Draw a melody',
     intro: 'Listen to two voices sing Mi-gu. A line on the score follows the voice from one syllable to the next.' },
   { id: 'code', title: 'Code', short: 'Programming & communication', first: 'Program.html', action: 'Open the code editor',

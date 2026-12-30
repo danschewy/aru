@@ -447,6 +447,41 @@ async function fieldBook(p) {
   assert.ok(seconds > 1 && seconds < 6)
 }
 
+async function mathematics(p) {
+  await route(p,'thread/numbers','.count-lab')
+  await p.getByRole('button',{name:'1 trillion', exact:true}).click()
+  assert.equal(await p.locator('.places>div').count(),18)
+  assert.equal(await p.locator('.number-output p b').innerText(),'zi-zi-zu-ze-zo-zi'+'-za'.repeat(12))
+  await sizeCheck(p)
+  await route(p,'item/Math.mp4','video[src="Math.mp4"]')
+  const film=p.locator('video')
+  await film.evaluate(v=>{v.muted=true})
+  await p.getByLabel('Chapters').selectOption({index:3})
+  const roots=p.getByRole('link',{name:'Find both roots'})
+  await roots.waitFor()
+  assert.equal(await p.locator('.cue-list button').count(),31)
+  await film.evaluate(v=>v.pause())
+  const cut=p.getByRole('link',{name:'Watch the phone cut'})
+  assert.match(await cut.getAttribute('href'),/^#item\/Math-Phone\.mp4\/(51|52|53|54)\b/)
+  await cut.click()
+  await p.locator('video.portrait[src="Math-Phone.mp4"]').waitFor()
+  await p.waitForFunction(()=>document.querySelector('video').currentTime >= 51)
+  await p.getByRole('link',{name:'Find both roots'}).click()
+  const math=p.frameLocator('iframe[src="Math.html#solve"]')
+  await math.getByText('x = i or −i',{exact:true}).first().waitFor()
+  await math.locator('#nextroot').click()
+  assert.equal(await math.locator('#equation').innerText(),'x = 1 + 2i or 1 − 2i')
+  await route(p,'item/Curve-Phone.mp4','video.portrait[src="Curve-Phone.mp4"]')
+  await p.getByRole('link',{name:'Find the slope'}).waitFor()
+  await film.evaluate(v=>{v.muted=true})
+  await p.getByLabel('Chapters').selectOption({index:6})
+  await p.getByRole('link',{name:'Measure the area'}).click()
+  const area=p.frameLocator('iframe[src="Math.html#gather"]')
+  await area.getByRole('button',{name:'Limit',exact:true}).click()
+  assert.equal(await area.locator('#equation').innerText(),'Integral = 1/3')
+  await sizeCheck(p)
+}
+
 async function allTools(p) {
   const list = await p.evaluate(() => window.aruCatalog.items.filter(i=>i.kind==='Tool').map(i=>i.file))
   for (const file of list) {
@@ -488,7 +523,7 @@ async function offline(p) {
   await p.frameLocator('iframe').locator('#code').waitFor()
 }
 
-const tests = { endpoints, interactions, music, player, updates, mobile, layout, fieldBook, allTools, offline }
+const tests = { endpoints, interactions, music, player, updates, mobile, layout, fieldBook, mathematics, allTools, offline }
 const selected = process.argv.slice(2)
 try {
   if (local) await start()
@@ -499,7 +534,7 @@ try {
     try {
       if (name === 'endpoints') { await endpoints(); console.log('Passed · '+name) }
       else if (name === 'mobile') await inBrowser(webkit,'mobile WebKit',test,true)
-      else if (name === 'music' || name === 'fieldBook') {
+      else if (name === 'music' || name === 'fieldBook' || name === 'mathematics') {
         await inBrowser(chromium, name, test)
         await inBrowser(webkit, name + ' on mobile WebKit', test, true)
       }

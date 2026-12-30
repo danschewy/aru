@@ -12,6 +12,8 @@ The 35-second *Numbers in Aru* lesson uses a synthetic teaching voice generated 
 
 *A trillion on one hand* continues the counting voice. OpenAI Sound generated the synthetic narration and the original instrumental score. I timed the two spoken counts to the animation and reused a clear *zu* from the same reading for the final beat. Both versions use Aru Open and Count, Noto Sans and [Fraunces](https://github.com/undercasetype/Fraunces).
 
+*A quarter turn* and *A sliver of light* use synthetic teaching voices generated with OpenAI Sound. The interactive lesson plays 38 edited Aru words. I joined the separate readings of *do* and *de* to *ge* for the two inclusive comparisons, and used the lesson’s *da-pa* and *ba-wu* in the calculus film. The lake, paths of the stars and changing diagrams were drawn in code. The two instrumental scores were composed and synthesized for these films. Lettering uses Aru Open and Count, Noto Sans, Noto Sans Math and Fraunces.
+
 ## Aru Code and the cookie films
 
 *The No Button*, *Can I Talk to It?* and *The Cookie Loop* follow a fictional investor and a talking computer. OpenAI Sound generated the voices, music, room sounds and Foley. The programmed tones and the examples in the last film come from Aru itself. The animation uses original miniatures, Aru Open, Noto Sans Display, Liberation Mono and [Fraunces](https://github.com/undercasetype/Fraunces).

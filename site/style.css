@@ -322,6 +322,19 @@ html:has(dialog[open]),html.fullscreen{overflow:hidden}
 .places{flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .places>div{display:grid;text-align:center;padding:13px;gap:3px;min-width:84px;font-size:13px;background:#ffffff88;border-radius:9px}
 .places>div b{font-size:16px}
+.number-entry input.many-digits{font-size:clamp(16px,3.8vw,23px);padding-inline:6px;min-width:0;height:48px}
+.places.powers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.places.powers>div{padding:9px 3px;min-width:0}
+.places.powers .count-glyph{line-height:1.14;font-size:43px}
+@media(max-width:540px){
+  .places.powers{gap:4px}
+  .places.powers>div{padding:6px 1px;font-size:11px;gap:2px}
+  .places.powers>div b{font-size:14px}
+  .places.powers .count-glyph{font-size:34px}
+}
+@media(max-width:352px){.places.powers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.places.powers sup{font-size:.77em;vertical-align:super}
+@media(max-width:425px){.number-entry{gap:7px}.number-entry input.many-digits{flex:1;font-family:var(--sans,system-ui)}}
 .count-glyph{font-size:49px;color:var(--sea)}
 .number-output{margin:20px 0;text-align:center;min-height:146px;display:grid;align-content:center;overflow-wrap:anywhere}
 .number-output p{font-size:18px}

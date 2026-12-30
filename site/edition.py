@@ -15,7 +15,8 @@ SOURCE = {
     'site/collection.json', 'site/tsconfig.json', 'site/build.mjs', 'site/refresh.py',
     'site/serve.py', 'site/edition.py', 'site/art/README.md', 'updates/README.md',
     'studio/language.py', 'studio/letters.py', 'studio/strokes.py', 'studio/clips.json', 'studio/captions.py',
-    'studio/count/arithmetic.mjs', 'code/values.mjs', 'code/parser.mjs', 'code/runtime.mjs',
+    'studio/count/arithmetic.mjs', 'studio/count/exact.mjs', 'studio/count/polynomial.mjs',
+    'code/values.mjs', 'code/parser.mjs', 'code/runtime.mjs',
 }
 CACHE = SITE / 'web.local'
 SONG_FILMS = {'Mi-gu.mp4', 'Mi-gu-electronic.mp4', 'Mi-gu-Phone.mp4'}

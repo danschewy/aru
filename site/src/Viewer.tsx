@@ -86,6 +86,34 @@ function CookieActivity({file, chapter, time}: {file: string; chapter?: string; 
   </div>
 }
 
+const mathActivities: Record<string, [string,string]> = {
+  'Two ways to reach minus one': ['solve','Find both roots'],
+  'Squaring two plus i': ['calculate','Square 2 + i'],
+  'A distance of five': ['calculate','Explore 3 + 4i'],
+  'Twelve doublings': ['double','Try the twelve steps'],
+  'Three full circles': ['double','Try the twelve steps'],
+  'The area so far': ['gather','Measure the area'],
+  'A thin strip of light': ['gather','Measure the area'],
+  'The slope of area': ['gather','Measure the area'],
+  'Ba-wu, the integral': ['gather','Measure the area'],
+}
+
+function MathActivity({file, chapter, time}: {file: string; chapter?: string; time: number}) {
+  const match = /^(Math|Curve|Trillion)(-Phone)?\.mp4$/.exec(file)
+  if (!match) return null
+  const [,stem,phone] = match
+  const [lesson,label] = mathActivities[chapter ?? ''] ?? (stem === 'Curve'
+    ? ['change','Find the slope'] : ['turn','Turn the star'])
+  const counting = stem === 'Trillion' && lesson !== 'double'
+  const other = stem + (phone ? '.mp4' : '-Phone.mp4')
+  return <div className="actions">
+    <a className="button" href={counting ? itemLink('Numbers.html') : itemLink('Math.html') + '?lesson=' + lesson}>
+      {counting ? 'Try the counter' : label} <ArrowUpRight size={17}/></a>
+    <a className="text-link" href={itemLink(other, time)}>
+      {phone ? 'Watch in widescreen' : 'Watch the phone cut'} <ArrowUpRight/></a>
+  </div>
+}
+
 function Player({item}: {item: Item}) {
   const {current, notice} = useSite()
   const media = useRef<HTMLMediaElement | null>(null)
@@ -188,6 +216,7 @@ function Player({item}: {item: Item}) {
         </select>}
       </div>
       <CookieActivity file={item.file} chapter={chapter?.[1]} time={Math.round(t * 1000) / 1000}/>
+      <MathActivity file={item.file} chapter={chapter?.[1]} time={Math.round(t * 1000) / 1000}/>
     </div>
     {!!cues.length && <aside>
       <h3><FileText size={17}/> Transcript</h3>

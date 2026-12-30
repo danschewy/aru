@@ -203,6 +203,88 @@
     "chapters": [],
     "duration": 17.02
   },
+  "Curve-Phone.mp4": {
+    "chapters": [
+      [
+        0.0,
+        "How steep is a curve?"
+      ],
+      [
+        14.53,
+        "A second point"
+      ],
+      [
+        36.53,
+        "One fifth of a step"
+      ],
+      [
+        53.93,
+        "A step called h"
+      ],
+      [
+        74.48,
+        "Da-pa, the derivative"
+      ],
+      [
+        84.39,
+        "The area so far"
+      ],
+      [
+        98.88,
+        "A thin strip of light"
+      ],
+      [
+        113.85,
+        "The slope of area"
+      ],
+      [
+        127.67,
+        "Ba-wu, the integral"
+      ]
+    ],
+    "duration": 146.4
+  },
+  "Curve.mp4": {
+    "chapters": [
+      [
+        0.0,
+        "How steep is a curve?"
+      ],
+      [
+        14.53,
+        "A second point"
+      ],
+      [
+        36.53,
+        "One fifth of a step"
+      ],
+      [
+        53.93,
+        "A step called h"
+      ],
+      [
+        74.48,
+        "Da-pa, the derivative"
+      ],
+      [
+        84.39,
+        "The area so far"
+      ],
+      [
+        98.88,
+        "A thin strip of light"
+      ],
+      [
+        113.85,
+        "The slope of area"
+      ],
+      [
+        127.67,
+        "Ba-wu, the integral"
+      ]
+    ],
+    "duration": 146.4
+  },
   "First-breath.mp3": {
     "chapters": [],
     "duration": 25.0
@@ -255,6 +337,80 @@
   "Love-and-time.mp3": {
     "chapters": [],
     "duration": 27.22
+  },
+  "Math-Phone.mp4": {
+    "chapters": [
+      [
+        0.0,
+        "A quarter turn"
+      ],
+      [
+        13.35,
+        "A star on the number line"
+      ],
+      [
+        30.37,
+        "Re-de, the imaginary unit"
+      ],
+      [
+        51.97,
+        "Two ways to reach minus one"
+      ],
+      [
+        66.68,
+        "Squaring two plus i"
+      ],
+      [
+        90.79,
+        "A distance of five"
+      ],
+      [
+        99.08,
+        "Twelve doublings"
+      ],
+      [
+        123.1,
+        "Three full circles"
+      ]
+    ],
+    "duration": 136.8
+  },
+  "Math.mp4": {
+    "chapters": [
+      [
+        0.0,
+        "A quarter turn"
+      ],
+      [
+        13.35,
+        "A star on the number line"
+      ],
+      [
+        30.37,
+        "Re-de, the imaginary unit"
+      ],
+      [
+        51.97,
+        "Two ways to reach minus one"
+      ],
+      [
+        66.68,
+        "Squaring two plus i"
+      ],
+      [
+        90.79,
+        "A distance of five"
+      ],
+      [
+        99.08,
+        "Twelve doublings"
+      ],
+      [
+        123.1,
+        "Three full circles"
+      ]
+    ],
+    "duration": 136.8
   },
   "Mi-gu-electronic.mp4": {
     "chapters": [],

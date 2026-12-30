@@ -66,6 +66,21 @@ class SiteTests(unittest.TestCase):
         self.assertFalse(any(name.startswith(('updates/', 'site/src/')) or name.endswith(('.dat', '.latents', '.local'))
                              for name in self.files))
 
+    def test_mathematics(self):
+        names = release_files(self.catalog, 'numbers', ['Math-Phone.mp4', 'Curve-Phone.mp4'])
+        self.assertTrue({'Math.html','Math.pdf'} <= names)
+        for stem in ('Math','Curve'):
+            wide = self.items[stem+'.mp4']
+            phone = self.items[stem+'-Phone.mp4']
+            self.assertTrue({wide['file'], phone['file'], stem+'.srt'} <= names)
+            self.assertEqual(wide['chapters'], phone['chapters'])
+            self.assertEqual(wide['cues'], phone['cues'])
+            self.assertAlmostEqual(wide['duration'], phone['duration'], delta=.025)
+            for item in (wide,phone):
+                self.assertEqual(item['thread'],'numbers')
+                self.assertIn(item['poster'], names)
+                self.assertIn(stem+'.srt', [f['file'] for f in item['extras']])
+
     def test_update_links(self):
         latest = self.catalog['updates']
         self.assertEqual(latest, sorted(latest, key=lambda x: x['date'], reverse=True))

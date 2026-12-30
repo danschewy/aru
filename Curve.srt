@@ -1,0 +1,138 @@
+1
+00:00:00,000 --> 00:00:04,700
+How steep is a curve? Pick one point.
+
+2
+00:00:05,280 --> 00:00:09,330
+Let’s take a walk along
+y equals x squared.
+
+3
+00:00:09,890 --> 00:00:14,020
+Three steps across.
+Nine steps up. Here we are.
+
+4
+00:00:14,560 --> 00:00:18,550
+To measure a slope,
+I need a second point.
+
+5
+00:00:19,100 --> 00:00:23,050
+Go one more step across,
+from three to four.
+
+6
+00:00:23,530 --> 00:00:27,710
+Our height goes from nine to sixteen.
+
+7
+00:00:28,310 --> 00:00:31,290
+That’s a rise of seven, in one step.
+
+8
+00:00:31,820 --> 00:00:36,030
+But that line takes
+a shortcut across the bend.
+
+9
+00:00:36,600 --> 00:00:40,760
+Try a smaller step. One fifth of the way.
+
+10
+00:00:41,380 --> 00:00:44,850
+The slope drops to six and a fifth.
+
+11
+00:00:45,370 --> 00:00:49,700
+Divide the step by five again. And again.
+
+12
+00:00:50,300 --> 00:00:53,420
+Look how the line settles into place.
+
+13
+00:00:53,970 --> 00:00:56,720
+Call the size of our step h.
+
+14
+00:00:57,280 --> 00:01:02,120
+Square three plus h.
+Subtract the height we started at.
+
+15
+00:01:02,720 --> 00:01:06,340
+The rise is six h, plus h squared.
+
+16
+00:01:06,900 --> 00:01:10,780
+Divide by h.
+Keep that step nonzero for now.
+
+17
+00:01:11,370 --> 00:01:14,010
+That leaves six plus h.
+
+18
+00:01:14,550 --> 00:01:18,900
+As the step shrinks towards zero,
+the slope approaches six.
+
+19
+00:01:19,480 --> 00:01:23,950
+That’s the derivative. Da-pa.
+
+20
+00:01:24,450 --> 00:01:28,900
+Now, can a slope tell us
+how much space is under a curve?
+
+21
+00:01:29,460 --> 00:01:33,080
+Let the light spread from zero to one.
+
+22
+00:01:33,660 --> 00:01:38,330
+We’ll call the area lit so far, A.
+
+23
+00:01:38,920 --> 00:01:42,380
+Move just a little further.
+Watch the new strip.
+
+24
+00:01:42,950 --> 00:01:48,020
+Its area is about its width,
+times the height of the curve.
+
+25
+00:01:48,600 --> 00:01:53,320
+The thinner the strip, the closer
+its average height gets to x squared.
+
+26
+00:01:53,890 --> 00:01:58,190
+So the slope of our area
+graph is x squared.
+
+27
+00:01:58,780 --> 00:02:02,040
+What starts at zero with that slope?
+
+28
+00:02:02,560 --> 00:02:07,320
+X cubed over three. The threes
+cancel when we differentiate.
+
+29
+00:02:07,730 --> 00:02:11,620
+Put in one. A third of the square is lit.
+
+30
+00:02:12,200 --> 00:02:16,960
+That’s the integral. Ba-wu.
+
+31
+00:02:17,610 --> 00:02:22,390
+One curve. A slope of six here.
+An area of one third there.

@@ -53,7 +53,15 @@
     ["Numbers.html", "Count and calculate", "Count on your fingers, hear a number and solve equations with the five digits."],
     ["Numbers.mp4", "One full hand", "Watch five points become a single group, with an empty curve for zero."],
     ["Numbers.mp3", "The five digits", "Say za, zi, zu, ze and zo, then listen for the first group of five."],
-    ["Aru-Count.ttf", "Count", "Write numbers and arithmetic signs using the words you say."]
+    ["Trillion.mp4", "A trillion on one hand", "Tap nine, 1,010 and a trillion. Hear each digit and watch the twelve doublings.", "Trillion-Phone.mp4"],
+    ["Trillion-Phone.mp4", "A trillion on one hand · Phone film", "Tap along with six fingertip touches and twelve open beats in the upright film."],
+    ["Math.mp4", "A quarter turn", "Multiply by i twice to reach −1. Then turn and double the distance twelve times to reach 4,096.", "Math-Phone.mp4", "Math.pdf"],
+    ["Math.html", "Mathematics in Aru", "Move a point, solve a quadratic, measure a curve or add a trillion squares. Hear every step in Aru.", "Math.pdf"],
+    ["Curve.mp4", "A sliver of light", "Shrink a step to find a slope. A thin strip of light connects the derivative to the area under a parabola.", "Curve-Phone.mp4", "Math.pdf"],
+    ["Math.pdf", "Mathematics on paper", "Read the marks aloud, work through seven pencil problems and check your answers. Six pages."],
+    ["Math-Phone.mp4", "A quarter turn · Phone film", "Follow a star around the complex plane in a film composed for an upright phone."],
+    ["Curve-Phone.mp4", "A sliver of light · Phone film", "Follow the growing light under the curve in an upright view of the calculus lesson."],
+    ["Aru-Count.ttf", "Count", "Type spoken digits, arithmetic signs and the marks for complex numbers, powers, derivatives and integrals."]
   ],
   "music": [
     ["Se-ro.html", "Draw a tune with two pens", "Trace the melody, hear the voices alone or sing along with the backing."],

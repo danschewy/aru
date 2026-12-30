@@ -19,6 +19,14 @@ In [Two ways to ask](../Two-questions.html), two people notice the scent of a ma
 
 Follow a mended cup and try inventing a word for a new tool in [Changing things](../Changing-things.html). Take the [field book](../Aru-in-circles.pdf) and a pencil outdoors. Pages 13–15 list the proposals separately from the starter vocabulary. For an offline copy, download the ZIP beside the book, unpack it and open Start-here.html.
 
+## From fingers to a curve
+
+Start with [A trillion on one hand](../Trillion.mp4). The first six taps spell 4,096. Keep the next twelve places open and the same six digits now count a trillion.
+
+In [A quarter turn](../Math.mp4), each step doubles the distance and turns a star ninety degrees. After twelve steps the star is back on the horizontal line, 4,096 units from zero. [Try the twelve turns](../Math.html#double) yourself.
+
+In [A sliver of light](../Curve.mp4), walk along a parabola. [Bring the points together](../Math.html#change) to find a slope. Then [fill the square](../Math.html#gather) with five, twenty-five or a hundred and twenty-five strips. The [workbook](../Math.pdf) has diagrams and answers.
+
 ## The website edition
 
 The lake and the four thread illustrations were made with OpenAI’s image generation tool. The Aru lettering comes from the project’s own typefaces. Text headings use Fraunces under the [SIL Open Font License](fonts/OFL.txt).

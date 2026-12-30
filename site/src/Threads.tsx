@@ -35,29 +35,39 @@ function Greet() {
 
 function Count() {
   const [input, set] = useState('7')
-  const valid = /^\d{1,8}$/.test(input)
+  const valid = /^\d{1,13}$/.test(input)
   const n = valid ? Number(input) : 0
   const digits = n.toString(5).split('')
   const aru = spellInteger(n)
+  const syllables = aru.split('-')
+  const long = digits.length > 10
+  const trillion = n === 10**12
   return <div className="lab count-lab">
-    <h2>One hand and two more</h2>
-    <p>Change the number. Five ones become one group of five.</p>
+    <h2>{trillion ? 'One trillion' : n===7 ? 'One hand and two more' : 'Counting in fives'}</h2>
+    <p>{trillion ? 'The first six taps spell 4,096. Twelve open beats multiply that by 5¹².' :
+      'Change the number. Five ones become one group of five.'}</p>
     <div className="number-entry">
       <button className="icon" aria-label="Subtract one" disabled={!n} onClick={() => set(String(n-1))}><Minus/></button>
-      <input type="text" inputMode="numeric" pattern="[0-9]*" maxLength={8} value={input} aria-label="Decimal number"
+      <input type="text" inputMode="numeric" pattern="[0-9]*" maxLength={13} className={input.length > 8 ? 'many-digits' : undefined} value={input} aria-label="Decimal number"
         onChange={e => set(e.target.value.trim())} onFocus={e => e.currentTarget.select()}/>
-      <button className="icon" aria-label="Add one" disabled={n >= 99999999} onClick={() => set(String(n+1))}><Plus/></button>
+      <button className="icon" aria-label="Add one" disabled={!valid || n >= 9999999999999} onClick={() => set(String(n+1))}><Plus/></button>
     </div>
     <div className="number-output" aria-live="polite">{valid ? <>
-      <div className="places">{digits.map((digit,i) => <div key={i}>
-        <span className="count-glyph" aria-hidden>{aru.split('-')[i]}</span>
-        <b>{aru.split('-')[i]}</b><span>{digit} × {(5 ** (digits.length-i-1)).toLocaleString('en')}</span>
+      <div className={long ? 'places powers' : 'places'}>{digits.map((digit,i) => <div key={i}>
+        <span className="count-glyph" aria-hidden>{syllables[i]}</span>
+        <b>{syllables[i]}</b><span>{digit} × {long
+          ? <>5<sup>{digits.length-i-1}</sup></>
+          : (5 ** (digits.length-i-1)).toLocaleString('en')}</span>
       </div>)}</div>
       <p>{n.toLocaleString('en')} = <b>{aru}</b></p>
-    </> : <p>Enter a whole number from 0 to 99,999,999.</p>}</div>
+    </> : <p>Enter a whole number from 0 to 9,999,999,999,999.</p>}</div>
     <div className="actions">
-      <span className="mini">Try</span>{[0,4,5,9,25,1010].map(v =>
-        <button key={v} className="tag" aria-pressed={String(v)===input} onClick={() => set(String(v))}>{v}</button>)}
+      <span className="mini">Try</span>{[0,4,5,9,25,1010,10**12].map(v =>
+        <button key={v} className="tag" aria-pressed={String(v)===input} onClick={() => set(String(v))}>{v===10**12 ? '1 trillion' : v}</button>)}
+    </div>
+    <div className="actions">
+      <a className="text-link" href={itemLink('Trillion.mp4')}>Tap a trillion <ArrowRight/></a>
+      <a className="text-link" href={itemLink('Math.html')}>Try complex numbers <ArrowRight/></a>
     </div>
   </div>
 }
