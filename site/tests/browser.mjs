@@ -36,6 +36,15 @@ async function endpoints() {
     assert.equal(response.status(),200)
     const raw = await response.text()
     assert.match(raw, /property="og:image" content="https:\/\/aru\.dance\/og\.png"/)
+    if (new URL(url).hostname === 'aru.dance') {
+      for (const [from,to] of [['/aru','/'],['/aru/','/'],['/aru/site/version.json','/site/version.json']]) {
+        const redirected = await context.request.get(new URL(from,url).href)
+        assert.equal(redirected.status(),200,from)
+        assert.equal(redirected.url(),new URL(to,url).href)
+      }
+      const subdomain = await context.request.get('https://www.aru.dance/?source=www')
+      assert.equal(subdomain.url(),'https://aru.dance/?source=www')
+    }
     const image = await context.request.get(new URL('og.png',url).href)
     assert.equal(image.status(),200)
     assert.match(image.headers()['content-type'],/^image\/png/)

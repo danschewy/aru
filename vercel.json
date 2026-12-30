@@ -9,6 +9,11 @@
       "permanent": true
     },
     {
+      "source": "/aru/",
+      "destination": "https://aru.dance/",
+      "permanent": true
+    },
+    {
       "source": "/aru/:path*",
       "destination": "https://aru.dance/:path*",
       "permanent": true
