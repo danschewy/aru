@@ -49,6 +49,41 @@ function Tool({item}: {item: Item}) {
   </div>
 }
 
+// Match by chapter name so an edit to the timing or order keeps the activity attached.
+const cookieLessons: Record<string, [string, string]> = {
+  'An order for three': ['run-three', 'Run the cookie loop'],
+  'What does a program do?': ['run-once', 'Print your first word'],
+  'A loop and its stopping point': ['run-three', 'Change the number of turns'],
+  'Variables and text': ['run-letters', 'Step through the word aru'],
+  'Try it with the word “loop”': ['run-guess', 'Test your prediction'],
+  'Keep a running total': ['run-boxes', 'Count the cookies'],
+  'Call a function': ['run-function', 'Call the function'],
+  'Hear a list as music': ['run-melody', 'Play the melody'],
+  'From words to a question': ['run-offer', 'Answer the cook’s question'],
+  'Encoding the reply': ['run-bits', 'Play the bits of fa'],
+  'Public keys and private replies': ['Exchange.html', 'Seal the same reply twice'],
+  'Choose a path with fu': ['run-offer', 'Try all three replies'],
+  'How long are we listening?': ['offer', 'Move the kitchen clock'],
+  'What if an answer arrives late?': ['Table.html', 'Try a late reply'],
+  'Listening for events': ['Table.html', 'Take both seats at the table'],
+  'Last puzzle · Three scans': ['Table.html', 'Scan the same reply again'],
+  'Where do you file a cookie?': ['cookie-07', 'Follow the cookie’s links'],
+  'Who gets to read my story?': ['recipe', 'Make a copy of the recipe'],
+  'Remember the loop': ['run-letters', 'Practice all 13 examples'],
+}
+
+function CookieActivity({file, chapter, time}: {file: string; chapter?: string; time: number}) {
+  if (file !== 'The-Cookie-Loop.mp4' && file !== 'The-Cookie-Loop-Phone.mp4') return null
+  const [target, label] = cookieLessons[chapter ?? ''] ?? cookieLessons['An order for three']
+  const link = target.endsWith('.html') ? itemLink(target) : itemLink('Aru-Files.html') + '?lesson=' + target
+  const phone = file.endsWith('-Phone.mp4')
+  return <div className="actions">
+    <a className="button" href={link}>{label} <ArrowUpRight size={17}/></a>
+    <a className="text-link" href={itemLink(phone ? 'The-Cookie-Loop.mp4' : 'The-Cookie-Loop-Phone.mp4', time)}>
+      {phone ? 'Watch in widescreen' : 'Watch the phone cut'} <ArrowUpRight/></a>
+  </div>
+}
+
 function Player({item}: {item: Item}) {
   const {current, notice} = useSite()
   const media = useRef<HTMLMediaElement | null>(null)
@@ -58,6 +93,7 @@ function Player({item}: {item: Item}) {
   const [error, fail] = useState(false)
   const [rate, setRate] = useState('1')
   const film = item.kind === 'Film'
+  const captionedPicture = item.file === 'The-Cookie-Loop-Phone.mp4'
   const savedKey = 'resume:' + item.file
   const [resume] = useState(() => readStore<number>(savedKey, 0))
   const cues = item.cues ?? []
@@ -92,7 +128,7 @@ function Player({item}: {item: Item}) {
     }
     if (m.readyState > 0) start()
     else m.addEventListener('loadedmetadata', start, {once:true})
-    if (film && cues.length && typeof VTTCue !== 'undefined') {
+    if (film && !captionedPicture && cues.length && typeof VTTCue !== 'undefined') {
       const cc = m.addTextTrack('captions', 'English transcript', 'en')
       for (const [a,b,text] of cues) cc.addCue(new VTTCue(a,b,text))
       cc.mode = 'hidden'
@@ -125,13 +161,14 @@ function Player({item}: {item: Item}) {
     onError: () => fail(true), onRateChange: () => setRate(String(media.current?.playbackRate ?? 1)) }
 
   return <div className={'player' + (cues.length ? ' transcript' : '')}>
-    <div>
+    <div className={captionedPicture ? 'picture-captions' : undefined}>
       {film ? <video {...attrs} className={item.file.endsWith('-Phone.mp4') ? 'portrait' : ''} playsInline ref={capture} poster={item.poster}/> :
         <div className="audio-stage"><Cover id={item.thread}/><h2>{item.title}</h2><audio {...attrs} ref={capture}/></div>}
       {error && <p role="alert">This player couldn’t load the recording. <a href={item.file}>Open the file directly</a>.</p>}
       <div className="media-controls">
         <button className="text-link" onClick={() => seek(0)}><RotateCcw/> Restart</button>
-        {film && !!cues.length && <button className="text-link" aria-pressed={captions} onClick={() => {
+        {captionedPicture && <span className="caption-note"><Captions size={17}/> Captions in picture</span>}
+        {film && !captionedPicture && !!cues.length && <button className="text-link" aria-pressed={captions} onClick={() => {
           const tracks = Array.from(media.current!.textTracks)
           const caption = tracks.find(v => v.label === 'English transcript')
           if (caption) {
@@ -148,6 +185,7 @@ function Player({item}: {item: Item}) {
           {item.chapters.map(([a,title]) => <option key={a} value={a}>{clock(a)} · {title}</option>)}
         </select>}
       </div>
+      <CookieActivity file={item.file} chapter={chapter?.[1]} time={Math.round(t * 1000) / 1000}/>
     </div>
     {!!cues.length && <aside>
       <h3><FileText size={17}/> Transcript</h3>
@@ -232,6 +270,9 @@ export function Viewer() {
       <a className="button" href={itemLink('Program.html') + '?lesson=offer'}>Run the film’s program <ArrowUpRight size={17}/></a>
       <a className="text-link" href={itemLink(item.file.endsWith('-Phone.mp4') ? 'Aru-Can-I-Talk-to-It.mp4' : 'Aru-Can-I-Talk-to-It-Phone.mp4')}>
         {item.file.endsWith('-Phone.mp4') ? 'Watch in widescreen' : 'Watch the phone cut'} <ArrowUpRight/></a>
+    </div>}
+    {item.file === 'Aru-Files.html' && <div className="actions">
+      <a className="text-link" href={itemLink('The-Cookie-Loop.mp4')}>Watch The Cookie Loop <ArrowUpRight/></a>
     </div>}
     <Files item={item}/>
     {media && <div className="actions">

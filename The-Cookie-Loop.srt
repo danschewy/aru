@@ -1,0 +1,769 @@
+1
+00:00:00,493 --> 00:00:03,783
+[Guest] About that cookie.
+Could I get three?
+
+2
+00:00:03,884 --> 00:00:04,990
+[Aru] Certainly.
+
+3
+00:00:05,092 --> 00:00:08,154
+[Printer whirs] Cookie. Cookie. Cookie.
+
+4
+00:00:08,565 --> 00:00:10,586
+[Guest] Those are just words.
+
+5
+00:00:10,847 --> 00:00:12,716
+[Aru] I’m a printer.
+
+6
+00:00:13,293 --> 00:00:16,542
+[A bouncing bass line and brushes]
+
+7
+00:00:17,033 --> 00:00:21,142
+[Guide] There’s a program behind
+that very disappointing snack.
+
+8
+00:00:21,303 --> 00:00:24,642
+A program is a set of instructions.
+
+9
+00:00:24,803 --> 00:00:28,252
+In Aru, po means print.
+
+10
+00:00:28,413 --> 00:00:31,862
+Put the word “cookie” in quotes.
+
+11
+00:00:32,023 --> 00:00:36,472
+Run that line, and the computer
+prints the word. Once.
+
+12
+00:00:37,283 --> 00:00:41,187
+For three cookies, we could
+copy the line three times.
+
+13
+00:00:41,458 --> 00:00:43,767
+[Guest] What if I want a hundred?
+
+14
+00:00:44,283 --> 00:00:46,447
+[Guide] Let’s write a loop.
+
+15
+00:00:46,608 --> 00:00:49,776
+A loop repeats a piece of code.
+
+16
+00:00:49,937 --> 00:00:53,526
+ra 3 means take three turns.
+
+17
+00:00:53,687 --> 00:00:57,571
+The line tucked underneath
+is the body of the loop.
+
+18
+00:00:57,732 --> 00:01:01,481
+That’s the part we repeat.
+ta marks the end.
+
+19
+00:01:02,283 --> 00:01:05,507
+Watch the arrow. First turn.
+
+20
+00:01:05,668 --> 00:01:08,837
+Print “cookie.” Back to the top.
+
+21
+00:01:08,998 --> 00:01:12,127
+Second turn. Same instruction.
+
+22
+00:01:12,288 --> 00:01:15,317
+Third turn. One last cookie.
+
+23
+00:01:15,638 --> 00:01:18,817
+One trip through
+the body is an iteration.
+
+24
+00:01:18,978 --> 00:01:22,087
+Three iterations, and we’re done.
+
+25
+00:01:22,783 --> 00:01:26,129
+It’s the count that makes
+this loop stop.
+
+26
+00:01:26,290 --> 00:01:30,745
+Imagine it jumped back
+to the top every time, forever.
+
+27
+00:01:30,906 --> 00:01:33,521
+That’s called an infinite loop.
+
+28
+00:01:33,889 --> 00:01:36,739
+On a printer, that gets expensive.
+
+29
+00:01:37,060 --> 00:01:38,789
+[Aru] That’s a lot of paper.
+
+30
+00:01:39,393 --> 00:01:41,782
+[Guest] So what keeps changing?
+
+31
+00:01:42,103 --> 00:01:46,032
+[Guide] Now, instead of a number,
+give the loop some text.
+
+32
+00:01:46,193 --> 00:01:49,542
+The letters a, r, u.
+
+33
+00:01:49,703 --> 00:01:52,702
+See that little n after the comma?
+
+34
+00:01:52,863 --> 00:01:56,082
+It’s a name for the current letter.
+
+35
+00:01:56,243 --> 00:02:00,167
+We call a name like that a variable.
+
+36
+00:02:00,328 --> 00:02:04,707
+Imagine a little window.
+Just one letter fits at a time.
+
+37
+00:02:05,408 --> 00:02:08,564
+On the first pass, n holds a.
+
+38
+00:02:08,725 --> 00:02:12,054
+So print n gives us a.
+
+39
+00:02:12,215 --> 00:02:15,634
+Same line. Now n holds r.
+
+40
+00:02:15,795 --> 00:02:17,884
+What comes out next?
+
+41
+00:02:20,015 --> 00:02:22,744
+u. That’s the last letter.
+
+42
+00:02:22,905 --> 00:02:27,589
+There’s nothing left to visit,
+so we move past the loop.
+
+43
+00:02:28,283 --> 00:02:30,349
+Your turn. Try the word “loop.”
+
+44
+00:02:30,510 --> 00:02:34,134
+How many times will
+the print instruction run?
+
+45
+00:02:34,295 --> 00:02:36,209
+Three? Or four?
+
+46
+00:02:37,740 --> 00:02:40,409
+[Guest] Hang on. There are two O’s.
+
+47
+00:02:41,280 --> 00:02:44,813
+[Guide] Four. Those two
+O’s look exactly alike,
+
+48
+00:02:44,871 --> 00:02:47,983
+but each has its own place in the word.
+
+49
+00:02:48,314 --> 00:02:51,642
+Give it an empty string,
+and it runs zero times.
+
+50
+00:02:52,908 --> 00:02:56,362
+Let’s keep count as we pack three boxes.
+
+51
+00:02:56,523 --> 00:02:59,272
+Two cookies in each box.
+
+52
+00:02:59,433 --> 00:03:03,482
+si gives our total a name
+and a starting value. Zero.
+
+53
+00:03:03,643 --> 00:03:07,222
+Inside the loop, da changes that value.
+
+54
+00:03:07,383 --> 00:03:10,102
+Take the old total. Add two.
+
+55
+00:03:10,263 --> 00:03:13,772
+Save the result,
+ready for the next turn.
+
+56
+00:03:14,528 --> 00:03:18,097
+Two. Four. Six.
+
+57
+00:03:18,258 --> 00:03:21,227
+Where did we put the print instruction?
+
+58
+00:03:22,408 --> 00:03:26,107
+After the loop. So we
+only see the final six.
+
+59
+00:03:26,478 --> 00:03:28,778
+Move it inside,
+
+60
+00:03:28,836 --> 00:03:32,975
+and you’ll see every
+total along the way.
+
+61
+00:03:34,533 --> 00:03:38,054
+A function is a little
+program we can call by name.
+
+62
+00:03:38,215 --> 00:03:40,924
+fi defines one. We’ll call it cookies.
+
+63
+00:03:41,085 --> 00:03:45,026
+Give it three boxes.
+It multiplies three by two.
+
+64
+00:03:45,187 --> 00:03:47,904
+pa returns the answer. Six.
+
+65
+00:03:48,065 --> 00:03:51,820
+Call it again with five
+boxes, and you get ten.
+
+66
+00:03:52,718 --> 00:03:56,170
+[Guest] Can you make it do
+something besides print?
+
+67
+00:03:56,421 --> 00:04:00,594
+[Guide] Let’s change what the loop does.
+Here’s a list of three numbers.
+
+68
+00:04:00,755 --> 00:04:04,724
+Each number sets a pitch.
+Higher number, higher note.
+
+69
+00:04:04,885 --> 00:04:09,108
+lo plays the note, and ro
+moves the clock ahead one beat.
+
+70
+00:04:09,269 --> 00:04:10,399
+Listen to the loop.
+
+71
+00:04:10,560 --> 00:04:12,386
+[Three rising notes, a beat apart]
+
+72
+00:04:12,800 --> 00:04:14,418
+[Guide] Take out that little wait,
+
+73
+00:04:14,525 --> 00:04:17,556
+and all three notes start together.
+
+74
+00:04:17,781 --> 00:04:18,963
+[Three notes together]
+
+75
+00:04:19,373 --> 00:04:21,772
+[Guest] Okay, that was a chord.
+
+76
+00:04:21,893 --> 00:04:24,302
+I still want an actual cookie.
+
+77
+00:04:24,908 --> 00:04:27,757
+[Guide] Okay. Let’s ask a real question.
+
+78
+00:04:27,918 --> 00:04:30,941
+In Aru, i means “I.”
+
+79
+00:04:31,102 --> 00:04:34,659
+yo means “listen.” u means “you.”
+
+80
+00:04:35,010 --> 00:04:37,177
+[Aru] i yo u.
+
+81
+00:04:37,235 --> 00:04:39,895
+[Guide] I’m listening to you.
+
+82
+00:04:40,056 --> 00:04:44,026
+In the program, yo asks
+a question and waits.
+
+83
+00:04:44,187 --> 00:04:49,001
+One question. The computer can sit
+on that line for a very long time.
+
+84
+00:04:49,783 --> 00:04:52,662
+[Aru] u yi ni-la?
+
+85
+00:04:52,823 --> 00:04:54,818
+[Guide] Would you like some food?
+
+86
+00:04:54,979 --> 00:04:57,911
+The guest has three ways to answer.
+
+87
+00:04:58,072 --> 00:05:01,831
+ga for yes. ka for no.
+
+88
+00:05:01,992 --> 00:05:04,978
+Or fa for “I’m not sure.”
+
+89
+00:05:05,259 --> 00:05:08,258
+Saying nothing sends nothing.
+
+90
+00:05:08,869 --> 00:05:09,975
+[Guest] fa.
+
+91
+00:05:10,267 --> 00:05:14,781
+[Guide] fa, on the other hand,
+is a real reply. Let’s follow it.
+
+92
+00:05:15,658 --> 00:05:19,337
+The letters change shape
+when we switch fonts.
+
+93
+00:05:19,498 --> 00:05:22,035
+The spelling stays the same.
+
+94
+00:05:22,196 --> 00:05:26,307
+Encoding gives those letters
+a form a machine can carry.
+
+95
+00:05:26,468 --> 00:05:31,363
+In UTF-8, these two
+letters each take one byte.
+
+96
+00:05:31,524 --> 00:05:35,858
+A byte is eight bits.
+Each bit is a zero or a one.
+
+97
+00:05:36,019 --> 00:05:39,177
+Listen. Low for zero. High for one.
+
+98
+00:05:39,458 --> 00:05:42,437
+[Sixteen low and high notes]
+
+99
+00:05:43,158 --> 00:05:46,517
+[Guide] Sixteen bits.
+You could play them back as music.
+
+100
+00:05:46,678 --> 00:05:49,740
+Now, which question is she answering?
+
+101
+00:05:49,901 --> 00:05:53,048
+We put the word inside a little note.
+
+102
+00:05:53,129 --> 00:05:57,097
+The note says,
+“This is a reply to this question.”
+
+103
+00:05:57,258 --> 00:06:00,173
+The two devices pass
+the note between them.
+
+104
+00:06:00,334 --> 00:06:02,248
+The program stays here.
+
+105
+00:06:03,158 --> 00:06:07,023
+Anyone who knows the encoding
+can read those bits.
+
+106
+00:06:07,184 --> 00:06:09,713
+For privacy, we add encryption.
+
+107
+00:06:09,874 --> 00:06:13,334
+In our demo, each device makes two keys.
+
+108
+00:06:13,495 --> 00:06:17,069
+It shares the public one
+and keeps the private one.
+
+109
+00:06:17,230 --> 00:06:21,499
+Each side combines its private key
+with the other side’s public key.
+
+110
+00:06:21,660 --> 00:06:25,941
+They get the same secret, without
+mailing that secret to each other.
+
+111
+00:06:26,908 --> 00:06:30,354
+The guest’s device uses
+that secret to seal the reply.
+
+112
+00:06:30,515 --> 00:06:33,644
+A QR code carries the sealed note.
+
+113
+00:06:33,805 --> 00:06:38,173
+At the other end, the computer
+checks the seal and reads the answer.
+
+114
+00:06:38,334 --> 00:06:41,270
+A changed note fails the check.
+
+115
+00:06:41,511 --> 00:06:45,630
+There’s one thing this little
+demo can’t tell you.
+
+116
+00:06:45,791 --> 00:06:49,820
+Whose device was it?
+So keep real secrets out of it.
+
+117
+00:06:50,783 --> 00:06:54,253
+Back in our program,
+si names the answer.
+
+118
+00:06:54,414 --> 00:06:57,154
+sa-ba means “reply.”
+
+119
+00:06:57,315 --> 00:07:00,630
+fu means “if.” It chooses a path.
+
+120
+00:07:00,791 --> 00:07:04,712
+Yes would offer the food.
+No would put the tray away.
+
+121
+00:07:04,873 --> 00:07:08,507
+But we got “I’m not sure.”
+Follow the arrow.
+
+122
+00:07:08,668 --> 00:07:13,497
+Only line eight prints.
+The other two paths are skipped.
+
+123
+00:07:13,868 --> 00:07:15,441
+[Aru] i tu.
+
+124
+00:07:15,516 --> 00:07:17,171
+I’ll wait.
+
+125
+00:07:17,833 --> 00:07:20,327
+[Guest] How long will you wait?
+
+126
+00:07:20,648 --> 00:07:23,981
+[Guide] That’s really two
+questions. Watch the clock.
+
+127
+00:07:24,142 --> 00:07:27,856
+The cook offered
+to listen for ten minutes.
+
+128
+00:07:28,017 --> 00:07:30,947
+Two have passed. Eight are left.
+
+129
+00:07:31,108 --> 00:07:34,972
+That tells us how long
+the offer is open.
+
+130
+00:07:35,133 --> 00:07:38,814
+It can’t tell us whether
+somebody’s paid attention.
+
+131
+00:07:39,758 --> 00:07:42,122
+[Guest] What if I change my mind?
+
+132
+00:07:42,461 --> 00:07:46,498
+[Guide] While the offer’s open,
+she can change her answer.
+
+133
+00:07:46,659 --> 00:07:49,343
+Her new card says, “I was unsure.
+
+134
+00:07:49,401 --> 00:07:51,124
+Now it’s a yes.”
+
+135
+00:07:51,285 --> 00:07:53,622
+The cook keeps both replies
+
+136
+00:07:53,680 --> 00:07:57,775
+and runs the program
+again with the new answer.
+
+137
+00:07:58,783 --> 00:08:02,782
+Suppose she says yes just
+before the ten minutes are up.
+
+138
+00:08:02,943 --> 00:08:06,422
+But the card arrives a second too late.
+
+139
+00:08:06,583 --> 00:08:09,589
+The cook can still see that yes.
+
+140
+00:08:09,750 --> 00:08:13,409
+In this example,
+the closed offer stays closed.
+
+141
+00:08:13,570 --> 00:08:18,647
+And if no card ever comes,
+the timer never answers for her.
+
+142
+00:08:19,658 --> 00:08:22,667
+So, where’s the loop in a conversation?
+
+143
+00:08:22,828 --> 00:08:26,749
+Each time a card arrives,
+the app does the same little job.
+
+144
+00:08:26,910 --> 00:08:30,132
+Check the card. Is it new?
+
+145
+00:08:30,293 --> 00:08:33,892
+Does it belong to an open question?
+
+146
+00:08:34,053 --> 00:08:38,093
+Handle it, then wait for the next event.
+
+147
+00:08:38,254 --> 00:08:41,734
+We repeat the listening.
+We ask the question once.
+
+148
+00:08:42,533 --> 00:08:45,816
+Last puzzle. A fresh offer.
+
+149
+00:08:45,977 --> 00:08:50,492
+The same yes card gets scanned
+three times before the deadline.
+
+150
+00:08:50,653 --> 00:08:53,118
+How many cookies should come out?
+
+151
+00:08:55,284 --> 00:08:57,204
+[Guest] Wait. I know this one.
+
+152
+00:08:57,925 --> 00:08:59,714
+[Aru] One cookie.
+
+153
+00:09:00,235 --> 00:09:03,675
+[Guide] Each card has a little
+name tag called an ID.
+
+154
+00:09:03,836 --> 00:09:06,654
+Same tag. Same answer.
+
+155
+00:09:07,655 --> 00:09:09,877
+[Guest] My grandmother
+used to make those.
+
+156
+00:09:10,316 --> 00:09:12,174
+Where do you file a cookie?
+
+157
+00:09:12,475 --> 00:09:16,423
+[Guide] Is it food?
+A family memory? A gift?
+
+158
+00:09:16,709 --> 00:09:20,472
+One folder makes us
+pick just one answer.
+
+159
+00:09:20,633 --> 00:09:24,315
+Here’s an idea for our files in Aru.
+
+160
+00:09:24,476 --> 00:09:27,831
+Give this cookie a record of its own,
+
+161
+00:09:27,889 --> 00:09:31,599
+and a name that stays
+with it wherever it goes.
+
+162
+00:09:32,408 --> 00:09:36,140
+A link tells us how
+two things are related.
+
+163
+00:09:36,301 --> 00:09:40,381
+The cookie is made from
+oats. That’s one link.
+
+164
+00:09:40,542 --> 00:09:44,811
+It reminds our guest of her
+grandmother. That’s another.
+
+165
+00:09:44,972 --> 00:09:48,768
+The machine can tell us
+when the tray opened.
+
+166
+00:09:48,929 --> 00:09:52,426
+Only she can tell us
+what that meant to her.
+
+167
+00:09:53,200 --> 00:09:55,752
+[Guest] Hang on.
+Who gets to read my story?
+
+168
+00:09:56,095 --> 00:09:59,431
+[Guide] You choose what
+goes in the envelope.
+
+169
+00:09:59,592 --> 00:10:02,644
+You could share the recipe
+with your neighbors,
+
+170
+00:10:02,702 --> 00:10:05,471
+and keep the family story to yourself.
+
+171
+00:10:05,792 --> 00:10:09,492
+A link is a connection.
+It isn’t permission.
+
+172
+00:10:10,923 --> 00:10:12,266
+[Aru] Would you like a receipt?
+
+173
+00:10:12,833 --> 00:10:14,980
+Cookie. Cookie. Cookie.
+
+174
+00:10:15,543 --> 00:10:27,582
+[Bass, piano and a last chord]

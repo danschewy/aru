@@ -10,6 +10,12 @@ The 35-second *Numbers in Aru* lesson uses a synthetic teaching voice generated 
 
 *A trillion on one hand* continues the counting voice. OpenAI Sound generated the synthetic narration and the original instrumental score. I timed the two spoken counts to the animation and reused a clear *zu* from the same reading for the final beat. Both versions use Aru Open and Count, Noto Sans and [Fraunces](https://github.com/undercasetype/Fraunces).
 
+## Aru Code and the cookie films
+
+*The No Button*, *Can I Talk to It?* and *The Cookie Loop* follow a fictional investor and a talking computer. OpenAI Sound generated the voices, music, room sounds and Foley. The programmed tones and the examples in the last film come from Aru itself. The animation uses original miniatures, Aru Open, Noto Sans Display, Liberation Mono and [Fraunces](https://github.com/undercasetype/Fraunces).
+
+The stories in *Aru Files* are fictional. The kitchen scale and detector readings are classroom examples. The field guide credits [NASA](https://science.nasa.gov/sun/facts/), the [Smithsonian](https://ssec.si.edu/node/915) and [NIST](https://nvlpubs.nist.gov/nistpubs/ir/2023/NIST.IR.8486.pdf) for the science background. The offline file and folder contain the Fraunces and fflate licences.
+
 ## Two Russian words
 
 The original Ogg files are embedded without edits in the soft and hard L comparison. These are two different voices.

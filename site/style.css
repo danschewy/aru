@@ -397,6 +397,14 @@ html:has(dialog[open]),html.fullscreen{overflow:hidden}
 .player.transcript{grid-template-columns:minmax(0,2.3fr) minmax(270px,1fr)}
 .player video{width:100%;max-height:80vh;display:block;background:#0a201f;aspect-ratio:16/9;border-radius:12px}
 .player video.portrait{aspect-ratio:4/5;width:min(100%,60vh);margin:auto}
+/* Leave the last line legible when the native controls appear over a paused picture. */
+@supports (height:1cqw){
+  .picture-captions{container-type:inline-size}
+  .player .picture-captions video.portrait:not(:fullscreen){
+    width:min(100%,57vh);height:calc(min(125cqw,71.25vh) + 65px);max-height:none;
+    object-fit:contain;object-position:top;background:#041e1e
+  }
+}
 .player+.actions,.downloads+.actions{margin-top:22px}
 .audio-stage{padding:clamp(17px,3vw,48px);background:var(--tint);border-radius:14px;display:grid;justify-items:center;gap:24px}
 .audio-stage .cover{width:min(380px,100%);border-radius:10px}
@@ -411,6 +419,8 @@ html:has(dialog[open]),html.fullscreen{overflow:hidden}
 .cue-list button span:last-child{white-space:pre-line}
 .cue-list button[aria-current=true]{background:var(--tint);font-weight:550}
 .media-controls{display:flex;gap:14px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.media-controls+.actions,.tool-window+.actions{margin-top:16px}
+.media-controls .caption-note{display:inline-flex;align-items:center;gap:6px;color:var(--sea);font-size:13px}
 .media-controls .text-link{font-size:13px}
 .media-controls .text-link[aria-pressed=true]{color:var(--red)}
 .media-controls select{max-width:44%;font-size:13px}

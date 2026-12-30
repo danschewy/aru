@@ -346,6 +346,31 @@ async function player(p) {
   const example = p.frameLocator('iframe').locator('#example')
   await example.waitFor()
   assert.equal(await example.inputValue(),'offer')
+
+  await route(p,'item/The-Cookie-Loop.mp4/0','a[href*="lesson=run-three"]')
+  const chapters = p.getByLabel('Chapters')
+  assert.equal(await chapters.locator('option').count(),19)
+  await p.waitForFunction(() => document.querySelector('video')?.readyState >= 1)
+  await chapters.selectOption({index:3})
+  await p.locator('a[href*="lesson=run-letters"]').click()
+  const practice = p.frameLocator('iframe')
+  assert.match(await practice.locator('#source').inputValue(),/ra "aru", n/)
+  await practice.getByRole('button',{name:'Run',exact:true}).click()
+  assert.deepEqual(await practice.locator('.said').allTextContents(),['a','r','u'])
+  assert.equal(await p.locator('.downloads a[href="Aru-Files.zip"]').count(),1)
+
+  await route(p,'item/The-Cookie-Loop.mp4/594','a[href*="lesson=recipe"]')
+  await p.getByRole('link',{name:'Watch the phone cut'}).click()
+  await p.waitForFunction(() => document.querySelector('video.portrait')?.currentTime >= 593)
+  await p.getByText('Captions in picture').waitFor()
+  assert.equal(await p.getByRole('button',{name:'Captions off'}).count(),0)
+  const space = await p.locator('video.portrait').evaluate(v => v.clientHeight - v.clientWidth * 5 / 4)
+  assert.ok(space >= 63,'Leave room below the phone captions for playback controls.')
+  await p.locator('a[href*="lesson=recipe"]').click()
+  await p.frameLocator('iframe').getByRole('button',{name:'Make a copy'}).click()
+  const plain = await p.frameLocator('iframe').locator('#preview').textContent()
+  assert.match(plain,/rolled oats/)
+  assert.doesNotMatch(plain,/guest|Grandma|cookie-07|blue-tin/i)
 }
 
 async function mobile(p) {

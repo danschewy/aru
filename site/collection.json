@@ -69,6 +69,7 @@
     ["Program.html", "The Aru editor", "Run a program in two scripts and follow the instructions as they execute."],
     ["Exchange.html", "Inside a reply", "Follow a reply between two speakers and hear the bits as notes."],
     ["The-No-Button.mp4", "The No Button", "A startup runs a cookie prompt in its first investor meeting.", "The-No-Button-Phone.mp4"],
+    ["Aru-Files.html", "Aru Files", "Give a cookie three homes, trace its links and keep a family story out of a recipe. Practice has all 13 programs from The Cookie Loop.", "Aru-Files.zip"],
     ["code/README.md", "The Aru Code guide", "Learn the instructions with examples of dialogue, counting, drawing and music."],
     ["Aru-Code.zip", "Aru Code for the desktop", "The interpreter, portable editor and example programs in one download."]
   ]
