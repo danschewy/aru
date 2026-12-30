@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="210" viewBox="0 0 930 210" role="img" aria-labelledby="name description">
+  <title id="name">A first conversation in Aru</title>
+  <desc id="description">a. Peace. i ti. I’ll stay here. u ya. You choose.</desc>
+  <!-- Ink paths from the project's Aru Open masters in studio/letters.py. -->
+  <rect width="930" height="210" rx="14" fill="#faf2df"/>
+  <path d="M310 32V178M620 32V178" stroke="#dacdb4"/>
+  <path d="M305 105l5 -5 5 5 -5 5zM615 105l5 -5 5 5 -5 5z" fill="#b84a28"/>
+  <g transform="translate(104.63 23) scale(0.087)" fill="#123d36">
+    <path transform="translate(0 0)" d="M45 286 C67 190 144 162 215 210 C259 240 191 266 185 346 C172 519 312 653 465 653 C643 653 690 412 819 262 C733 436 690 781 444 781 C216 781 68 569 112 308 C121 255 83 255 45 286Z"/>
+    <path transform="translate(0 0)" fill="#bd431d" d="M366 503 c0 -37.56 30.44 -68 68 -68 s68 30.44 68 68 s-30.44 68 -68 68 s-68 -30.44 -68 -68Z"/>
+    <path transform="translate(864 0)" d="M76 723 L139 655 L214 717 L148 790Z"/>
+  </g>
+  <text x="155" y="132" text-anchor="middle" fill="#a33a1a" font-family="Georgia, serif" font-style="italic" font-size="33">a.</text>
+  <text x="155" y="173" text-anchor="middle" fill="#183c34" font-family="system-ui, sans-serif" font-size="24">Peace.</text>
+  <g transform="translate(372.17 23) scale(0.087)" fill="#123d36">
+    <path transform="translate(0 0)" d="M271 172 Q323 105 424 127 Q371 310 387 646 Q388 713 456 695 Q373 798 186 774 Q105 768 55 720 Q193 723 277 652 Q308 447 288 242 Q284 193 271 172Z"/>
+    <path transform="translate(0 0)" fill="#bd431d" d="M60 207 c0 -35.9 29.1 -65 65 -65 s65 29.1 65 65 s-29.1 65 -65 65 s-65 -29.1 -65 -65Z"/>
+    <path transform="translate(825 0)" d="M324 161 Q379 106 451 133 Q388 435 429 753 Q360 796 307 778 Q340 437 324 161Z"/>
+    <path transform="translate(825 0)" d="M55 447 Q158 405 361 410 L352 477 Q128 501 83 534Z"/>
+    <path transform="translate(1330 0)" d="M271 172 Q323 105 424 127 Q371 310 387 646 Q388 713 456 695 Q373 798 186 774 Q105 768 55 720 Q193 723 277 652 Q308 447 288 242 Q284 193 271 172Z"/>
+    <path transform="translate(1330 0)" fill="#bd431d" d="M60 207 c0 -35.9 29.1 -65 65 -65 s65 29.1 65 65 s-29.1 65 -65 65 s-65 -29.1 -65 -65Z"/>
+    <path transform="translate(1840 0)" d="M76 723 L139 655 L214 717 L148 790Z"/>
+  </g>
+  <text x="465" y="132" text-anchor="middle" fill="#a33a1a" font-family="Georgia, serif" font-style="italic" font-size="33">i ti.</text>
+  <text x="465" y="173" text-anchor="middle" fill="#183c34" font-family="system-ui, sans-serif" font-size="24">I’ll stay here.</text>
+  <g transform="translate(654.07 23) scale(0.087)" fill="#123d36">
+    <path transform="translate(0 0)" d="M50 703 Q153 694 169 458 C189 197 299 108 397 138 Q344 185 360 228 Q293 249 282 485 Q272 731 133 787 Q74 782 50 703Z"/>
+    <path transform="translate(0 0)" d="M210 530 Q403 531 505 359 Q484 566 211 660Z"/>
+    <path transform="translate(0 0)" fill="#bd431d" d="M472 207 c0 -37.56 30.44 -68 68 -68 s68 30.44 68 68 s-30.44 68 -68 68 s-68 -30.44 -68 -68Z"/>
+    <path transform="translate(994 0)" d="M49 195 Q75 133 173 121 Q169 348 305 397 Q382 185 579 146 Q425 296 369 487 Q338 721 144 790 Q244 634 250 457 Q109 418 49 195Z"/>
+    <path transform="translate(1622 0)" d="M45 286 C67 190 144 162 215 210 C259 240 191 266 185 346 C172 519 312 653 465 653 C643 653 690 412 819 262 C733 436 690 781 444 781 C216 781 68 569 112 308 C121 255 83 255 45 286Z"/>
+    <path transform="translate(1622 0)" fill="#bd431d" d="M366 503 c0 -37.56 30.44 -68 68 -68 s68 30.44 68 68 s-30.44 68 -68 68 s-68 -30.44 -68 -68Z"/>
+    <path transform="translate(2486 0)" d="M76 723 L139 655 L214 717 L148 790Z"/>
+  </g>
+  <text x="775" y="132" text-anchor="middle" fill="#a33a1a" font-family="Georgia, serif" font-style="italic" font-size="33">u ya.</text>
+  <text x="775" y="173" text-anchor="middle" fill="#183c34" font-family="system-ui, sans-serif" font-size="24">You choose.</text>
+</svg>

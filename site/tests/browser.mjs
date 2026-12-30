@@ -35,7 +35,7 @@ async function endpoints() {
     const response = await context.request.get(url)
     assert.equal(response.status(),200)
     const raw = await response.text()
-    assert.match(raw, /property="og:image" content="https:\/\/www\.danbrand\.nyc\/aru\/og\.png"/)
+    assert.match(raw, /property="og:image" content="https:\/\/aru\.dance\/og\.png"/)
     const image = await context.request.get(new URL('og.png',url).href)
     assert.equal(image.status(),200)
     assert.match(image.headers()['content-type'],/^image\/png/)

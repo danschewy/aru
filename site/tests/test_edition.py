@@ -41,7 +41,8 @@ class SiteTests(unittest.TestCase):
     def test_share_preview(self):
         html = (refresh.ROOT / 'index.html').read_text(encoding='utf-8')
         meta = dict(re.findall(r'<meta (?:name|property)="([^"]+)" content="([^"]+)"', html))
-        self.assertEqual(meta['og:url'], 'https://www.danbrand.nyc/aru/')
+        self.assertEqual(meta['og:url'], 'https://aru.dance/')
+        self.assertIn(f'<link rel="canonical" href="{meta["og:url"]}">', html)
         self.assertEqual(meta['og:image'], meta['og:url'] + 'og.png')
         self.assertEqual(meta['twitter:image'], meta['og:image'])
         self.assertEqual(meta['twitter:card'], 'summary_large_image')

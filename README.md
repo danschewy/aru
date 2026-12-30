@@ -1,40 +1,96 @@
-# Aru
+<p align="center">
+  <a href="https://aru.dance/"><img src="og.png" alt="Aru · A living language. A cat and a dog watch the sun set over a mountain lake." width="100%"></a>
+</p>
 
-[Explore Aru at danbrand.nyc/aru](https://danbrand.nyc/aru/)
+<p align="center">
+  <strong><a href="https://aru.dance/">Open aru.dance</a></strong> &nbsp; · &nbsp;
+  <a href="https://aru.dance/#learn/language">First steps</a> &nbsp; · &nbsp;
+  <a href="https://aru.dance/#alphabet/a">Alphabet</a> &nbsp; · &nbsp;
+  <a href="https://aru.dance/#dictionary">Dictionary</a> &nbsp; · &nbsp;
+  <a href="https://aru.dance/#library">Library</a> &nbsp; · &nbsp;
+  <a href="https://aru.dance/#updates">Updates</a>
+</p>
 
-Aru is an invented language. Listen to the names of things by the lake, follow a pen stroke, count in fives, draw a melody and try a program that waits for your reply.
+**Aru is an invented language you can speak, write, sing and run.** Touch the cat by the lake to hear *la-da-mi*. Touch the dog to hear *la-da-so*. Both names begin with *la-da*, animal. Now listen for the last syllable in [the sound of a horse](https://aru.dance/#item/Horse.html).
 
-- [First steps](https://danbrand.nyc/aru/#learn/language) walks through language, numbers, music and code.
-- [Alphabet](https://danbrand.nyc/aru/#alphabet/a) pairs the 23 everyday letters with sound and stroke guides.
-- [Dictionary](https://danbrand.nyc/aru/#dictionary) connects spellings, meanings, roots, proposals and readings.
-- [Library](https://danbrand.nyc/aru/#library) collects standalone tools, films, narrated lessons, print editions, typefaces, scores and source notes.
-- [Updates](https://danbrand.nyc/aru/#updates) shows public milestones from each thread.
+## A first conversation
 
-Press **/** to search, including film transcripts. Select a line in a transcript to go to that point. Bookmarks and playback positions stay in the current browser.
+[![a. Peace.   i ti. I’ll stay here.   u ya. You choose.](docs/greeting.svg)](https://aru.dance/#learn/language)
 
-## Local edition
+[Hear the three lines](https://aru.dance/#learn/language), then [trace the first letter](https://aru.dance/#alphabet/a). Draw an open bowl and put a point inside it. In *i*, the point moves to the upper left. In *u*, it moves to the upper right. Now you can pick out “I” and “you” in the greeting.
 
-Use Node.js 22 or newer and Python 3.10 or newer. Install FFmpeg with ffprobe when preparing new media. The published edition includes duration and chapter metadata so ordinary builds can run without FFmpeg.
+## Four ways in
+
+| Thread | Try this |
+| --- | --- |
+| [Language](https://aru.dance/#thread/language) | Hear two ways to say “wow” as [one flower opens, then a whole tree](https://aru.dance/#item/Two-wows.mp4). |
+| [Numbers](https://aru.dance/#thread/numbers) | Count from four to five. Five ones become one full group, with zero left over. [Try the counter](https://aru.dance/#item/Numbers.html). |
+| [Music](https://aru.dance/#thread/music) | Follow *mi-ki* (loneliness) into *mi-gu* (belonging). Switch singers mid-phrase, then [draw a melody](https://aru.dance/#item/Se-ro.html). |
+| [Code](https://aru.dance/#thread/code) | Give the same program three different answers. Then [pass a question between two screens](https://aru.dance/#item/Table.html). |
+
+Press **/** on the site to search words, lessons and film transcripts. A transcript match takes you to the exact line. Bookmarks and playback positions stay in your browser.
+
+## What happens if you say nothing?
+
+The [first Aru program](code/examples/contact.aru) asks *i da bu?* — “May I move toward you?”
+
+```text
+po "a. i ti. u ya."
+si sa-ba, yo("i da bu?")
+
+fu sa-ba
+  po "i da bu."
+ka
+  po "i ti."
+fa
+  po "i tu."
+ta
+```
+
+[Run it in the editor](https://aru.dance/#item/Program.html). Answer **ga** (yes) and the speaker moves closer. **ka** (no) keeps them where they are. **fa** (unsure) makes them say “I’ll wait.” Leave the question unanswered and the program stays on the question.
+
+[Read the language design notes](INVENTORY.md) · [Explore Aru Code](code/README.md) · [Watch Aru Code in a film](https://aru.dance/#item/Aru-Can-I-Talk-to-It.mp4)
+
+## Run your own copy
+
+Use Node.js 22 or newer and Python 3.10 or newer. From a checkout of this repository, run the following commands and open the local address printed by the last one.
 
 ```sh
 npm ci
-npm run check
-npm run build
 npm run dev
 ```
 
-Open the loopback address printed by the last command. The reader only serves published files. For an offline copy, run `npm run pack:offline`, extract the archive in `exports.local` and open `Aru/index.html`. Keep the folder together. Some browser features such as cameras, clipboard access and embedded PDFs depend on the browser and its permissions.
+For a portable edition, run `npm run pack:offline`, extract `exports.local/Aru-website.zip` and open `Aru/index.html`. Keep the folder together. Camera and clipboard access depend on browser permissions.
 
-For the full interaction, layout and accessibility checks, install the Playwright browsers with `npx playwright install chromium webkit` and run `npm run test:browser`. Set `ARU_URL` to an existing deployment with a trailing slash to test it. The simulated update in the tests is isolated to the test browser.
+<details>
+<summary><strong>Build, test and prepare media</strong></summary>
 
-## Publishing
+| Command | What it does |
+| --- | --- |
+| `npm run check` | Type-checks the site and validates the catalog, links, media and share card. |
+| `npm run build` | Creates the public edition in `dist/`. |
+| `npx playwright install chromium webkit` | Installs the two browsers used by the interaction tests. |
+| `npm run test:browser` | Checks the built site on desktop and mobile, including accessibility, playback and live updates. |
+| `npm run share` | Renders the social cover from the illustrated print and Aru type. Requires Chromium and FFmpeg. |
 
-This repository holds the public edition. The four threads contribute finished material and [short release notes](updates/README.md). Add the new files, verify the release and push the reviewed changes to `main`. The connected Aru project on Vercel builds `dist` and serves only its contents. The portfolio directs requests for the Aru path to that project.
+Set `ARU_URL=https://aru.dance/` to run the browser checks against production. The simulated update is isolated to the test browser. Preparing new recordings requires FFmpeg and ffprobe. The [media index](site/media.json) supplies durations and chapters for ordinary builds without them.
 
-While a tab is visible, the site checks the published revision once a minute, when the tab becomes visible and when a lost connection returns. It replaces the catalog in place. A lesson already open keeps its state. A failed check leaves the previous edition readable. An offline reader checks its own folder. No visitor needs access to a development thread.
+</details>
 
-The homepage, core activities and search live in [site/src](site/src). [site/collection.json](site/collection.json) sets the initial library order and companion downloads. [site/refresh.py](site/refresh.py) reads the word and reading sheets, letter and stroke definitions, recordings, timed captions and thread notes. The build uses this index to select the files that ship.
+<details>
+<summary><strong>Publish a lesson or thread update</strong></summary>
 
-## Sources and credits
+1. Put the finished lesson beside `index.html`. For a film, include a matching SRT transcript.
+2. Append a short entry to the appropriate [thread notes](updates/README.md). A new entry places the resource in the library. Use the [collection](site/collection.json) for a particular reading order or companion downloads.
+3. Run `npm run check` and `npm run build`. Open the affected lesson and test it before publishing.
+4. Push the reviewed release to `main`. Vercel publishes the build at [aru.dance](https://aru.dance/). The same edition is available at [danbrand.nyc/aru](https://danbrand.nyc/aru).
 
-Read the [guide to this edition](site/Guide.md), [language notes](INVENTORY.md), [voice and recording credits](CREDITS.md), [music credits](Voices.md), [illustration prompts](site/art/README.md) and [Fraunces license](site/fonts/OFL.txt). The web release preserves the original compositions, supplied captions and audio tracks while reducing the size of larger videos. The site build includes third-party software notices.
+Visible tabs check for a new edition every minute, on return to the tab and when a connection comes back. An open lesson keeps its state. An offline reader checks its own folder.
+
+The website lives in [site/src](site/src). The [catalog builder](site/refresh.py) reads the [words](Words.tsv), [readings](Readings.tsv), [letter shapes](studio/letters.py), [stroke guides](studio/strokes.py), recordings, transcripts and release notes.
+
+</details>
+
+## Credits
+
+The [guide](site/Guide.md) introduces the illustrated lake and its synthetic narrator. The [voice credits](CREDITS.md) and [music credits](Voices.md) identify the original performers, recordings and licenses. The headings use [Fraunces](site/fonts/OFL.txt). The [illustration notes](site/art/README.md) include the prompts behind the prints.

@@ -30,4 +30,4 @@ python3 -B site/edition.py /path/to/aru-website --thread music
 
 The transfer includes the named thread’s release notes, files named in those notes, their companion files, and media metadata. Use `--include Music.md` to add another published resource. The transfer never commits or pushes. Use `--sources` separately when updating the website code itself.
 
-Review the changes in the website checkout. Run `npm run check` and `npm run build` there and open the affected lesson. Commit the reviewed release files to the website’s `main` branch, push to its GitHub origin, and verify the [published updates](https://danbrand.nyc/aru/#updates). Never include studio working directories, environment files, private voice data or conversation history in a release.
+Review the changes in the website checkout. Run `npm run check` and `npm run build` there and open the affected lesson. Commit the reviewed release files to the website’s `main` branch, push to its GitHub origin, and verify the [published updates](https://aru.dance/#updates). Never include studio working directories, environment files, private voice data or conversation history in a release.
