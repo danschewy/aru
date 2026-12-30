@@ -123,7 +123,7 @@ function Player({item}: {item: Item}) {
   const [error, fail] = useState(false)
   const [rate, setRate] = useState('1')
   const film = item.kind === 'Film'
-  const captionedPicture = item.file === 'The-Cookie-Loop-Phone.mp4'
+  const captionedPicture = item.file === 'The-Cookie-Loop-Phone.mp4' || item.file === 'Ro-wa.mp4'
   const savedKey = 'resume:' + item.file
   const [resume] = useState(() => readStore<number>(savedKey, 0))
   const cues = item.cues ?? []
@@ -197,6 +197,8 @@ function Player({item}: {item: Item}) {
       {error && <p role="alert">This player couldn’t load the recording. <a href={item.file}>Open the file directly</a>.</p>}
       <div className="media-controls">
         <button className="text-link" onClick={() => seek(0)}><RotateCcw/> Restart</button>
+        {item.file.startsWith('Ro-wa') &&
+          <button className="text-link" onClick={() => seek(126.56)}><Play/> Call and answer</button>}
         {captionedPicture && <span className="caption-note"><Captions size={17}/> Captions in picture</span>}
         {film && !captionedPicture && !!cues.length && <button className="text-link" aria-pressed={captions} onClick={() => {
           const tracks = Array.from(media.current!.textTracks)
@@ -273,7 +275,8 @@ export function Viewer() {
     .sort((a,b) => Number(a.kind === item.kind) - Number(b.kind === item.kind)).slice(0,4)
   const media = ['Audio','Film'].includes(item.kind)
   const isOffer = item.file.startsWith('Aru-Can-I-Talk-to-It')
-  const sources = item.thread === 'music' ? 'Voices.md' : item.file === 'Lakeshore.mp3' ? 'site/Guide.md' : 'CREDITS.md'
+  const sources = item.file.startsWith('Ro-wa') ? 'Ro-wa.md' : item.thread === 'music' ? 'Voices.md'
+    : item.file === 'Lakeshore.mp3' ? 'site/Guide.md' : 'CREDITS.md'
   return <div className={'wrap page viewer theme-' + item.thread}>
     <header>
       <div className="spread">

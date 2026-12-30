@@ -53,7 +53,7 @@ export const threads = [
   { id: 'numbers', title: 'Numbers', short: 'Counting & mathematics', first: 'Numbers.html', action: 'Try the calculator',
     intro: 'Count in groups of five. Tap a trillion, turn a point through a right angle and find the slope of a curve.' },
   { id: 'music', title: 'Music', short: 'Songs, voices & notation', first: 'Se-ro.html', action: 'Draw a melody',
-    intro: 'Listen to two voices sing Mi-gu. A line on the score follows the voice from one syllable to the next.' },
+    intro: 'Join the answering choir in Ro-wa or sing the two parts of Mi-gu. Follow the letters as each syllable sounds.' },
   { id: 'code', title: 'Code', short: 'Programming & communication', first: 'Program.html', action: 'Open the code editor',
     intro: 'A program asks a question. Your answer determines which line runs next.' },
 ]

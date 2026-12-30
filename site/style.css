@@ -381,6 +381,69 @@ html:has(dialog[open]),html.fullscreen{overflow:hidden}
   .song .actions{gap:6px}
   .song .text-link{font-size:12px}
 }
+/* The recording and the two-part reading use the same playback clock. */
+.song-nav{display:flex;gap:26px;margin:0 0 16px;align-items:end;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;color:var(--quiet)}
+.song-nav a{padding:9px 2px 11px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.song-nav [aria-current]{color:var(--accent);border-color:currentColor}
+.branch .song-tide{grid-template-columns:37% minmax(0,1fr);align-items:center}
+.tide-sleeve{display:block;position:relative;margin:clamp(24px,3vw,52px) 0 clamp(24px,3vw,52px) clamp(24px,3vw,52px);border-radius:8px;box-shadow:0 14px 28px -16px #0e3450a6}
+.tide-sleeve img{width:100%;height:auto;display:block;border-radius:inherit}
+.tide-sleeve span{position:absolute;display:grid;place-items:center;bottom:8%;left:8%;width:clamp(48px,4.6vw,72px);aspect-ratio:1;border:1px solid #fff3d280;border-radius:50%;background:#102e48e8;color:#fff4d5}
+.tide-sleeve svg{width:39%;height:39%}
+.tide-sleeve:hover span{background:#ffcf80;color:#142f46}
+.tide .practice,.tide .actions{flex-wrap:wrap}
+.tide .actions{gap:7px 20px}
+.tide .actions .text-link{font-size:14px;gap:4px}
+.tide .lyric{min-height:159px}
+.tide-lines{flex:1;min-width:0;display:grid;align-items:center}
+.tide-lines.pair{grid-template-columns:1fr 1fr}
+.tide-line{--voice:#8a4107;min-width:0}
+.tide-line.choir{--voice:#006762}
+.tide-line .mini{color:var(--voice);display:flex;justify-content:center;align-items:center;gap:7px}
+.tide-line .mini:before{content:"";width:8px;height:8px;border:2px solid currentColor;border-radius:50%;background:currentColor}
+.tide-line.choir .mini:before{background:none}
+.tide-words{display:flex;justify-content:center;align-items:baseline;color:var(--voice);white-space:nowrap;margin:8px 0;font-size:clamp(28px,6.6cqi,53px)}
+.tide-words button,.tide-words .punct{display:flex;flex-direction:column;align-items:center;gap:.12em;padding:.1em 0;line-height:1.28}
+.tide-words button{border-radius:9px;padding-inline:.1em;min-width:.87em}
+.tide-words .glyph{line-height:1.1}
+.tide-words b{font-size:clamp(15px,.43em,21px)}
+.tide-words .gap{width:.32em}
+.tide-words button:hover{background:#ffffff9a}
+.tide-words [aria-current],.tide-words [aria-current]:hover{color:white;background:var(--voice)}
+.tide-lines.pair .tide-words{font-size:clamp(18px,3.8cqi,38px)}
+.tide-lines.pair .tide-line+.tide-line{border-left:1px solid #244e752b}
+@container(max-width:570px){
+  .tide .lyric{position:relative;display:grid;grid-template-columns:1fr;gap:0;min-height:155px}
+  .tide .lyric .icon{position:absolute;top:0;left:0;z-index:1}
+  .tide .lyric .icon:last-child{left:auto;right:0}
+  .tide-lines .mini{line-height:39px}
+  .tide-words{font-size:clamp(25px,9.5cqi,40px)}
+  .tide-lines.pair .tide-words{font-size:clamp(17px,5.15cqi,26px)}
+  .tide-lines.pair .tide-words b{font-size:clamp(11px,3.45cqi,15px)}
+  .tide-lines.pair p{font-size:13px}
+  .tide .actions{gap:4px 12px}
+  .tide .actions .text-link{font-size:13px}
+  .tide .practice button{padding-inline:9px}
+}
+@container(max-width:350px){
+  .tide .practice button{font-size:12px;padding-inline:8px}
+  .tide .practice button svg{display:none}
+  .tide-lines.pair .mini:before{display:none}
+  .tide-lines.pair .mini{font-size:10px}
+  .tide .actions .text-link{font-size:12px}
+}
+@media(max-width:970px){
+  .branch .activity.song-tide{grid-template-columns:1fr;position:relative}
+  .tide-sleeve{position:absolute;right:22px;top:21px;width:62px;margin:0;z-index:1}
+  .tide-sleeve span{inset:0;width:100%;background:#102e488c;color:white;border:0;border-radius:inherit}
+  .tide h2,.tide h2+p{padding-right:79px}
+  .song-nav{font-size:14px;gap:20px}
+}
+@media(max-width:420px){
+  .tide h2{padding-right:55px;min-height:40px}
+  .tide h2+p{padding-right:0}
+  .tide-sleeve{top:16px;right:16px;width:45px}
+}
 .branch.theme-code .activity{grid-template-columns:1fr}
 .theme-code .activity .cover{display:none}
 .program{display:grid;grid-template-columns:1fr .9fr;gap:6%;align-items:center}

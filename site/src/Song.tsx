@@ -20,7 +20,7 @@ function position(t: number) {
 
 // Some syllables fit between two native timeupdate events. Read the actual
 // media clock while playing and also respond to scrubbing while paused.
-function useClock(ref: RefObject<HTMLAudioElement>, read: (time: number) => void) {
+export function useClock(ref: RefObject<HTMLAudioElement>, read: (time: number) => void) {
   const latest = useRef(read)
   latest.current = read
   useEffect(() => {

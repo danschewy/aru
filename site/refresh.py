@@ -36,7 +36,7 @@ SHELL = {
     'index.html', 'og.png', 'site/aru.js', 'site/style.css', 'site/catalog.js', 'site/version.json', 'site/mark.svg',
     'site/fonts/roman.woff2', 'site/fonts/italic.woff2', 'site/fonts/OFL.txt',
     *('site/words/' + word + '.mp3' for word in WORD_AUDIO),
-    'site/art/lake.webp', 'site/art/threads.webp', 'site/notices.txt',
+    'site/art/lake.webp', 'site/art/threads.webp', 'site/art/ro-wa.webp', 'site/notices.txt',
 }
 # Files linked from the original lessons and their notes, outside the main shelf.
 SUPPORT = {

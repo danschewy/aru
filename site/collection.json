@@ -64,6 +64,11 @@
     ["Aru-Count.ttf", "Count", "Type spoken digits, arithmetic signs and the marks for complex numbers, powers, derivatives and integrals."]
   ],
   "music": [
+    ["Ro-wa.mp4", "Ro-wa · Tide", "Follow the gold lead and turquoise choir across the water. Sing gi bo u with the choir at 2:09."],
+    ["Ro-wa.mp3", "Ro-wa · Lead and choir", "One Aru voice calls across the lake. Fourteen sampled singers answer in five parts.", "Ro-wa.srt"],
+    ["Ro-wa-instrumental.mp3", "Ro-wa · Instrumental", "The saxophone, guitar and flute take turns with the tune. Listen for the vibraphone in the answers."],
+    ["Ro-wa.pdf", "Ro-wa · Singing book", "Follow the pitches, chords and words on six pages. Open all six vocal staves in MusicXML or hear the band in MIDI.", "Ro-wa.musicxml", "Ro-wa.mid"],
+    ["Ro-wa.md", "Ro-wa · Words and credits", "Read the Aru lines and English meanings, find the choir’s cues and meet the voices and instruments."],
     ["Se-ro.html", "Draw a tune with two pens", "Trace the melody, hear the voices alone or sing along with the backing."],
     ["Mi-gu.mp4", "Mi-gu · Belonging", "Follow the glowing syllables of a duet built from two sampled singing voices.", "Mi-gu-Phone.mp4"],
     ["Music.html", "The playable score", "Follow the piano and cello, loop a passage or play a line of the duet."],

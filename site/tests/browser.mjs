@@ -283,6 +283,57 @@ async function updates(p) {
   await p.getByText('You’re up to date.').waitFor()
 }
 
+async function tide(p) {
+  await route(p,'thread/music','.tide audio')
+  const panel = p.locator('.tide')
+  const button = name => panel.getByRole('button',{name,exact:true})
+  const main = panel.locator('audio')
+  await p.waitForFunction(() => document.querySelector('.tide audio').duration > 177)
+  assert.equal(await panel.locator('.tide-words').getAttribute('aria-label'),'Lead · ro-wa.')
+  await p.getByRole('button',{name:'Play Ro-wa'}).click()
+  await p.waitForFunction(() => document.querySelector('.tide audio').currentTime > 0)
+  await p.getByRole('button',{name:'Pause Ro-wa'}).click()
+  assert.ok(await main.evaluate(a => a.paused))
+  await button('Call and answer').click()
+  await p.waitForFunction(() => {
+    const a = document.querySelector('.tide audio')
+    return !a.paused && a.currentTime > 126.54 && a.currentTime < 130
+  })
+  await p.waitForFunction(() => document.querySelector('.tide .choir [aria-current]'))
+  assert.match(await panel.locator('.choir').innerText(),/We hear you/)
+  await main.evaluate(a => { a.pause(); a.currentTime = 147.05 })
+  await panel.locator('.pair .solo [aria-current]').waitFor()
+  await panel.locator('.pair .choir [aria-current]').waitFor()
+  await button('0.75× speed').click()
+  await button('Instrumental').click()
+  await p.waitForFunction(() => {
+    const a = document.querySelector('.tide audio')
+    return a.currentSrc.endsWith('Ro-wa-instrumental.mp3') && a.paused &&
+      a.playbackRate === 0.75 && Math.abs(a.currentTime-147.05) < 0.05
+  })
+  await sizeCheck(p)
+  await button('Next line').click()
+  await button('Lead and choir').click()
+  await p.waitForFunction(() => {
+    const a = document.querySelector('.tide audio')
+    return !a.paused && a.currentSrc.endsWith('Ro-wa.mp3') && a.currentTime >= 148.44
+  })
+  await main.evaluate(a => a.pause())
+  await panel.locator('.tide-words button').first().click()
+  await p.waitForFunction(() => !document.querySelector('.tide audio').paused)
+  await p.getByRole('link',{name:'Mi-gu · Belonging',exact:true}).first().click()
+  await p.locator('.song audio[aria-label="Mi-gu"]').waitFor()
+  await p.locator('.song-nav a').first().click()
+  await panel.locator('audio').waitFor()
+  await panel.getByRole('link',{name:'Watch the film'}).click()
+  await p.locator('video[src="Ro-wa.mp4"]').waitFor()
+  assert.equal(await p.locator('.cue-list button').count(),73)
+  await p.getByRole('button',{name:'Call and answer'}).click()
+  await p.waitForFunction(() => document.querySelector('.cue-list [aria-current=true]')?.innerText.includes('Do you hear me?'))
+  await p.locator('video').evaluate(v => v.pause())
+  await sizeCheck(p)
+}
+
 async function music(p) {
   await route(p,'learn/music/34','.song')
   const song = p.locator('.song')
@@ -504,7 +555,7 @@ async function allTools(p) {
 async function layout(p) {
   for (const [hash,locator] of [['home','.hero'],['alphabet/a','.letter-picker'],['dictionary','.word-list'],
     ['word/la-da-mi','.word-focus'],['word/la-do-wu','.parts'],['word/mi-a','.word-focus a[href="#item/Two-questions.html"]'],['library','.resource'],['thread/language','.greeting'],
-    ['learn/numbers','.number-entry'],['learn/music','.song'],['learn/code','.program'],
+    ['learn/numbers','.number-entry'],['thread/music','.tide'],['learn/music','.song audio[aria-label="Mi-gu"]'],['learn/code','.program'],
     ['updates','.sync-state'],['saved','.empty'],['item/Aru.mp4','.cue-list'],['item/site%2FGuide.md','.prose']]) {
     await route(p,hash,locator)
     for (const width of [320,375,430,768,1024,1440]) {
@@ -526,7 +577,7 @@ async function offline(p) {
   await p.frameLocator('iframe').locator('#code').waitFor()
 }
 
-const tests = { endpoints, interactions, music, player, updates, mobile, layout, fieldBook, mathematics, allTools, offline }
+const tests = { endpoints, interactions, music, tide, player, updates, mobile, layout, fieldBook, mathematics, allTools, offline }
 const selected = process.argv.slice(2)
 try {
   if (local) await start()
@@ -537,7 +588,7 @@ try {
     try {
       if (name === 'endpoints') { await endpoints(); console.log('Passed · '+name) }
       else if (name === 'mobile') await inBrowser(webkit,'mobile WebKit',test,true)
-      else if (name === 'music' || name === 'fieldBook' || name === 'mathematics') {
+      else if (name === 'music' || name === 'tide' || name === 'fieldBook' || name === 'mathematics') {
         await inBrowser(chromium, name, test)
         await inBrowser(webkit, name + ' on mobile WebKit', test, true)
       }

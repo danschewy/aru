@@ -14,6 +14,12 @@ The 35-second *Numbers in Aru* lesson uses a synthetic teaching voice generated 
 
 *A quarter turn* and *A sliver of light* use synthetic teaching voices generated with OpenAI Sound. The interactive lesson plays 38 edited Aru words. I joined the separate readings of *do* and *de* to *ge* for the two inclusive comparisons, and used the lesson’s *da-pa* and *ba-wu* in the calculus film. The lake, paths of the stars and changing diagrams were drawn in code. The two instrumental scores were composed and synthesized for these films. Lettering uses Aru Open and Count, Noto Sans, Noto Sans Math and Fraunces.
 
+## The songs
+
+*Ro-wa · Tide* combines the Tsukuyomi-chan UTAU Voicebank (CV. Rei Yumesaki) with singing samples from VocalSet. The [Ro-wa recording notes](Ro-wa.md) credit the singers, sample libraries and instruments. Water drum sounds were made with OpenAI Sound.
+
+*Mi-gu · Belonging* has a [separate guide to the voice sources and instrumental](Voices.md).
+
 ## Aru Code and the cookie films
 
 *The No Button*, *Can I Talk to It?* and *The Cookie Loop* follow a fictional investor and a talking computer. OpenAI Sound generated the voices, music, room sounds and Foley. The programmed tones and the examples in the last film come from Aru itself. The animation uses original miniatures, Aru Open, Noto Sans Display, Liberation Mono and [Fraunces](https://github.com/undercasetype/Fraunces).

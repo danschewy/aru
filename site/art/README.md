@@ -1,5 +1,7 @@
 # Aru illustrations
 
+The square Ro-wa sleeve comes from the same programmed landscape as the film. The orange sun, crossing boat and lights on the shore are drawn in the music studio. The lettering uses Aru Open and Noto.
+
 The built-in image generation tool produced three prints for the website and its share card. The originals here are stored as WebP files. The four thread images are regions of one print. The marks in the interface come from the Aru typefaces.
 
 ## Lake

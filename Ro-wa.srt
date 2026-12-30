@@ -1,0 +1,298 @@
+1
+00:00:00,000 --> 00:00:04,569
+Ro-wa  ·  Tide
+A song in Aru
+
+2
+00:00:04,729 --> 00:00:07,814
+Lead   ro-wa.    ·    Tide.
+
+3
+00:00:07,814 --> 00:00:09,215
+Lead   wa-ta.    ·    The shore.
+
+4
+00:00:09,215 --> 00:00:10,743
+Lead   ho-da.    ·    The wind.
+
+5
+00:00:10,743 --> 00:00:13,660
+Lead   i bo wo.    ·    I hear the water.
+
+6
+00:00:13,660 --> 00:00:16,160
+Lead   i no-to.    ·    I call softly.
+
+7
+00:00:16,160 --> 00:00:18,104
+Lead   i tu.    ·    I wait.
+
+8
+00:00:18,104 --> 00:00:20,327
+Lead   we da-hi.    ·    A wave comes closer.
+
+9
+00:00:20,327 --> 00:00:22,549
+Lead   we da-ha.    ·    A wave pulls away.
+
+10
+00:00:22,549 --> 00:00:24,771
+Lead   i no-ra.    ·    I call again.
+
+11
+00:00:24,771 --> 00:00:26,993
+Lead   u bo i?    ·    Do you hear me?
+
+12
+00:00:26,993 --> 00:00:29,195
+Lead   ha-hu, ha-hu.    ·    Far, far away.
+
+13
+00:00:29,195 --> 00:00:31,397
+Lead   i bo o-u.    ·    I hear your voice.
+
+14
+00:00:31,397 --> 00:00:33,599
+Lead   o-i, o-u.    ·    My voice, your voice.
+
+15
+00:00:33,599 --> 00:00:35,801
+Lead   da-de.    ·    Rise.
+
+16
+00:00:35,801 --> 00:00:38,937
+Lead   ro-wa, ro-wa.    ·    Tide, tide.
+
+17
+00:00:38,937 --> 00:00:40,164
+Lead   i no-ra.    ·    I call again.
+
+18
+00:00:40,164 --> 00:00:42,346
+Lead   u bo i?    ·    Do you hear me?
+
+19
+00:00:42,346 --> 00:00:44,528
+Choir   gi bo u.    ·    We hear you.
+
+20
+00:00:44,528 --> 00:00:47,664
+Lead   ro-wa, ro-wa.    ·    Tide, tide.
+
+21
+00:00:47,664 --> 00:00:48,891
+Lead   da-hi.    ·    Come closer.
+
+22
+00:00:48,891 --> 00:00:51,073
+Lead   u bo i?    ·    Do you hear me?
+
+23
+00:00:51,073 --> 00:00:53,167
+Choir   gi bo u.    ·    We hear you.
+
+24
+00:00:57,108 --> 00:00:59,603
+Lead   ri i bo to.    ·    I heard silence.
+
+25
+00:00:59,603 --> 00:01:02,103
+Lead   ri i tu.    ·    I waited.
+
+26
+00:01:02,103 --> 00:01:04,603
+Lead   i mi-ke.    ·    I grieved.
+
+27
+00:01:04,603 --> 00:01:06,270
+Lead   wa-mi-ke.    ·    Tears of grief.
+
+28
+00:01:06,270 --> 00:01:08,770
+Lead   i bo o-u.    ·    I hear your voice.
+
+29
+00:01:08,770 --> 00:01:11,131
+Lead   o-u da-hi.    ·    Your voice comes closer.
+
+30
+00:01:11,131 --> 00:01:13,631
+Lead   i mi-ga.    ·    I feel joy.
+
+31
+00:01:13,631 --> 00:01:15,437
+Lead   u ha-hi.    ·    You’re here.
+
+32
+00:01:15,437 --> 00:01:17,638
+Lead   i no-to.    ·    I call softly.
+
+33
+00:01:17,638 --> 00:01:19,840
+Lead   u no-ra.    ·    You call again.
+
+34
+00:01:19,840 --> 00:01:22,042
+Lead   o-i, o-u.    ·    My voice, your voice.
+
+35
+00:01:22,042 --> 00:01:24,244
+Lead   gu yo-gu.    ·    We listen to each other.
+
+36
+00:01:24,244 --> 00:01:27,380
+Lead   ro-wa, ro-wa.    ·    Tide, tide.
+
+37
+00:01:27,380 --> 00:01:28,607
+Lead   i no-ra.    ·    I call again.
+
+38
+00:01:28,607 --> 00:01:30,789
+Lead   u bo i?    ·    Do you hear me?
+
+39
+00:01:30,789 --> 00:01:32,971
+Choir   gi bo u.    ·    We hear you.
+
+40
+00:01:32,971 --> 00:01:36,107
+Lead   ro-wa, ro-wa.    ·    Tide, tide.
+
+41
+00:01:36,107 --> 00:01:37,335
+Lead   da-hi.    ·    Come closer.
+
+42
+00:01:37,335 --> 00:01:39,517
+Lead   u bo i?    ·    Do you hear me?
+
+43
+00:01:39,517 --> 00:01:41,698
+Choir   gi bo u.    ·    We hear you.
+
+44
+00:01:41,698 --> 00:01:43,984
+Lead   u ti?    ·    Will you stay?
+
+45
+00:01:43,984 --> 00:01:46,270
+Choir   i ti.    ·    I’ll stay.
+
+46
+00:01:46,270 --> 00:01:48,556
+Lead   u ti?    ·    Will you stay?
+
+47
+00:01:48,556 --> 00:01:50,841
+Choir   i ti.    ·    I’ll stay.
+
+48
+00:01:50,841 --> 00:01:53,149
+Lead   a.    ·    Peace.
+
+49
+00:01:53,149 --> 00:01:56,795
+Lead   i mi-mu u.    ·    I love you.
+
+50
+00:01:57,187 --> 00:01:59,273
+Lead   i tu.    ·    I wait.
+
+51
+00:02:00,117 --> 00:02:02,403
+Lead   i no-to.    ·    I call softly.
+
+52
+00:02:02,403 --> 00:02:04,646
+Lead   i no-ra.    ·    I call again.
+
+53
+00:02:04,646 --> 00:02:06,848
+Lead   i no-da!    ·    I call out!
+
+54
+00:02:06,848 --> 00:02:09,050
+Lead   u bo i?    ·    Do you hear me?
+
+55
+00:02:09,050 --> 00:02:12,023
+Choir   gi bo u.    ·    We hear you.
+
+56
+00:02:12,023 --> 00:02:13,374
+Lead   i bo u.    ·    I hear you.
+
+57
+00:02:13,374 --> 00:02:16,212
+Choir   ro-wa, ro-wa.    ·    Tide, tide.
+
+58
+00:02:16,212 --> 00:02:17,698
+Lead   da-de!    ·    Rise!
+
+59
+00:02:17,698 --> 00:02:20,536
+Choir   gi bo u.    ·    We hear you.
+
+60
+00:02:20,536 --> 00:02:22,023
+Lead   i bo u.    ·    I hear you.
+
+61
+00:02:22,023 --> 00:02:24,996
+Choir   ro-wa, ro-wa.    ·    Tide, tide.
+
+62
+00:02:24,996 --> 00:02:26,347
+Lead   a.    ·    Peace.
+
+63
+00:02:26,347 --> 00:02:28,509
+Lead   ro-wa, ro-wa.    ·    Tide, tide.
+Choir   ro-wa.    ·    Tide.
+
+64
+00:02:28,509 --> 00:02:30,671
+Lead   i no-ra.    ·    I call again.
+Choir   ro-wa.    ·    Tide.
+
+65
+00:02:30,671 --> 00:02:32,833
+Lead   u bo i?    ·    Do you hear me?
+
+66
+00:02:32,833 --> 00:02:34,996
+Lead   a.    ·    Peace.
+Choir   gi bo u.    ·    We hear you.
+
+67
+00:02:34,996 --> 00:02:37,158
+Lead   ro-wa, ro-wa.    ·    Tide, tide.
+Choir   ro-wa.    ·    Tide.
+
+68
+00:02:37,158 --> 00:02:39,320
+Lead   da-hi.    ·    Come closer.
+Choir   ro-wa.    ·    Tide.
+
+69
+00:02:39,320 --> 00:02:41,482
+Lead   u bo i?    ·    Do you hear me?
+
+70
+00:02:41,482 --> 00:02:44,254
+Lead   a.    ·    Peace.
+Choir   gi bo u.    ·    We hear you.
+
+71
+00:02:44,635 --> 00:02:46,928
+Lead   ro-wa.    ·    Tide.
+
+72
+00:02:46,928 --> 00:02:49,166
+Lead   ro-wa.    ·    Tide.
+
+73
+00:02:49,166 --> 00:02:53,257
+Lead   i bo u.    ·    I hear you.

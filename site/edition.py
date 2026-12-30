@@ -19,7 +19,7 @@ SOURCE = {
     'code/values.mjs', 'code/parser.mjs', 'code/runtime.mjs',
 }
 CACHE = SITE / 'web.local'
-SONG_FILMS = {'Mi-gu.mp4', 'Mi-gu-electronic.mp4', 'Mi-gu-Phone.mp4'}
+SONG_FILMS = {'Ro-wa.mp4', 'Mi-gu.mp4', 'Mi-gu-electronic.mp4', 'Mi-gu-Phone.mp4'}
 
 
 def web_movie(name):
@@ -66,6 +66,8 @@ def release_files(data, thread, include=()):
     files = {f'updates/{thread}.json'}
     if thread == 'music':
         files.update(SYLLABLES)
+        if 'Ro-wa.mp3' in selected:
+            files.add('site/art/ro-wa.webp')
     for item in items:
         files.add(item['file'])
         files.update(link['file'] for link in item['extras'])

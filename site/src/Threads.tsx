@@ -5,6 +5,7 @@ import program from '../../code/examples/contact.aru'
 import { spellInteger } from '../../studio/count/arithmetic.mjs'
 import { allThreads, href, inThread, itemLink, threadLink, threadName, threads, useSite, voice } from './model'
 import { Sing } from './Song'
+import { Tide } from './Tide'
 import { Cover, Fold, Glyph, ItemList, Missing, News, PageHead, SectionHead } from './ui'
 
 const greeting = [
@@ -108,15 +109,24 @@ export function Thread() {
   const updates = data.updates.filter(i => i.thread === id)
   const idx = threads.findIndex(t => t.id === id)
   const thread = threads[idx]
-  const Lab = labs[id]
+  // Keep the guided exercise and existing timed links on the original duet.
+  const songs = id === 'music' && items.some(i => i.file === 'Ro-wa.mp3')
+  const song = current.query.get('song') ?? (guided || current.time !== undefined ? 'mi-gu' : 'ro-wa')
+  const tide = songs && song === 'ro-wa'
+  const Lab = tide ? Tide : labs[id]
   if (!items.length || (guided && !thread)) return <Missing/>
   return <div className={'wrap page branch theme-' + id}>
     <PageHead title={threadName(id)} desc={thread?.intro} back={['#home', 'Explore']}
       actions={thread && <a className="button primary" href={itemLink(thread.first)}>{thread.action}<ArrowUpRight size={17}/></a>}/>
     {guided && <nav className="steps" aria-label="First steps">{threads.map((t,i) =>
       <a key={t.id} href={href('learn', t.id)} aria-current={t.id === id ? 'step' : undefined}><span>{i+1}</span>{t.title}</a>)}</nav>}
-    {Lab && <div className="activity">
-      <Cover id={id}/><Lab/>
+    {songs && <nav className="song-nav" aria-label="Songs">
+      <a href={href(current.page,id) + '?song=ro-wa'} aria-current={tide ? 'page' : undefined}>Ro-wa · Tide</a>
+      <a href={href(current.page,id) + '?song=mi-gu'} aria-current={tide ? undefined : 'page'}>Mi-gu · Belonging</a>
+    </nav>}
+    {Lab && <div className={'activity' + (tide ? ' song-tide' : '')}>
+      {!tide && <Cover id={id}/>}
+      <Lab/>
     </div>}
     {guided && <div className="spread next-step">
       {idx > 0 ? <a href={href('learn',threads[idx-1].id)} className="text-link"><ArrowLeft/> Previous</a>

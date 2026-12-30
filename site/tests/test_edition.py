@@ -137,6 +137,26 @@ class SiteTests(unittest.TestCase):
             for f in editions - {'Words.tsv', 'Readings.tsv'}:
                 self.assertTrue(archive.read('Aru in circles/' + f) == (refresh.ROOT / f).read_bytes(), f)
 
+    def test_tide(self):
+        editions = ['Ro-wa.mp3', 'Ro-wa-instrumental.mp3', 'Ro-wa.pdf', 'Ro-wa.md']
+        names = release_files(self.catalog, 'music', editions)
+        self.assertTrue({'Ro-wa.mp4', 'Ro-wa.srt', 'site/art/ro-wa.webp',
+                         'Ro-wa.wav', 'Ro-wa-instrumental.wav', 'site/stills/Ro-wa.webp',
+                         'Ro-wa.musicxml', 'Ro-wa.mid', *editions} <= names)
+        film = self.items['Ro-wa.mp4']
+        self.assertGreater(len(film['cues']), 60)
+        self.assertEqual(self.items['Ro-wa.mp3']['cues'], film['cues'])
+        self.assertIn('gi bo u.', next(text for a, b, text in film['cues'] if a < 130 < b))
+        self.assertTrue(any('Lead' in text and 'Choir' in text for _, _, text in film['cues']))
+        for file in editions[:2]:
+            song = self.items[file]
+            self.assertAlmostEqual(song['duration'], film['duration'], delta=.08)
+            self.assertEqual(song['chapters'], film['chapters'])
+            self.assertEqual(song['chapters'], sorted(song['chapters']))
+            with wave.open(str(refresh.ROOT / file.replace('.mp3', '.wav'))) as audio:
+                self.assertEqual((audio.getnchannels(), audio.getsampwidth()), (2, 3))
+                self.assertAlmostEqual(audio.getnframes() / audio.getframerate(), film['duration'], delta=.02)
+
     def test_music_clips(self):
         lines = [text.splitlines()[0] for _, _, text in self.items['Mi-gu.mp4']['cues'] if '\n' in text]
         self.assertEqual(len(lines), 22)
